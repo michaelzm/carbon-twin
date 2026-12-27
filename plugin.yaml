@@ -1,0 +1,30 @@
+manifest_version: 2
+api_version: 1
+name: carbon-twin
+version: 0.1.0
+kind: standalone
+description: Learns how you write and think in the chat and lets your agent answer the same way. Every trait is a bet on your next messages, checked daily by your own Hermes model; what stops being true is forgotten. Everything stays on your machine. Disclosure - stores your recent chat messages and the learned profile in <HERMES_HOME>/plugin-data/carbon-twin, reads your older direct messages once from the Hermes archive, makes about ten short calls a day to the model you use for Hermes, no other network access, no telemetry.
+author: michaelzm
+license: MIT
+tags: [persona, writing-style, digital-twin, self-learning, personalization, humanize, local-llm]
+requires_hermes: ">=1.0.3"
+provides_hooks: [pre_llm_call, transform_llm_output, post_llm_call]
+config_schema:
+  language:
+    type: string
+    enum: [auto, en, de]
+    default: auto
+    description: Language of /twin and of the learned traits. auto = the language of Hermes
+  platforms:
+    type: array
+    items: {type: string}
+    default: [signal]
+    description: Where it learns and writes, for example [signal, telegram]. Only a person's own messages in a direct chat count, typed or spoken; never groups or scheduled jobs
+  quiet_minutes:
+    type: number
+    default: 3
+    description: How long the chat has to be quiet before it learns
+  read_archive:
+    type: boolean
+    default: true
+    description: At the first start, learn from your older direct messages too
