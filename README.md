@@ -103,7 +103,7 @@ Tested on twelve strangers who have nothing to do with this project: frequent wr
 |---|---|
 | **Does it hit the style?** The twin rewrites the average versions, the classifier compares (0 % = average person, 100 % = the real one) | Median 99 % over 36 tests, 26 of them between 80 and 120 %. In a person's first test it is 29 points off on average, in the last one 17 |
 | **Do the facts survive?** Six questions with made-up facts: weather, backup, printer, heating, medicine, train | None of 192 facts lost across the twelve twins |
-| **Can you tell whose twin it is?** One reply from a person's own twin, one from another person's | A classifier that counts look and words: 105 of 144 right, half would be chance. A model as a blind judge: 45 of 72, only a little better than guessing |
+| **Can you tell whose twin it is?** One reply from a person's own twin, one from another person's | A classifier that counts look and words: 111 of 144 right, half would be chance. A model as a blind judge: 44 of 72, only a little better than guessing |
 | **What does it cost?** | 0.1 s before the first reply of a chat, 5 to 18 ms before later ones. About 8 short model calls per round of learning |
 
 What these numbers also say: after so few messages the look and the words carry almost everything. Of 131 proposed **ways** only two had proven themselves by then, they need weeks, not days. And one of the twelve writes so much like the average person that there was nothing to measure.
