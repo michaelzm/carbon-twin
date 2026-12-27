@@ -54,7 +54,10 @@ class Profile:
         every = [m for m in store.said(who, learned=True) if m["average"]]
         same = [m for m in every if m["lang"] == lang]
         day = lambda m: int(m["ts"] // 86400)
-        self.favourites, self.without = wording.contrast([(m["text"], m["average"], day(m)) for m in (same if len(same) >= self.READY else [])])
+        self.favourites, self.without = wording.compare(same if len(same) >= self.READY else [])
+        if not learned:         # An answer gets only what is a mere manner of speaking (learn.py asks the model). The test rewrites their own requests: there "can you" is right.
+            manner = store.get(who, f"manner {lang}", {})
+            self.favourites = [f for f in self.favourites if manner.get(f[0])]
         if self.look:           # "u" for "you" is counted and applied by look.py, no need to throw the dice for it twice
             short = {form.lower() for usual, (form, _) in self.look.spell.items() if usual not in ("yes", "ja", "nein", "okay", "please", "bitte", "thanks", "danke")}
             self.favourites = [f for f in self.favourites if f[0] not in short]

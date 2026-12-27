@@ -7,12 +7,15 @@ WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*")
 HALF_LIFE = 120                     # messages
 MOST = 16                           # favourites
 DULL = set("""a an the of to in on at and or is are was be it that this for with as der die das den dem des ein eine und oder ist sind war im in am an auf zu zum
-zur von mit für es sich i you he she we they me my your ich du er sie wir mein dein mich mir dich dir""".split())
+zur von mit für es sich i you he she we they me my your ich du er sie wir mein dein mich mir dich dir
+it's its that's thats i'm im i've ive i'll he's she's we're they're you're youre out up down off over into from by than through after before between without within per via
+aus bei nach vor über unter durch gegen ohne um bis seit wegen pro als wie""".split())
 
 
 # words that change what is said, not how: a twin that throws in a "maybe" or a "not" would say something else
 MEANING = set("""maybe perhaps probably possibly not no never none always almost only nearly about around more less most least again already still yet can could should must may might will would
 vielleicht wahrscheinlich möglicherweise eventuell nicht nichts nie niemals kein keine keinen immer fast nur kaum etwa ungefähr mehr weniger wieder schon noch erst kann könnte soll sollte muss darf wird würde
+now today tomorrow yesterday if unless else jetzt heute morgen gestern wenn falls sonst
 dont don't doesnt doesn't didnt didn't cant can't wont won't isnt isn't nich net nix vllt""".split())
 
 
@@ -70,6 +73,11 @@ def contrast(rows):
     fav, out = longest(fav), longest(out)
     where = lambda x: next((name for name, n in zip(("first", "last"), edge[x]) if n >= .6 * real[x]), "")
     return ([(x, r / total, where(x)) for x, r in sorted(fav.items(), key=lambda x: -x[1])[:MOST]], sorted(out, key=lambda x: -out[x])[:6])
+
+
+def compare(messages):
+    """contrast() for messages from the store"""
+    return contrast([(m["text"], m["average"], int(m["ts"] // 86400)) for m in messages])
 
 
 def reactions(rows, most=6):

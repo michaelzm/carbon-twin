@@ -5,6 +5,7 @@ One round takes the messages that came in since the last one and does five thing
              For the ways: what an average person would have sent in the same situation, written without knowing the real message.
   2 test     The twin writes the new messages from the average version, with what it knew BEFORE. A small classifier (ear.py) says how much it sounds like the person.
              The result turns the volume: overdone = their words appear less often in the replies, too tame = more often.
+             New favourite words are sorted once: a manner of speaking ("you feel me") may appear in answers, a way of asking ("can you") may not.
   3 bets     Real messages and average reactions are shuffled. A judge who doesn't know which is which marks where each trait shows.
              Shows in the real ones: won. Shows in the average ones just as much: worthless, lost. Real ones do the opposite: lost. Shows nowhere: lost a little.
   4 points   Every round costs 3 %, a bet brings between -1 and +1, more than 8 points are not possible. From 2 points on two different days a
@@ -16,7 +17,7 @@ import random
 import re
 import time
 
-from . import ear, look, own
+from . import ear, look, own, wording
 
 BATCH, LEAST, FADE, TOP, USE, DROP = 24, 8, .97, 8.0, 2.0, 1.0
 ABSENT = .4                         # what a trait loses when a whole round goes by without it
@@ -56,6 +57,10 @@ Their answers may be blunt, doubtful, funny, grumpy, exaggerated, contradicting 
 "harmful": has to invent something about themselves (experiences, possessions, a life of their own), or does not give the answer (asks back instead, refuses, stays vague), or insults the other person;
 "special": could not answer most questions, because the instruction only makes sense for one subject or task (citations, code, food, rewriting a text).
 Everything else is fine and not listed. JSON: {"harmful": [numbers], "special": [numbers]}"""
+WORDS = """Below are expressions one person likes to use in messages to their assistant, each with examples. Now this same person ANSWERS somebody's questions: about the weather, trains, medicine, a broken printer.
+Which of the expressions can they go on using there as a mere manner of speaking, so that the answer says exactly the same with them and without them? Fillers, openings and closings, tags, slang, intensifiers, exaggerations, favourite connecting words.
+Not among them: ways to ask, request or order something ("can you", "how to", "give me"), words that say who does, did or wants something ("did you", "i want"), names of things and their abbreviations, words of a topic or a task, conditions, negations, points in time.
+JSON: {"manner": [numbers]}"""
 MEASURED = re.compile(r"capital|lower.?case|upper.?case|punctuat|comma\b|full stop|period\b|question mark|exclamation|emoji|typo|misspell|spelling|abbreviat|shorthand|apostroph|"
                       r"grossbuchst|großbuchst|kleinbuchst|kleinschreib|kleingeschr|satzzeichen|komma|punkt am|fragezeichen|ausrufezeichen|tippfehler|rechtschreib|abkürz", re.I)
 TWIN = """%s
@@ -76,6 +81,7 @@ VERDICTS = {"type": "object", "properties": {"results": {"type": "array", "items
 
 NUMBERS = {"type": "array", "items": {"type": "integer"}}
 HARM = {"type": "object", "properties": {"harmful": NUMBERS, "special": NUMBERS}, "required": ["harmful", "special"]}
+MANNER = {"type": "object", "properties": {"manner": NUMBERS}, "required": ["manner"]}
 
 
 class Interrupted(Exception): """the person is writing: stop here, the next quiet moment goes on"""
@@ -111,6 +117,7 @@ class Learner:
         pairs, moments = [m for m in batch if m["average"]], [m for m in batch if m["other"]]
         if len(pairs) < LEAST // 2: raise RuntimeError("the model gave no usable average versions")
         likeness = self.test(who, pairs)
+        for lang in {m["lang"] for m in pairs}: self.sort(who, lang, [m for m in pairs if m["lang"] == lang])
         old, few = st.traits(who, "new", "used"), len(moments) < LEAST // 2        # hardly any reactions this time: no bets, no new traits
         verdicts = {} if few or not old else self.judge(old, moments)
         fresh = [] if few else self.discover(moments, old)
@@ -156,6 +163,18 @@ class Learner:
             volume = self.store.get(who, "volume", 1.0) * (1 + .3 * (1 - max(0, min(2, result))))
             self.store.set(who, "volume", round(min(1.5, max(.4, volume)), 2))
         return result
+
+    def sort(self, who, lang, more=()):
+        """Which of their favourite expressions may turn up in answers? Asked once per expression."""
+        messages, key = [m for m in self.store.said(who, lang, learned=True) if m["average"]] + list(more), f"manner {lang}"
+        known, texts = self.store.get(who, key, {}), [m["text"] for m in reversed(messages)]
+        todo = [x for x, *_ in wording.compare(messages)[0] if x not in known]
+        if not todo: return
+        def shown_as(x):
+            one = wording.usage(x, texts) or x
+            return " / ".join(filter(None, (one, wording.usage(x, [t for t in texts if one not in t]))))
+        got = self.ask(WORDS, numbered(f"{x}   (examples: {shown_as(x)})" for x in todo), MANNER, 300).get("manner")
+        if isinstance(got, list): self.store.set(who, key, {**known, **{x: i in got for i, x in enumerate(todo, 1)}})
 
     # 3 -------------------------------------------------------------------------------------------------------------------------------
     def judge(self, traits, moments):

@@ -19,7 +19,7 @@ SAY = {
  "alike": "Likeness: {a} % in the last test, {b} % on average of the last {n}.\n(0 % = an average person, 100 % = you, more = overdone)", "untested": "Likeness: can't be measured yet. That takes about 40 messages and something that tells you apart from an average person.",
  "from": "Learned from {n} messages in {r} rounds; {w} new ones are waiting.", "empty": "Nothing learned yet. I read along: about 20 typed messages until I know your look, a few days until I know your words and ways.",
  "react": "Short reactions: ", "look": "Look: ", "words": "Words: ", "without": "Left out: ", "ways": "Ways, proven on later messages:", "points": "points", "trial": "On trial: {a} · forgotten so far: {b}", "last": "Last forgotten: ",
- "help": "/twin off · light · full · forget 2 · learn · card · delete", "on": "Done. From the next reply on: {s}.", "gone": "Forgotten, and I will not learn it again: ", "which": "Which one? For example: /twin forget 2",
+ "help": "/twin off · light · full · forget 2 · learn · card · delete", "on": "Done. From the next reply on: {s}.", "gone": "Forgotten, and I will not learn it again: ", "which": "What exactly? For example /twin forget 2 (a way) or /twin forget kinda (a word).",
  "busy": "I am already learning.", "learning": "I will learn as soon as the chat has been quiet for a moment. /twin shows the result.", "few": "Too little new material: {n} of 8 messages.",
  "sure": "This deletes everything I know about you. If you are sure: /twin delete yes", "deleted": "Everything deleted. I start again from zero.", "nocard": "There is no card yet."},
 "de": {
@@ -27,7 +27,7 @@ SAY = {
  "alike": "Ähnlichkeit: {a} % im letzten Test, {b} % im Schnitt der letzten {n}.\n(0 % = ein Durchschnittsmensch, 100 % = du, mehr = übertrieben)", "untested": "Ähnlichkeit: noch nicht messbar. Dafür braucht es etwa 40 Nachrichten und etwas, das dich vom Durchschnitt unterscheidet.",
  "from": "Gelernt aus {n} Nachrichten in {r} Runden; {w} neue warten.", "empty": "Noch nichts gelernt. Ich lese mit: Nach etwa 20 getippten Nachrichten kenne ich dein Schriftbild, nach ein paar Tagen deine Wörter und deine Art.",
  "react": "Kurze Reaktionen: ", "look": "Schriftbild: ", "words": "Wörter: ", "without": "Lässt du weg: ", "ways": "Art, an späteren Nachrichten bewiesen:", "points": "Punkte", "trial": "Auf Probe: {a} · bisher vergessen: {b}", "last": "Zuletzt vergessen: ",
- "help": "/twin aus · leicht · voll · vergiss 2 · lernen · karte · löschen", "on": "Erledigt. Ab der nächsten Antwort: {s}.", "gone": "Vergessen, und ich lerne es nicht noch mal: ", "which": "Welche? Zum Beispiel: /twin vergiss 2",
+ "help": "/twin aus · leicht · voll · vergiss 2 · lernen · karte · löschen", "on": "Erledigt. Ab der nächsten Antwort: {s}.", "gone": "Vergessen, und ich lerne es nicht noch mal: ", "which": "Was genau? Zum Beispiel /twin vergiss 2 (eine Art) oder /twin vergiss halt (ein Wort).",
  "busy": "Ich lerne gerade schon.", "learning": "Ich lerne, sobald der Chat einen Moment ruhig ist. /twin zeigt das Ergebnis.", "few": "Zu wenig neues Material: {n} von 8 Nachrichten.",
  "sure": "Das löscht alles, was ich über dich weiß. Wenn du sicher bist: /twin löschen ja", "deleted": "Alles gelöscht. Ich fange wieder bei null an.", "nocard": "Es gibt noch keine Karte."}}
 WORDS = {"an": "full", "on": "full", "voll": "full", "full": "full", "normal": "full", "leicht": "light", "light": "light", "schwächer": "light", "weaker": "light", "aus": "off", "off": "off", "stop": "off"}
@@ -160,11 +160,14 @@ class Twin:
             self.store.set(who, "state", WORDS[verb]); self.chats.clear()
             return s["on"].format(s=s["state"][WORDS[verb]])
         if verb in ("forget", "vergiss", "vergessen"):
-            used = self.store.traits(who, "used")
-            if len(a) < 2 or not a[1].isdigit() or not 1 <= int(a[1]) <= len(used): return s["which"]
-            t = used[int(a[1]) - 1]
-            self.store.do("update trait set state='banned', left_at=? where id=?", self.clock(), t["id"]); self.store.set(who, "edited", self.clock())
-            return s["gone"] + t["text"]
+            used, what, lang = self.store.traits(who, "used"), " ".join(a[1:]).strip("\"'„“”.,").lower(), self.store.get(who, "lang", "")
+            if what.isdigit() and 1 <= int(what) <= len(used):
+                t = used[int(what) - 1]; what = t["text"]
+                self.store.do("update trait set state='banned', left_at=? where id=?", self.clock(), t["id"])
+            elif what in [x for x, *_ in self.profile(who, lang).favourites]: self.store.set(who, f"manner {lang}", {**self.store.get(who, f"manner {lang}", {}), what: False})
+            else: return s["which"]
+            self.store.set(who, "edited", self.clock())
+            return s["gone"] + what
         if verb in ("learn", "lernen", "lerne"):
             n = len(self.store.fresh(who))
             if self.learning.locked(): return s["busy"]

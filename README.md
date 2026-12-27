@@ -2,7 +2,7 @@
 
 **A plugin for [Hermes Agent](https://github.com/NousResearch/hermes-agent) that learns your writing style from your chats and lets your agent reply like you.**
 Your words, your slang, your phrases, your rhythm, your way of reacting. It learns from every chat, tests itself, and forgets what you no longer do.
-No fine-tuning, no second model, no cloud: it runs on the model Hermes already uses, and everything it learns stays on your machine.
+No fine-tuning, no second model, no extra service: it runs on the model Hermes already uses, and what it learns is stored only on your machine.
 
 ```bash
 hermes plugins install michaelzm/carbon-twin --enable      # then restart Hermes
@@ -40,12 +40,13 @@ and if a check finds any other change, the reply goes out as it was.
 1. **Average.** What would an average person have written instead? And what would they have sent in the same situation?
 2. **Test.** The twin rewrites the average versions with what it knew *before*. A small classifier that knows your older messages says how much that sounds like you:
    0 % is the average person, 100 % is you, more is a parody. The result turns the volume: overdone means fewer of your words next time, too tame means more.
+   New favourite words are sorted once: a manner of speaking (`you feel me`) may appear in answers, a way of asking (`can u`) may not, it would change what the answer says.
 3. **Bets.** Your real messages and the average ones are shuffled. The model marks where each trait shows, without knowing which is which.
 4. **Points.** Won bets add up to 1 point, lost ones cost up to 1, a round without any sign costs 0.4, and every round costs 3 %. From 2 points on two different days a trait is used, below 1 it is forgotten.
 5. **New traits.** What did you do that the average person did not? At most three new ones, starting at 0 points. Whatever could make an answer wrong, vague or invented is thrown out at once:
    a trait may shape the manner of an answer, never its content.
 
-Forgetting needs no calendar: old messages count less and less (half after 80 messages for the look, 120 for words), and a habit you drop is gone after about one to two weeks of chatting.
+Forgetting needs no calendar: old messages count less and less (half after 80 messages for the look, 120 for words), and a habit you drop is gone after one to three weeks of chatting, depending on how well proven it was.
 
 At the first start it reads your older direct messages once from Hermes' own archive, so you don't start from zero.
 
@@ -76,7 +77,7 @@ You need Hermes 1.0.3 or newer and any model that can answer in JSON. No package
 |---|---|
 | `/twin` | what it knows: likeness, look, words, proven ways, what it forgot last |
 | `/twin off` · `light` · `full` | off (keeps learning) · only words and manner, normal spelling · everything |
-| `/twin forget 2` | drops trait 2 and never learns it again |
+| `/twin forget 2` · `forget kinda` | drops way 2, or that word, and never learns it again |
 | `/twin learn` | learn at the next quiet moment instead of once a day |
 | `/twin card` | the card exactly as the model gets it |
 | `/twin delete yes` | deletes everything about you |

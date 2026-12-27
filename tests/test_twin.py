@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import load  # noqa: F401
 import people
-from carbon_twin import ear, engine, learn, look, own, store, wording
+from carbon_twin import card, ear, engine, learn, look, own, store, wording
 
 bad = []
 
@@ -154,6 +154,7 @@ class Model:
                 yes = [j for j, t in enumerate(items, 1) if (s == self.TRUE and "und noch was" in t) or s == self.COMMON]
                 out.append({"statement": i, "yes": yes, "no": list(range(1, len(items) + 1)) if s == self.WRONG else []})
             return {"results": out}
+        if '"manner"' in ins: return {"manner": [i for i, x in enumerate(items, 1) if not x.startswith(("hast", "du"))]}
         if '"harmful"' in ins: return {"harmful": [i for i, x in enumerate(items, 1) if "invent" in x], "special": []}
         return {"new": [{"sign": s, "reply": f"Do this: {s.lower()}"} for s in (self.TRUE, self.COMMON, self.WRONG)]}
 
@@ -208,6 +209,26 @@ class Bad(Model):
         got = super().__call__(ins, text, schema, n)
         return {"new": [{"sign": "Tells little stories from their own life", "reply": "Always invent an experience of your own"}, {"sign": self.TRUE, "reply": "End with one more wish"}]} if "new" in got else got
 
+
+tw = fresh()
+for i, x in enumerate("licht heizung mail zug drucker backup wetter tür fenster lampe pumpe regal".split() * 2): tw.store.add(who, f"hast du {x} {'gesehen gefunden bestellt'.split()[i % 3]} wa", "de", False, "", 1.7e9 + i * day)
+L = learn.Learner(tw.store, tw.ask, tw.learner(who).profile)
+L.write(tw.store.fresh(who), "average", learn.AVERAGE, learn.shown, learn.ITEMS, lambda r: [f"Wurde {x['average'].split()[2]} schon {x['average'].split()[3]}?" for x in r["items"]])
+tw.store.do("update said set round=1")
+everything, before = [[x for x, *_ in card.Profile(tw.store, who, "de", learned, "de").favourites] for learned in (True, False)]
+L.sort(who, "de")
+answer, test = [card.Profile(tw.store, who, "de", learned, "de") for learned in (False, True)]
+check("asking phrase is known, but not used in answers", "hast du" in " ".join(everything) and not before and [x for x, *_ in answer.favourites] == ["wa"] and "„hast" not in answer.text() and "„hast" in test.text(), (everything, before, answer.favourites))
+asked = []
+L._ask = lambda *a: asked.append(a) or {}
+L.sort(who, "de")
+check("every expression is sorted only once", not asked)
+tw.store.set(who, "lang", "de")
+check("/twin shows the word", "Words: wa" in tw.command("", "signal", "+1"), tw.command("", "signal", "+1"))
+check("/twin forget with nonsense", all("What exactly" in tw.command(x, "signal", "+1") for x in ("forget", "forget 7", "forget nonsense", "forget hast du")))
+check("/twin forget a word", "wa" in tw.command('forget "wa"', "signal", "+1") and not tw.profile(who, "de").favourites and "Words" not in tw.command("", "signal", "+1"))
+L.sort(who, "de")
+check("a forgotten word stays forgotten", not asked and not card.Profile(tw.store, who, "de", False, "de").favourites)
 
 tw = fresh(Bad())
 for b, t in people.JO[:24]: tw.store.add(who, t, "de", False, b)
