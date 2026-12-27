@@ -32,9 +32,11 @@ def grams(t, most=3):
 
 
 def other(x, bag, squeezed):
-    """Would the average person have put it differently? Not if all words are there anyway, or the same thing only with another spelling (asp.net / aspnet)."""
+    """Would the average person have put it differently? Not if every word that carries something is there anyway ("how to fix it" / "how do i fix it"),
+    or the same thing only with another spelling (asp.net / aspnet, its / it's: look.py takes care of apostrophes)."""
     s = x.replace(" ", "").replace("'", "")
-    return not set(x.split()) <= bag and not (len(s) > 5 and s in squeezed)
+    carries = {w.replace("'", "") for w in x.split() if w not in DULL}
+    return not carries <= {w.replace("'", "") for w in bag} and not (len(s) > 5 and s in squeezed)
 
 
 def contrast(rows):
@@ -53,8 +55,8 @@ def contrast(rows):
                 at = edge.setdefault(x, [0, 0])
                 at[0] += g * f"{flow} ".startswith(x + " "); at[1] += g * f" {flow}".endswith(" " + x)
         for x in grams(b):
-            if other(x, said, flat_a): avg[x] = avg.get(x, 0) + g
-    empty = lambda x: set(x.split()) <= DULL | MEANING                 # "nie im leben" may stay, "nie" alone may not
+            if other(x, said, flat_a) and not set(x.split()) - DULL & said: avg[x] = avg.get(x, 0) + g         # "do i fix" is not left out by someone who writes "how to fix"
+    empty = lambda x: set(x.split()) <= DULL | MEANING or len(x) < 2   # "nie im leben" may stay, "nie" alone may not; a single letter is a label ("part e")
     fav = {x: r for x, r in real.items() if r >= 2.5 and len(days[x]) > 1 and r >= 3 * (avg.get(x, 0) + .4) and not empty(x)}
     out = {x: a for x, a in avg.items() if a >= 4 and a >= .06 * total and used.get(x, 0) <= .1 * a and not set(x.split()) <= DULL}
     def longest(d):         # "let's go" instead of "let's" and "go": the longer expression wins if it is about as frequent; its parts go

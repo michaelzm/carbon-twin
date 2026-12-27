@@ -114,6 +114,10 @@ check("own words found", {"jo", "passt"} <= set(names) and any(x.startswith("ne"
 check("no topics", not {"heizung", "drucker", "papier"} & set(names), names)
 check("place found", place["passt"] == "first" and ("weißt du was ich meine", "last") in [f[::2] for f in wording.contrast([(x + " weißt du was ich meine" * (i % 4 == 0), avg(x), i) for i, x in enumerate(jo)])[0]], place)
 check("usage starts with the thought", wording.usage("mach mal", ["passt aber das klingt wie vom amt, mach mal lockerer"]) == "mach mal lockerer", wording.usage("mach mal", ["passt aber das klingt wie vom amt, mach mal lockerer"]))
+rows = [("how to fix it, part e", "How do I fix it? This is about section five.", d) for d in range(8)] + [("its broken, any clue", "It's broken. Do you have an idea?", d) for d in range(8)]
+got = [x for x, *_ in wording.contrast(rows)[0]]
+check("left out: only what is really missing", not [x for x in wording.contrast(rows)[1] if "fix" in x or "how" in x], wording.contrast(rows)[1])
+check("asking differently is no favourite word", not {"to fix", "how to", "fix it", "e", "its"} & set(got) and "any clue" in got, got)
 check("no word that changes the meaning", not {"nicht", "nie", "erst", "schon"} & set(names) and "maybe" not in [f[0] for f in wording.contrast([(f"maybe {x}", avg(x), i) for i, x in enumerate(jo)])[0]], names)
 check("usage", wording.usage("passt", ["das passt mir gut heute abend", "passt"]) == "das passt mir gut heute" and wording.usage("what if", ["ok but what if we go thursday"]) == "ok but what if we go thursday", (wording.usage("passt", ["das passt mir gut heute abend", "passt"]), wording.usage("what if", ["ok but what if we go thursday"])))
 short = [("jo passt", 1), ("licht aus", 1), ("Noted", 1), ("ok great", 2), ("licht aus", 2), ("jo passt", 3), ("noted", 3), ("ok 21 grad", 3), ("ok 21 grad", 4), ("ok?", 4), ("ok?", 5), ("super", 5)]
