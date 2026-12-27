@@ -90,8 +90,10 @@ class Twin:
 
     # learning ------------------------------------------------------------------------------------------------------------------------
     def busy(self):
+        """a reply is being written, or somebody has only just stopped"""
         now = self.clock()
-        return any(now - t < 900 for t in list(self.running.values())) or now - self.last < min(20, self.quiet)
+        for turn in [t for t, at in list(self.running.items()) if now - at > 900]: self.running.pop(turn, None)      # never finished: broken off
+        return bool(self.running) or now - self.last < min(20, self.quiet)
 
     def due(self, who):
         """once a day; after every chat in the first days and while a lot is waiting, so that it gets going"""
