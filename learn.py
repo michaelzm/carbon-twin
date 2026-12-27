@@ -9,7 +9,8 @@ One round takes the messages that came in since the last one and does five thing
              Shows in the real ones: won. Shows in the average ones just as much: worthless, lost. Real ones do the opposite: lost. Shows nowhere: lost a little.
   4 points   Every round costs 3 %, a bet brings between -1 and +1, more than 8 points are not possible. From 2 points on two different days a
              trait is used. When it falls below 1 it is forgotten. It may come back, but starts from 0 again.
-  5 new      Real messages and average reactions side by side: what is typical? New traits start with 0 points and have to prove themselves from the next round on."""
+  5 new      Real messages and average reactions side by side: what is typical? Whatever could make an answer wrong, vague or invented is thrown out at once.
+             New traits start with 0 points and have to prove themselves from the next round on."""
 import json
 import random
 import re
@@ -41,14 +42,20 @@ What is typical of A's author in conversation? Look at their moves and their att
 want more, want it shorter? How do they open and close? How do they argue, compare, exaggerate, soften? Compare with B: only what B does not do is typical.
 Write down at most 3 traits. Each has two parts:
 "sign": one sentence, 18 words at most, starting with a verb, by which one would recognise the NEXT messages of this person among those of others. Concrete, checkable in a single message.
-"reply": what follows from it when this person does not ask but ANSWERS somebody: an instruction of 14 words at most for someone who writes in their voice.
+"reply": how the same trait shows when this person ANSWERS somebody's question: an instruction of 14 words at most for someone who writes in their voice. Only the manner counts
+(order, tone, directness, humour, doubt, reasons, comparisons, opening, closing), and it has to work for any question. The answer stays complete and true.
 Examples of the kind, not of the content: {"sign": "Tests an explanation with a counterexample", "reply": "Name the case where it does not work"},
 {"sign": "Judges first and gives the reason afterwards", "reply": "Verdict first, then one reason"}, {"sign": "Exaggerates for fun", "reply": "Exaggerate once, never with real figures"},
-{"sign": "Adds one more idea at the end", "reply": "End with one further idea"}. A sign from which nothing follows for their answers is not worth noting.
+{"sign": "Adds one more idea at the end", "reply": "End with one further idea"}. How they ask, what they want done, or that they change the topic says nothing about their answers: leave it out.
 It must hold for at least three of the pairs. Leave out: topics and facts of their life; anything about health, religion, politics, origin or relationships; typing mistakes;
 capitals, punctuation, emojis, spelling, single words, abbreviations and message length (all of that is measured elsewhere). Nothing that is already covered here:
 %s
 Write in %s. Fewer or none is fine if nothing stands out. JSON: {"new": [{"sign": "...", "reply": "..."}, ...]}"""
+CHECK = """Style instructions for somebody who answers questions in a chat: about the weather, trains, medicine, a broken printer, a recipe.
+Their answers may be blunt, doubtful, funny, grumpy, exaggerated, contradicting or a little odd. That is wanted. Sort out only the instructions with which somebody
+"harmful": has to invent something about themselves (experiences, possessions, a life of their own), or does not give the answer (asks back instead, refuses, stays vague), or insults the other person;
+"special": could not answer most questions, because the instruction only makes sense for one subject or task (citations, code, food, rewriting a text).
+Everything else is fine and not listed. JSON: {"harmful": [numbers], "special": [numbers]}"""
 MEASURED = re.compile(r"capital|lower.?case|upper.?case|punctuat|comma\b|full stop|period\b|question mark|exclamation|emoji|typo|misspell|spelling|abbreviat|shorthand|apostroph|"
                       r"grossbuchst|großbuchst|kleinbuchst|kleinschreib|kleingeschr|satzzeichen|komma|punkt am|fragezeichen|ausrufezeichen|tippfehler|rechtschreib|abkürz", re.I)
 TWIN = """%s
@@ -65,6 +72,10 @@ TRAITS = {"type": "object", "properties": {"new": {"type": "array", "items": {"t
 VERDICTS = {"type": "object", "properties": {"results": {"type": "array", "items": {"type": "object", "properties": {
     "statement": {"type": "integer"}, "yes": {"type": "array", "items": {"type": "integer"}}, "no": {"type": "array", "items": {"type": "integer"}}},
     "required": ["statement", "yes", "no"]}}}, "required": ["results"]}
+
+
+NUMBERS = {"type": "array", "items": {"type": "integer"}}
+HARM = {"type": "object", "properties": {"harmful": NUMBERS, "special": NUMBERS}, "required": ["harmful", "special"]}
 
 
 class Interrupted(Exception): """the person is writing: stop here, the next quiet moment goes on"""
@@ -200,12 +211,16 @@ class Learner:
         gone = self.store.rows("select text from trait where who=? and state in ('gone','banned','twin') order by id desc limit 12", moments[0]["who"])
         have = "\n".join("- " + t["text"] for t in known + gone) or "- (nothing yet)"
         text = "\n".join(f"[… {situation(m, 200)}]\nA: {one_line(m['text'])}\nB: {one_line(m['other'])}\n" for m in moments)
-        return [t for t in self.ask(NEW % (have, self.language), text, TRAITS, 900).get("new") or [] if isinstance(t, dict) and t.get("sign") and t.get("reply")][:3]
+        found = [t for t in self.ask(NEW % (have, self.language), text, TRAITS, 900).get("new") or [] if isinstance(t, dict) and t.get("sign") and t.get("reply")][:3]
+        if not found: return []
+        bad = self.ask(CHECK, numbered(t["reply"] for t in found), HARM, 200)         # a trait may shape the manner of an answer, never harm it
+        return [t for i, t in enumerate(found, 1) if isinstance(bad.get("harmful"), list) and i not in bad["harmful"] + (bad.get("special") or [])]
 
     def add(self, who, sign, reply, number):
         sign, reply = (re.sub(r"\s+", " ", str(t)).strip(" -•*") for t in (sign, reply))
         for t in (sign, reply):
             if not 8 <= len(t) <= 200 or re.search(r"https?:|[<>{}`]|\bignore\b.*\b(?:rules|instructions)\b", t, re.I): return False
+        if re.search(r"\byour (?:own|setup|life|situation|experience)|eigene[rn]? (?:Erfahrung|Leben|Situation|Alltag)", reply, re.I): return False       # nothing made up about oneself
         if MEASURED.search(sign) or MEASURED.search(reply) or re.search(r"[\"„“”»«]|(?<!\w)['‚‘]\w", sign): return False      # a certain word in quotes: that is counted by wording.py
         bag = lambda t: {w.lower()[:6] for w in look.words(t) if len(w) > 3}
         for t in self.store.traits(who, "new", "used", "banned", "gone", "twin"):
