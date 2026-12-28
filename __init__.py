@@ -13,6 +13,7 @@ from .engine import Twin
 log = logging.getLogger("carbon-twin")
 plugin = Plugin()
 twins = {}                          # one per Hermes profile, made in setup
+NO_CHAT = {"email", "homeassistant", "ntfy", "a2a", "raft"}        # platforms where nobody chats: letters, events, other agents
 
 
 def _language(services):
@@ -41,13 +42,18 @@ def start(ctx: SetupContext):
     s = ctx.services
     archive.move(s.legacy_data_dir, s.data_dir)
     twin = Twin(s.data_dir, _ask(s.llm), _language(s), 60 * float(s.settings.get("quiet_minutes", 3)), archive.reader(s.sessions), bool(s.settings.get("read_archive", False)))
-    twin.chats_in = {str(p).lower() for p in s.settings.get("platforms", None) or ["signal"]}
+    twin.places = {str(p).lower() for p in s.settings.get("platforms", None) or []}
     twins[s.profile] = twin
 
     def stop():
         twin.stop()
         if twins.get(s.profile) is twin: del twins[s.profile]
     ctx.on_cleanup(stop)
+
+
+def _here(twin, chat, platform):
+    """the platforms from the settings; without a list every messenger, but not the terminal"""
+    return platform in twin.places if twin.places else bool(chat.origin) and platform not in NO_CHAT
 
 
 def _typed_by_a_person(chat):
@@ -59,7 +65,7 @@ def _typed_by_a_person(chat):
 def before(ctx: HookContext, event: TurnInput):
     try:
         twin, p = twins[ctx.services.profile], str(event.platform or "").lower()
-        if p not in twin.chats_in or not event.turn_id or not _typed_by_a_person(ctx.session): return None
+        if not event.turn_id or not _here(twin, ctx.session, p) or not _typed_by_a_person(ctx.session): return None
         text = twin.incoming(event.user_message, p, event.sender_id, event.session_id, event.turn_id, event.conversation_history)
         return AddContext(text) if text else None
     except Exception: log.warning("skipped for this message", exc_info=True)

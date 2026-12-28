@@ -228,7 +228,7 @@ plugins:
   entries:
     carbon-twin:
       settings:
-        platforms: [signal]      # where it learns and writes, e.g. [signal, telegram]
+        platforms: []            # empty: every messenger; or a list like [signal, cli]
         language: auto           # auto, en or de: language of /twin and of the traits
         quiet_minutes: 3         # how long the chat has to be quiet before it learns
         read_archive: false      # true: learn from your older chats without asking
@@ -310,7 +310,7 @@ No. It copies spellings you use on purpose or all the time, like `tho` or `u`.
 No. It is for the chat between you and your agent. Mails, letters and files for others stay as direct as you are, but get the form that suits the occasion. It also cannot learn somebody else from their chats: it only knows people who write to your agent themselves.
 
 **Which models and messengers work?**
-Tested with Muse Glimmer 1.5 on a 24 GB graphics card and with Signal. Any model Hermes can use should do if it answers in JSON, and any messenger with direct chats: put it into `platforms`. Reports are welcome.
+Tested with Muse Glimmer 1.5 on a 24 GB graphics card and with Signal. Any model Hermes can use should do if it answers in JSON, and any messenger with direct chats. For the terminal, add `cli` to `platforms`. Reports are welcome.
 
 **What does it cost?**
 0.1 s before the first reply of a chat, 5 to 18 ms before later ones, and one round of learning a day: about 8 short model calls.
@@ -352,8 +352,8 @@ python3 docs/demo.py --url http://127.0.0.1:8000/v1 --model my-model && python3 
 
 ## More for your Hermes
 
-- [Hermes Improvement Kit](https://github.com/michaelzm/hermes-improvement-kit): the whole self-hosted setup this twin grew up in, from the local model to memory, web search, mail and smart home, each part tested and documented
-- [BookHawk](https://github.com/michaelzm/bookhawk): photograph your shelves and let your agent know every book you own
+- [Carbon Atlas](https://github.com/michaelzm/hermes-improvement-kit): the whole self-hosted setup this twin grew up in, from the local model to memory, web search, mail and smart home, each part tested and documented
+- [Carbon Shelf](https://github.com/michaelzm/bookhawk): photograph your shelves and let your agent know every book you own
 
 ---
 
