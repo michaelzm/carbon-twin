@@ -34,7 +34,7 @@ Kim, Tom, Eleanor and Sam each sent an assistant 56 short messages. Then their t
   <img src="docs/images/voices-light.svg" width="840" alt="What the twin learned about each of the four people, their words and their look, and how it answers the question about the backup.">
 </picture>
 
-The four are made up, the answers are real: one run of [`docs/demo.py`](docs/demo.py) with a local model, Muse Glimmer 1.5 on one RTX 3090. Nothing was picked by hand.
+The four are made up, the answers are real: one run of [`docs/demo.py`](docs/demo.py) with a local model, Muse Glimmer 1.5 on one RTX 3090. They are unedited, and all of them are here:
 
 <details>
 <summary>All answers of this run</summary>
@@ -233,10 +233,11 @@ Likeness: 95 % in the last test.
 (0 % = an average person, 100 % = you, more = overdone)
 Learned from 48 messages in 2 rounds; 5 new ones are waiting.
 
-Look: usually 5 to 8 words per message, about 7 per sentence; starts with a small letter; writes a
-  small i; no full stop at the very end (between sentences yes); dont, thats, im without apostrophe;
-  hardly any commas; emojis like 🔥 (now and then); never an exclamation mark; writes tho (though),
-  ok (okay), lets (let's), kinda (kind of); writes in one go, no lists and no line breaks
+Look: usually 5 to 8 words per message, about 7 per sentence; starts with a small
+  letter; writes a small i; no full stop at the very end (between sentences yes);
+  dont, thats, im without apostrophe; hardly any commas; emojis like 🔥 (now and then);
+  never an exclamation mark; writes tho (though), ok (okay), lets (let's), kinda (kind
+  of); writes in one go, no lists and no line breaks
 Words: lol, ngl, nooo, yesss, lets gooo
 Short reactions: lets gooo 🔥
 Left out: please
@@ -307,7 +308,7 @@ It learns how you write *to an assistant*, because that is all it sees. How you 
 
 About 1,200 lines of plain Python, no packages.
 
-| | |
+| File | What it does |
 |---|---|
 | `engine.py` | when to do what, `/twin` |
 | `look.py` | measures the look, finishing touch |
