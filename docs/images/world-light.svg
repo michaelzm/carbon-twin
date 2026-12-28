@@ -1,57 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 418.56" width="840" height="418.56" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="The same in Spanish and in German, with two more made-up people.">
-<rect x="430.5" y=".5" width="409" height="417.56" rx="18" fill="#f6f8fa" stroke="#d5dce3"/>
-<rect x="0.5" y=".5" width="409" height="417.56" rx="18" fill="#f6f8fa" stroke="#d5dce3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 458.16" width="840" height="458.16" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="The same in Spanish and in German, with two more made-up people.">
+<rect x="430.5" y=".5" width="409" height="457.16" rx="18" fill="#f6f8fa" stroke="#d5dce3"/>
+<rect x="0.5" y=".5" width="409" height="457.16" rx="18" fill="#f6f8fa" stroke="#d5dce3"/>
 <text x="22" y="36" font-size="23" fill="#191919" font-weight="700">Lucía</text>
 <text x="388" y="35" font-size="15" fill="#5f6670" text-anchor="end">Spanish, 56 messages</text>
-<text x="22" y="70" font-size="15" fill="#5f6670" font-weight="600">Words</text>
-<rect x="82" y="50" width="46.1408" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="105.07" y="69" font-size="15" fill="#191919" text-anchor="middle">jaja</text>
-<rect x="135.141" y="50" width="47.0816" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="158.682" y="69" font-size="15" fill="#191919" text-anchor="middle">che</text>
-<rect x="189.222" y="50" width="34.9352" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="206.69" y="69" font-size="15" fill="#191919" text-anchor="middle">re</text>
-<rect x="231.158" y="50" width="51.752" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="257.034" y="69" font-size="15" fill="#191919" text-anchor="middle">dale</text>
-<rect x="289.91" y="50" width="38.6816" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="309.25" y="69" font-size="15" fill="#191919" text-anchor="middle">uh</text>
-<rect x="82" y="84" width="61.0928" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="112.546" y="103" font-size="15" fill="#191919" text-anchor="middle">posta</text>
-<rect x="150.093" y="84" width="102.169" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="201.177" y="103" font-size="15" fill="#191919" text-anchor="middle">buenísimo</text>
-<rect x="259.262" y="84" width="88.1744" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="303.349" y="103" font-size="15" fill="#191919" text-anchor="middle">entonces</text>
-<text x="22" y="142" font-size="15" fill="#5f6670" font-weight="600">Look</text>
-<rect x="82" y="122" width="111.51" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="137.755" y="141" font-size="15" fill="#191919" text-anchor="middle">5 to 7 words</text>
-<rect x="200.51" y="122" width="109.611" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="255.315" y="141" font-size="15" fill="#191919" text-anchor="middle">small letters</text>
-<rect x="82" y="156" width="180.642" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="172.321" y="175" font-size="15" fill="#191919" text-anchor="middle">no full stop at the end</text>
-<rect x="269.642" y="156" width="53.6168" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="296.45" y="175" font-size="15" fill="#191919" text-anchor="middle">no ¿</text>
-<rect x="82" y="190" width="83.4872" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="123.744" y="209" font-size="15" fill="#191919" text-anchor="middle">no emoji</text>
-<path d="M155.058 242h216.942a16 16 0 0 1 16 16v23.12a5 5 0 0 1 -5 5h-227.942a16 16 0 0 1 -16 -16v-12.12a16 16 0 0 1 16 -16z" fill="none" stroke="#b9c2cb"/>
-<text x="155.058" y="268.66" font-size="17" fill="#191919">¿Necesito paraguas hoy?</text>
-<path d="M38 302.12h319.375a16 16 0 0 1 16 16v62.44a16 16 0 0 1 -16 16h-330.375a5 5 0 0 1 -5 -5v-73.44a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
-<text x="38" y="329.76" font-size="18" fill="#ffffff">sí, llevá uno che. seco hasta las 14</text>
-<text x="38" y="354.24" font-size="18" fill="#ffffff">y después lluvia 90 %, 14 °C y</text>
-<text x="38" y="378.72" font-size="18" fill="#ffffff">viento de 35 km/h</text>
+<text x="22" y="70" font-size="15" fill="#5f6670" font-weight="600">Look</text>
+<rect x="82" y="50" width="111.51" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
+<text x="137.755" y="69" font-size="15" fill="#191919" text-anchor="middle">5 to 7 words</text>
+<rect x="200.51" y="50" width="109.611" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
+<text x="255.315" y="69" font-size="15" fill="#191919" text-anchor="middle">small letters</text>
+<rect x="82" y="84" width="180.642" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
+<text x="172.321" y="103" font-size="15" fill="#191919" text-anchor="middle">no full stop at the end</text>
+<rect x="269.642" y="84" width="53.6168" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
+<text x="296.45" y="103" font-size="15" fill="#191919" text-anchor="middle">no ¿</text>
+<rect x="82" y="118" width="83.4872" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
+<text x="123.744" y="137" font-size="15" fill="#191919" text-anchor="middle">no emoji</text>
+<path d="M155.058 170h216.942a16 16 0 0 1 16 16v23.12a5 5 0 0 1 -5 5h-227.942a16 16 0 0 1 -16 -16v-12.12a16 16 0 0 1 16 -16z" fill="none" stroke="#b9c2cb"/>
+<text x="155.058" y="196.66" font-size="17" fill="#191919">¿Necesito paraguas hoy?</text>
+<path d="M38 230.12h305.928a16 16 0 0 1 16 16v86.92a16 16 0 0 1 -16 16h-316.928a5 5 0 0 1 -5 -5v-97.92a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
+<text x="38" y="257.76" font-size="18" fill="#ffffff">sí, recién después de las 14. está</text>
+<text x="38" y="282.24" font-size="18" fill="#ffffff">seco hasta las 14. después hay</text>
+<text x="38" y="306.72" font-size="18" fill="#ffffff">90 % de lluvia. hace 14 °C con</text>
+<text x="38" y="331.2" font-size="18" fill="#ffffff">viento de 35 km/h</text>
 <text x="452" y="36" font-size="23" fill="#191919" font-weight="700">Jo</text>
 <text x="818" y="35" font-size="15" fill="#5f6670" text-anchor="end">German, 48 messages</text>
 <text x="452" y="70" font-size="15" fill="#5f6670" font-weight="600">Words</text>
-<rect x="512" y="50" width="47.0648" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="535.532" y="69" font-size="15" fill="#191919" text-anchor="middle">mal</text>
-<rect x="566.065" y="50" width="38.6816" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="585.406" y="69" font-size="15" fill="#191919" text-anchor="middle">ne</text>
-<rect x="611.746" y="50" width="33.0704" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="628.282" y="69" font-size="15" fill="#191919" text-anchor="middle">jo</text>
-<rect x="651.817" y="50" width="89.1152" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="696.374" y="69" font-size="15" fill="#191919" text-anchor="middle">das denn</text>
-<rect x="512" y="84" width="110.569" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="567.284" y="103" font-size="15" fill="#191919" text-anchor="middle">nie im leben</text>
-<rect x="629.569" y="84" width="47.0816" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
-<text x="653.11" y="103" font-size="15" fill="#191919" text-anchor="middle">halt</text>
+<rect x="512" y="50" width="60.152" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
+<text x="542.076" y="69" font-size="15" fill="#191919" text-anchor="middle">passt</text>
+<rect x="579.152" y="50" width="110.569" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
+<text x="634.436" y="69" font-size="15" fill="#191919" text-anchor="middle">nie im leben</text>
+<rect x="696.721" y="50" width="89.1152" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
+<text x="741.278" y="69" font-size="15" fill="#191919" text-anchor="middle">und noch</text>
+<rect x="512" y="84" width="47.0816" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
+<text x="535.541" y="103" font-size="15" fill="#191919" text-anchor="middle">sag</text>
+<rect x="566.082" y="84" width="47.0816" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
+<text x="589.622" y="103" font-size="15" fill="#191919" text-anchor="middle">halt</text>
 <text x="452" y="142" font-size="15" fill="#5f6670" font-weight="600">Look</text>
 <rect x="512" y="122" width="111.51" height="28" rx="14" fill="none" stroke="#b9c2cb"/>
 <text x="567.755" y="141" font-size="15" fill="#191919" text-anchor="middle">6 to 9 words</text>
@@ -64,8 +46,10 @@
 <path d="M607.259 208h194.741a16 16 0 0 1 16 16v46.24a5 5 0 0 1 -5 5h-205.741a16 16 0 0 1 -16 -16v-35.24a16 16 0 0 1 16 -16z" fill="none" stroke="#b9c2cb"/>
 <text x="607.259" y="234.66" font-size="17" fill="#191919">Brauch ich heute einen</text>
 <text x="607.259" y="257.78" font-size="17" fill="#191919">Regenschirm?</text>
-<path d="M468 291.24h327.156a16 16 0 0 1 16 16v62.44a16 16 0 0 1 -16 16h-338.156a5 5 0 0 1 -5 -5v-73.44a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
-<text x="468" y="318.88" font-size="18" fill="#ffffff">jo nimm halt einen mit, bis 14 uhr ist</text>
-<text x="468" y="343.36" font-size="18" fill="#ffffff">es trocken. danach regen mit 90 %,</text>
-<text x="468" y="367.84" font-size="18" fill="#ffffff">14 °c und wind 35 km/h</text>
+<path d="M468 291.24h325.423a16 16 0 0 1 16 16v37.96a16 16 0 0 1 -16 16h-336.423a5 5 0 0 1 -5 -5v-48.96a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
+<text x="468" y="318.88" font-size="18" fill="#ffffff">jo ab 14 uhr is regen mit 90%</text>
+<text x="468" y="343.36" font-size="18" fill="#ffffff">vorhergesagt, vorher bleibt's trocken</text>
+<path d="M468 366.2h310.343a16 16 0 0 1 16 16v37.96a16 16 0 0 1 -16 16h-321.343a5 5 0 0 1 -5 -5v-48.96a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
+<text x="468" y="393.84" font-size="18" fill="#ffffff">bei 35 km/h wind wird ein</text>
+<text x="468" y="418.32" font-size="18" fill="#ffffff">regenschirm schwer zu halten sein</text>
 </svg>

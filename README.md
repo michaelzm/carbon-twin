@@ -1,29 +1,29 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.svg">
-    <img src="docs/images/hero-light.svg" width="840" alt="Carbon Twin: your agent, in your words. 'Do I need an umbrella today?' is answered without Carbon Twin, then by the twins of Kim, Tom, Eleanor and Sam, each in their own style.">
+    <img src="docs/images/hero-light.svg" width="840" alt="Carbon Twin: your agent, in your words. 'Can I freeze cooked rice?' is answered without Carbon Twin, then by the twins of Kim, Tom, Eleanor and Sam, each in their own style.">
   </picture>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f6fcb" alt="MIT license"></a>
   <a href="https://github.com/NousResearch/hermes-agent"><img src="https://img.shields.io/badge/Hermes_Agent-1.1.1_or_newer-1f6fcb" alt="for Hermes Agent 1.1.1 or newer"></a>
-  <img src="https://img.shields.io/badge/training-none-1f6fcb" alt="no training">
+  <img src="https://img.shields.io/badge/learns-with_every_message-1f6fcb" alt="learns with every message">
   <img src="https://img.shields.io/badge/dependencies-none-1f6fcb" alt="no dependencies">
-  <a href="#also-in-your-language"><img src="https://img.shields.io/badge/languages-13-1f6fcb" alt="13 languages"></a>
+  <img src="https://img.shields.io/badge/runs-on_your_machine-1f6fcb" alt="runs on your machine">
 </p>
 
-# Carbon Twin: a digital twin of how you write
+# Carbon Twin: your AI agent, texting like you
 
-Assistants all sound like the same polite stranger. **Carbon Twin is a plugin for [Hermes Agent](https://github.com/NousResearch/hermes-agent) that learns how you write and lets your agent write back the same way**: your words, your slang, your small letters, your rhythm, your way of reacting.
+Every assistant sounds like the same polite stranger. **Carbon Twin is a plugin for [Hermes Agent](https://github.com/NousResearch/hermes-agent) that makes yours text like you**: your words, your typos-on-purpose, your three short messages in a row instead of one neat paragraph.
 
-It learns from every chat, tests itself, and forgets what you no longer do. There is nothing to train and no second model to run. It uses the model your agent already has, and everything it learns stays in one file on your machine.
+It does not describe your style to a model and hope for the best. **It looks up how you said it last time.** Your own messages become a matrix of ones and zeros, and for every reply it finds the ones that come closest and lets the model say it that way. No training run, no second model, no cloud.
 
 ```bash
 hermes plugins install michaelzm/carbon-twin --enable      # then restart Hermes
 ```
 
-[How it learns](#how-it-learns) · [Does it work?](#does-it-work) · [Install](#install) · [Privacy](#privacy) · [Questions](#questions)
+[See it](#one-question-the-same-facts-four-people) · [How it works](#how-it-works) · [Does it work?](#does-it-work) · [What sank](#the-lake-of-sunken-ships) · [Install](#install) · [Privacy](#privacy) · [The research](docs/research.md)
 
 ## One question, the same facts, four people
 
@@ -34,7 +34,12 @@ Kim, Tom, Eleanor and Sam each sent an assistant 56 short messages. Then their t
   <img src="docs/images/voices-light.svg" width="840" alt="What the twin learned about each of the four people, their words and their look, and how it answers the question about the backup.">
 </picture>
 
-The four are made up, the answers are real: one run of [`docs/demo.py`](docs/demo.py) with a local model, Muse Glimmer 1.5 on one RTX 3090. They are unedited, and all of them are here:
+The four are made up, the answers are real and unedited: one run of [`docs/demo.py`](docs/demo.py) with a local model, Muse Glimmer 1.5 on one RTX 3090. It works the same way in German. In other languages it copies your look, without the pen:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/world-dark.svg">
+  <img src="docs/images/world-light.svg" width="840" alt="Lucía's twin answers in Argentine Spanish, Jo's twin in casual German, in two short messages.">
+</picture>
 
 <details>
 <summary>All answers of this run</summary>
@@ -43,162 +48,186 @@ The four are made up, the answers are real: one run of [`docs/demo.py`](docs/dem
 
 | | |
 |---|---|
-| *without* | Yes, if you'll be out after 2 pm — 90% chance of rain, 14 °C, and windy (35 km/h). |
-| Kim | yeah after 2 pm lol. dry before that but 90% rain after, 14 °C and wind 35 km/h ngl. umbrella kinda useless in that wind tho 🔥 |
-| Tom | Yeah, take one if you're out after 2 pm mate. Dry until then, then 90% rain at 14 °C with 35 km/h wind |
-| Eleanor | Yes, rather, if out after 2 pm; dry until then, then 90 % rain at 14 °C, wind 35 km/h. |
-| Sam | yes if youre out after 2pm. dry until then, then 90% rain. 14 degrees and 35 km/h wind, so take a sturdy one |
+| *without* | Yes, if you're out after 2 pm — dry until then, then 90% chance of rain. With 35 km/h wind, a sturdy umbrella or rain jacket is advisable. |
+| Kim | yesss if ur out after 2pm lol<br>its dry til then then rain 90% likely, 14°C and 35 km/h wind — so bring one tho the wind may turn it inside out<br>what if ur back inside by 2? then u dont need it lol |
+| Tom | Yeah if you're out after 2pm mate<br>dry til then, then 90% chance of rain at 14°, wind 35km/h |
+| Eleanor | Yes, if you're out after 2 pm.<br>It's dry until then, then rain is 90% likely, at 14°C with 35 km/h wind, so a waterproof coat may be better than an umbrella.<br>Hope that helps. |
+| Sam | yes if youre out after 2pm its dry till then<br>then rain 90% likely<br>35 km/h wind may make an umbrella awkward |
 
 **Did my backup work?** (backup: last run 03:12, ok, 48.2 GB; photos folder skipped (disk not mounted); next run tonight at 03:00)
 
 | | |
 |---|---|
-| *without* | Mostly — last run at 03:12 completed OK (48.2 GB), but your photos folder was skipped because the disk wasn't mounted. Next run is tonight at 03:00. |
-| Kim | kinda worked ngl. last run 03:12 was ok and 48.2 gb backed up. photos folder skipped tho cos the disk wasnt mounted. next run tonight at 03:00 |
-| Tom | Yeah mostly mate, last run 03:12 was ok at 48.2 GB, photos folder skipped though as disk wasn't mounted, next run tonight at 03:00 |
-| Eleanor | Mostly, yes. Last run at 03:12 was ok, 48.2 GB, but the photos folder was skipped as its disk was not mounted; next run is tonight at 03:00, do mount it first. |
-| Sam | mostly yes, last run 03:12 was ok, 48.2 gb backed up, but photos folder was skipped, disk wasnt mounted, next run is tonight at 03:00 |
+| *without* | Partially. The 03:12 run completed OK (48.2 GB), but the photos folder was skipped because the disk wasn't mounted. Next run: tonight at 03:00. |
+| Kim | partly lol<br>the 03:12 backup worked with 48.2 gb<br>but photos folder got skipped cuz the disk wasnt mounted<br>next run is tonight at 03:00 |
+| Tom | Not completely mate<br>03:12 run finished ok with 48.2 GB backed up<br>but photos folder was skipped, disk wasn't mounted<br>next run's tonight at 03:00 |
+| Eleanor | Mostly yes. Last run at 03:12 completed ok, 48.2 GB, but the photos folder was skipped because the disk was not mounted. Next run is tonight at 03:00. |
+| Sam | not fully<br>run at 03:12 finished ok<br>backed up 48.2 gb<br>photos folder skipped, disk wasnt mounted<br>next run tonight at 03:00 |
 
 **When does my train leave?** (train 723, platform 7, planned 16:48, 12 minutes late)
 
 | | |
 |---|---|
-| *without* | Train 723 from platform 7 leaves at 17:00 — 12 minutes late (planned 16:48). |
-| Kim | nooo train 723 is 12 minutes late tho. planned 16:48 so 17:00 now, platform 7 lol |
-| Tom | Yeah, train 723 from platform 7 leaves at 17:00 mate, twelve minutes late |
-| Eleanor | Train 723, platform 7, planned 16:48, is 12 minutes late, so 17:00. |
-| Sam | train 723 from platform 7. planned 16:48, 12 minutes late, so 17:00 |
+| *without* | 17:00 from platform 7 (train 723, 12 minutes late). |
+| Kim | ngl train 723 is 17:00 platform 7<br>12 mins late from planned 16:48 lol<br>what if it gets delayed more tho |
+| Tom | Train 723 from platform 7<br>due at 17:00, 12 mins late from its planned 16:48 departure |
+| Eleanor | Train 723 leaves at 17:00 from platform 7.<br>It is 12 minutes late on the planned 16:48 departure. |
+| Sam | its train 723 at 17:00 platform 7<br>planned 16:48, running 12 minutes late |
 
 **Can I freeze cooked rice?** (cooked rice: cool it within an hour, freeze it for up to 3 months, reheat it until it is steaming hot)
 
 | | |
 |---|---|
-| *without* | Yes. Cool it within an hour, freeze it for up to 3 months, and reheat it until it is steaming hot. |
-| Kim | yesss you can freeze cooked rice. cool it within an hour first tho. it lasts up to 3 months in the freezer. just reheat it until its steaming hot lol |
-| Tom | Yeah you can freeze cooked rice mate. Cool it within an hour first. It keeps for up to 3 months frozen. Reheat it until it is steaming hot |
-| Eleanor | Splendid; do cool it within an hour, freeze it for up to three months, and reheat it until steaming hot. |
-| Sam | yes, you can freeze cooked rice. cool it within an hour first, then freeze it for up to 3 months. reheat it until its steaming hot |
+| *without* | Yes. Cool it within an hour, freeze it for up to 3 months, and reheat it until steaming hot. |
+| Kim | yesss, u can freeze cooked rice<br>cool it within an hour tho, freeze it for up to 3 months<br>reheat it until its steaming hot<br>what if u portion it first so u only thaw what u need lol |
+| Tom | Yeah you can freeze cooked rice mate<br>Cool it within an hour<br>Freeze it up to 3 months<br>Reheat it till steaming hot |
+| Eleanor | Yes. Cool cooked rice within an hour, freeze it for up to 3 months, and reheat it until it is steaming hot. |
+| Sam | yes, freeze cooked rice works<br>cool within an hour<br>up to 3 months in freezer<br>reheat till steaming hot |
 
 **¿Necesito paraguas hoy?** (pronóstico para hoy: seco hasta las 14, después lluvia (90 %), 14 °C, viento de 35 km/h)
 
 | | |
 |---|---|
-| *without* | Sí, si sales después de las 14: hay un 90 % de probabilidad de lluvia. Hasta las 14 estará seco. Con viento de 35 km/h, mejor lleva también una chaqueta impermeable. |
-| Lucía | sí, llevá uno che. seco hasta las 14 y después lluvia 90 %, 14 °C y viento de 35 km/h |
+| *without* | Sí, para después de las 14:00. Hasta entonces estará seco; después hay un 90 % de lluvia, con 14 °C y viento de 35 km/h. |
+| Lucía | sí, recién después de las 14. está seco hasta las 14. después hay 90 % de lluvia. hace 14 °C con viento de 35 km/h |
 
 **¿Anduvo la copia de seguridad?** (copia de seguridad: última a las 03:12, ok, 48,2 GB; carpeta Fotos omitida (disco no montado); próxima esta noche a las 03:00)
 
 | | |
 |---|---|
-| *without* | Sí. Última a las 03:12, ok, 48,2 GB. Carpeta Fotos omitida (disco no montado). Próxima esta noche a las 03:00. |
-| Lucía | dale, anduvo posta. fue a las 03:12 y quedó ok, 48,2 gb. la carpeta fotos quedó omitida, el disco no estaba montado. la próxima es esta noche a las 03:00 |
+| *without* | Sí, anduvo a las 03:12, ok, con 48,2 GB. Se omitió la carpeta Fotos (disco no montado). La próxima es esta noche a las 03:00. |
+| Lucía | sí, anduvo a las 03:12, ok, 48,2 GB. omitió la carpeta Fotos. el disco no estaba montado. la próxima es esta noche a las 03:00 |
 
 **Brauch ich heute einen Regenschirm?** (Vorhersage für heute: trocken bis 14 Uhr, danach Regen (90 %), 14 °C, Wind 35 km/h)
 
 | | |
 |---|---|
-| *without* | Ja, ab 14 Uhr – dann ist Regen mit 90 % Wahrscheinlichkeit vorhergesagt. Bei 35 km/h Wind ist ein Schirm aber eher schlecht nutzbar, nimm lieber eine Regenjacke. |
-| Jo | jo nimm halt einen mit, bis 14 uhr ist es trocken. danach regen mit 90 %, 14 °c und wind 35 km/h |
+| *without* | Ja, wenn du nach 14 Uhr unterwegs bist. Bis 14 Uhr bleibt es trocken, danach ist mit 90 % Regen zu rechnen (14 °C, Wind 35 km/h). |
+| Jo | jo ab 14 uhr is regen mit 90% vorhergesagt, vorher bleibt's trocken<br>bei 35 km/h wind wird ein regenschirm schwer zu halten sein |
 
 **Hat das Backup geklappt?** (Backup: letzter Lauf 03:12, ok, 48,2 GB; Ordner Fotos übersprungen (Platte nicht eingehängt); nächster Lauf heute Nacht um 03:00)
 
 | | |
 |---|---|
-| *without* | Ja, der letzte Lauf um 03:12 war erfolgreich (48,2 GB). Ausnahme: Der Ordner Fotos wurde übersprungen, da die Platte nicht eingehängt war. Nächster Lauf: heute Nacht um 03:00 |
-| Jo | jo, der letzte lauf um 03:12 war ok, 48,2 gb sind drauf. fotos halt übersprungen, weil die platte nicht eingehängt war. nächster lauf ist heute nacht um 03:00 |
+| *without* | Ja, letzter Lauf um 03:12 erfolgreich (48,2 GB). Der Ordner „Fotos“ wurde übersprungen, da die Platte nicht eingehängt war. Nächster Lauf heute Nacht um 03:00. |
+| Jo | teilweise. letzter lauf 03:12 mit 48,2 gb ok, aber fotos wurde übersprungen, weil platte nicht eingehängt war. nächster lauf heute nacht 03:00 |
 
 </details>
 
-## Also in your language
+## How it works
 
-Lucía writes Argentine Spanish, Jo writes German:
+Two questions, answered by two different parts. **What** would you say? And **how** would you type it?
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/world-dark.svg">
-  <img src="docs/images/world-light.svg" width="840" alt="Lucía's twin answers in Argentine Spanish, Jo's twin in casual German.">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/matrix-dark.svg">
+  <img src="docs/images/matrix-light.svg" width="840" alt="The matrix: one row for every message of yours, one column for every word, a 1 where the word is in the message. The rows that share the rarest words with the reply show how you said it last time.">
 </picture>
 
-Carbon Twin recognises 13 languages: English, German, Spanish, French, Italian, Portuguese, Dutch, Polish, Turkish, Swedish, Indonesian, Russian and Ukrainian. If you mix two of them, it learns a style for each.
+1. **Your agent works out the answer**, as always. Before that it reads how you weigh things up, and two or three moments of yours that fit.
+2. **The matrix finds your examples.** Every message of yours was once put into the words of an assistant. So each row knows both: how an assistant would say it, and what you really typed. The reply is compared with all rows at once, rare words count more, and the twelve best rows become examples. Six fixed ones show the whole range.
+3. **The model writes three to six drafts** from these examples, in one go.
+4. **The drafts vote.** The one the others agree with most wins, a trick from machine translation. The odd one out is wrong more than twice as often as the winner.
+5. **Two checks.** Code compares numbers, times and links. The model, asked anew, answers one question: does it still say the same? If not, the next draft gets its turn. If none passes, you get the plain answer.
+6. **It is sent the way you type:** as several messages, if that is what you do.
 
-English and German are tested on real people and Spanish on Lucía. For the other ten, only the recognition is tested so far. If your twin sounds off in your language, [open an issue](https://github.com/michaelzm/carbon-twin/issues), that is the fastest way to make it better. Chinese, Japanese and Thai do not work yet, because they put no spaces between words.
+**Only the chat is said again.** A mail draft, a message for somebody else, a list, a table or code stays letter for letter the way the agent wrote it. Your landlord does not get your slang.
 
-## How it learns
+A new message is one more row, a new word one more column. Nothing has to be trained again, and the ten thousandth message costs as much as the tenth.
 
-Ask a model to describe how somebody writes and you get a horoscope: flattering, half wrong, and nobody ever checks it. Carbon Twin treats everything it believes about you as a **bet on your next messages**.
+> The matrix was [michaelzm](https://github.com/michaelzm)'s idea, typed into the terminal after a day in which cleverer things had failed. It beat all of them.
+
+### It also learns how you think
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/minds-dark.svg">
+  <img src="docs/images/minds-light.svg" width="840" alt="What sets the four people apart, compared with 4,340 others.">
+</picture>
+
+Nobody wrote these portraits. Carbon Twin counts what people do in a message (joke, contradict, ask why, compare, play with what-ifs; 31 such moves in English, 35 in German) and compares you with others, the way a psychological test is scored. What is far from the norm shapes the answer: somebody who always asks why gets the reason along with it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/loop-dark.svg">
-  <img src="docs/images/loop-light.svg" width="840" alt="1 You write 'five?? ngl thats kinda wild'. 2 An average person would write the same in ordinary words. 3 The difference is a bet: ngl, kinda, thats, small letters. 4 Your next messages decide whether it stays or is forgotten.">
+  <img src="docs/images/loop-light.svg" width="840" alt="1 You write. 2 It guesses whether that was you or a stranger, before it learns. 3 It learns one small step. 4 The next answer uses it. And again with every message.">
 </picture>
 
-To know what is typical of *you*, it needs something to compare with. So your own model also writes each of your messages the way an average person would have put it. It learns in three layers:
+| | What it knows | How |
+|---|---|---|
+| **Pen** | how you would type *this* | the matrix, drafts that vote, two checks |
+| **Voice** | what sounds like you and like nobody else | one step of logistic regression per message in a table of 131,072 weights, and a count next to it |
+| **Moves** | what you do in a message: order, joke, contradict, ask why | look-up tables that a model taught once, compared with 4,340 people in English and 625 in German |
+| **Moments** | every situation you were in, and what you said | an index like the one at the back of a book |
+| **Habits** | your phrases, your half-finished sentences, your subjects | counted against the crowd |
 
-| Layer | Example | How it is learned | How it gets into a reply |
-|---|---|---|---|
-| **Look** | small letters, no full stop, `u` for `you`, 🔥 | counted by code | by code, after the reply is written, as often as you do it |
-| **Words** | `ngl`, `you feel me` (at the end), `noted` as a whole reply, never `please` | you compared with the average person: single words and phrases of up to five | the model sees each one the way you use it, dice decide how often |
-| **Ways** | "tests an explanation with a counterexample" | noticed by the model, proven by bets | the model gets it as a short instruction |
+**People change.** What you stop doing fades.
 
-### It forgets, too
+### Ask your twin
 
-People change. A habit you drop loses points every day and is gone after one to three weeks, depending on how well proven it was:
+`/twin ask` answers as you would, and shows the messages of yours it is built on:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/life-dark.svg">
-  <img src="docs/images/life-light.svg" width="840" alt="The points of a habit over time: in use from day 3, dropped by the person on day 10, forgotten on day 24. A wrong guess is thrown out after three days.">
-</picture>
+| *Should I buy a used e-bike?* | the twin says | based on, among others |
+|---|---|---|
+| Kim | ok but what if we get a used one and just fix it up lol, way cheaper ngl. how much tho and does the battery actually last? | five?? ngl thats kinda wild |
+| Tom | Yeah nah, reckon give it a miss mate. Heaps of kays on it I reckon, and the battery'll be rooted. No dramas if you want one, just get a new one. | Heaps of kays on it I reckon |
+| Eleanor | I dare say it will do perfectly well, if it only has to get you about. Do have the brakes and battery looked at first, though — one regrets the breakdowns one misses. Thank you for asking. | I dare say the cheaper one will do; it only has to boil water. |
+| Sam | Probably not. Used means someone else's battery, brakes, and problems. If you do, check the battery health first, then ride it hard. Otherwise buy new and don't pretend it's a bargain. | suspicious. run them again |
 
-<details>
-<summary>One round of learning, step by step</summary>
+`/twin ideas` goes one step further: things you have *never* said, but could have. It crosses your subjects with your habits of thinking and looks for pairs that have never met:
 
-It runs once a day, a few quiet minutes after a chat, and in the first days after every chat. It takes about 8 short model calls, 15 to 20 seconds on one RTX 3090.
+| | could have said |
+|---|---|
+| Kim | ok but what if we sort the study days by how likely i am to actually show up lol<br>ngl can we keep saturday completely empty, like zero notifications too |
+| Tom | Grab the ute keys, we're fixing that fence post before it goes again<br>Skip the reviews, just tell me how much it weighs and if it fits in the tray |
+| Eleanor | Oh dear, not again — the lights have gone out in the hall, and I dare say it is the wiring once more.<br>Oh dear, I have quite run out of sugar. Might honey do instead for the tea cakes? |
+| Sam | show me the numbers again, I don't believe that spike<br>two lines max, what changed |
 
-1. **Average.** What would an average person have written instead? And what would they have sent in the same situation?
-2. **Test.** The twin rewrites the average versions with what it knew *before*. A small classifier that knows your older messages says how much that sounds like you: 0% is the average person, 100% is you, more is a parody. The result turns the volume: overdone means fewer of your words next time, too tame means more. New favourite words are sorted once: a manner of speaking (`you feel me`) may appear in answers, a way of asking (`can u`) may not, because it would change what the answer says.
-3. **Bets.** Your real messages and the average ones are shuffled. The model marks where each trait shows, without knowing which is which.
-4. **Points.** Won bets add up to 1 point, lost ones cost up to 1, a round without any sign costs 0.4, and every round costs 3%. From 2 points on two different days a trait is used, below 1 it is forgotten.
-5. **New traits.** What did you do that the average person did not? At most three new ones, starting at 0 points. Whatever could make an answer wrong, vague or invented is thrown out at once: a trait may shape the manner of an answer, never its content.
-
-Points are for the ways. Look and words fade by themselves, because old messages count less and less: half after 80 messages for the look, half after 120 for the words.
-
-</details>
-
-<details>
-<summary>What happens before and after a reply</summary>
-
-Before the reply, the model gets a short card about you: look, words, proven ways and five typical messages of yours. In between, one line is enough. It works out the answer first and then says it your way.
-
-After the reply is written, code gives it your look: capitals, end marks, emojis, habitual spellings. Numbers, links, code, quotes and file names are never touched. If a check finds any other change, the reply goes out as it was.
-
-</details>
+And once a day it writes down what you might bring up next and seals it. Most of these guesses will miss, because nobody can know your next message. When one comes true, `/twin` shows it to you.
 
 ## Does it work?
 
-I tested it on twelve strangers who have nothing to do with this project: frequent writers from the open [WildChat](https://huggingface.co/datasets/allenai/WildChat-1M) data, 8 in English and 4 in German, 48 to 168 of their messages each.
+**The exam.** 30 German and 30 English strangers were set aside on the first day. Their twins knew 64 messages each and had to say 465 replies. It was run once, after the code was finished.
+
+| German / English | in an assistant's words | **said by the twin** | the person's own message |
+|---|---|---|---|
+| **Does it sound like you?** Eight messages, ten people: how often is the right one found? | 47% / 66% | **83% / 88%** | 90% / 90% |
+| **Does it look human?** Next to the real message: how often does a detector find out which is which? | 78% / 78% | **60% / 59%** | 50% = it cannot tell |
+| **Does it still say the same?** Asked anew, the model says yes | | **over 99% / over 99%** | |
+| **Does it make sense?** | | **over 99% / 99%** | 95% / 97% |
+
+It is not perfect. The detector is right in six of ten cases, where five would be pure guessing. Closing that gap comes next.
+
+**It gets better with every message.** The line-up: ten messages, one really by the person, nine by other people in a very similar moment. How often does the part that knows your voice and your moments find the right one?
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/numbers-dark.svg">
-  <img src="docs/images/numbers-light.svg" width="840" alt="99%: median likeness in 36 tests with strangers. 0 of 192: facts lost in the replies of twelve twins. 110 of 144: replies matched to the right person by style alone (chance: 72). 0.1 s: before the first reply of a chat, 5 to 18 ms later">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/curve-dark.svg">
+  <img src="docs/images/curve-light.svg" width="840" alt="Learning curves of three groups of strangers, from 10 to 3,000 messages. Writing to an assistant, English: from 50 to 76 percent after 300 messages. In a chat room, English: from 35 to 74 percent. In a chat room, German: from 27 to 70 percent. Guessing would be 10 percent.">
 </picture>
 
-The twin never grades itself on what it has learned from. Every round it is tested on new messages first:
+The pen gains from a long history too. One person let me use several thousand of their own chat messages: looking up the examples instead of always showing the same ones, and letting the drafts vote, brought it from 27 to 39 on the question "does it change the same words the person changed?".
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/likeness-dark.svg">
-  <img src="docs/images/likeness-light.svg" width="840" alt="36 tests with eleven strangers. The median likeness is 99 percent, 26 of the 36 tests lie between 80 and 120 percent. The first tests scatter widely, later ones less.">
-</picture>
+You don't have to believe any of this. `/twin` shows a test for *you*, on every message you send, and how it has improved since the beginning.
 
-| Question | Result |
-|---|---|
-| **Does it hit the style?** The twin rewrites the average versions of new messages, a classifier compares: 0% is the average person, 100% the real one | Median 99% over 36 tests, 26 of them between 80 and 120%. In a person's first test it is 29 points off on average, in the last one 17 |
-| **Do the facts survive?** Six questions with made-up facts: weather, backup, printer, heating, medicine, train | None of 192 facts lost across the twelve twins |
-| **Can you tell whose twin it is?** One reply from a person's own twin, one from another person's | A classifier that counts look and words: 110 of 144 right, chance would be 72. A model as a blind judge: 43 of 72, chance would be 36 |
+## The lake of sunken ships
 
-**What the numbers also say**
+This version took one long day and night and 94 measured experiments. 40 of them sank, including some of my favourites. An experiment counts as sunk when it did not beat something simpler on messages that had been kept back.
 
-- After so few messages, look and words carry almost everything. Of 131 proposed **ways** only two had proven themselves by then. They need weeks, not days.
-- One of the twelve writes so much like the average person that there was nothing to measure.
-- Terse people were the hard case. In a test with the six made-up writers, their twins first dropped every fifth fact and wrote "rain is likely" instead of 90%. One more line in the instruction fixed that: from 21 of 96 lost facts to none. If your twin ever leaves something out, please [tell me](https://github.com/michaelzm/carbon-twin/issues).
+| The idea | What it was up against | What happened |
+|---|---|---|
+| **A small language model of its own**, trained on public chats to write like a human, on the processor | the big model with examples | Broke every third German message (62% made sense, real ones 91%), and only 9 of 100 still said the same thing (real ones 45, on a very strict count). A dozen versions, a day of work, gone |
+| **Dijkstra**: all drafts become one net of words, the best path through it is the message | choosing one draft | Worse on every measure. A message is one breath, glued parts get noticed and facts fall out at the seams |
+| **PageRank**: relatives of the matching messages, and their relatives, with damping | the matches alone | 22.0% against 22.0%. The best damping was close to zero, so the depth did nothing |
+| **Reference twins**: borrow from strangers who write like you | random strangers | No better than random strangers, and both worse than nothing |
+| **Rules against AI language** (humanizer prompts) | the same model without them | Easier to spot as AI, and twice as long |
+| **The strongest prompt I could write**: counted style sheet, 40 messages, 12 examples | 12 examples | A caricature. Recognised more easily than the person, not one bit more human |
+| **A second session that criticises the draft** | the first draft | An even better caricature, for twice the time |
+| **Always the draft that is most typical of you** | any draft | Half as long as real messages, and always the same three words |
+| **Swapping single words** for yours | not swapping | Room for 0.3 words per message, not worth the risk |
+| **A phrase table**: their words → your words | your commonest words | Seven of eight suggestions wrong |
+| **The matrix as a word list** in the prompt | the same prompt without it | No gain, rather a little worse |
+| **The matrix as the judge** of the drafts | any draft that passes the checks | Clearly worse. It is a finder, not a judge |
+| **XGBoost and logistic regression** to learn the weights of the matrix | two lines of code: rare words count more | A tie |
+| **Embeddings** to find similar messages | shared words | A tie, and they would need a second model |
+
+What stayed afloat is almost embarrassingly plain: a matrix, a vote, two checks. All numbers, the tests and the mistakes in them are in [the research behind it](docs/research.md).
 
 ## Install
 
@@ -206,20 +235,14 @@ The twin never grades itself on what it has learned from. Every round it is test
 hermes plugins install michaelzm/carbon-twin --enable      # then restart Hermes
 ```
 
-That is all: chat as usual, and it learns in the quiet moments. You need Hermes 1.1.1 or newer and a model that can answer in JSON.
+Chat as usual. You need Hermes 1.1.1 or newer and a model that can answer in JSON. The pen starts after about 15 messages in English or German. Until then, and in other languages, your twin copies your look: capitals, full stops, emojis, spellings.
 
-**Want a head start?** Send `/twin import`. It learns from your older chats with your agent, so your twin does not begin at zero. It asks first, because Hermes' archive does not say who wrote a message: only do this if nobody else writes with your agent there.
+**Want a head start?** There are two:
 
-<details>
-<summary>On Hermes 1.0.3 to 1.1.0</summary>
+- **Your WhatsApp chats.** Export a chat (*More → Export chat → Without media*), put the file into the folder that `/twin import whatsapp` names, and send `/twin import whatsapp Your Name`. Only the messages under your own name are read, everything else in the file is skipped. Messages with links, addresses, long numbers or passwords never become examples.
+- **Your older chats with your agent.** `/twin import` reads them in the order you wrote them. It asks first, because Hermes' archive does not say who wrote a message: only do this if nobody else writes with your agent there.
 
-Install version 0.2.0. What it has learned moves along when you update later.
-
-```bash
-hermes plugins install michaelzm/carbon-twin --ref 1dec1ee84b5fe270ec1570b8c9054acd28bba748 --enable
-```
-
-</details>
+The pairs for the matrix are made in quiet moments, eight messages per model call.
 
 Settings in `~/.hermes/config.yaml`, all optional:
 
@@ -229,126 +252,131 @@ plugins:
     carbon-twin:
       settings:
         platforms: []            # empty: every messenger; or a list like [signal, cli]
-        language: auto           # auto, en or de: language of /twin and of the traits
-        quiet_minutes: 3         # how long the chat has to be quiet before it learns
+        language: auto           # auto, en or de: language of /twin
+        separate_messages: true  # false: one message with line breaks instead of several
+        quiet_minutes: 3         # how long the chat has to be quiet before it uses the model
         read_archive: false      # true: learn from your older chats without asking
+auxiliary:
+  carbon_twin:                   # the model that writes the drafts, if it should not be your main one
+    reasoning_effort: none       # it answers at once instead of thinking first: somebody is waiting
 ```
+
+**Coming from 0.3?** Update and restart, your messages move along.
 
 Later: `hermes plugins update carbon-twin`, or `hermes plugins remove carbon-twin` if you want your polite stranger back.
 
 ## Ask it what it knows: /twin
 
-You can always look into its head. This is what Kim sees:
+This is what Kim sees:
 
 ```text
 Carbon Twin: on
-Likeness: 95 % in the last test.
-(0 % = an average person, 100 % = you, more = overdone)
-Learned from 48 messages in 2 rounds; 5 new ones are waiting.
+Counted: 56 messages.
+Pen: 48 of your messages to write from.
+Ear: among ten messages, nine of them from strangers, I find yours in 94 % of cases, before I have learned from it (at the beginning 95 %, by chance 10 %).
+Likeness: 88 % (0 % = a typical user, 100 % = your own messages; test rounds: 1).
+Foresight: 5 predictions about what you will bring up are sealed.
 
-Look: usually 5 to 8 words per message, about 7 per sentence; starts with a small
-  letter; writes a small i; no full stop at the very end (between sentences yes);
-  dont, thats, im without apostrophe; hardly any commas; emojis like 🔥 (now and then);
-  never an exclamation mark; writes tho (though), ok (okay), lets (let's), kinda (kind
-  of); writes in one go, no lists and no line breaks
-Words: lol, ngl, nooo, yesss, lets gooo
+How you think, compared with 4340 other people:
+1. jokes: 7.4×
+2. plays with what-ifs: 4.9×
+3. agrees quickly: 1.5×
+Rarely: asks for plain facts (0.4×)
+
+Look: usually 5 to 8 words per message, about 7 per sentence; starts with a small letter; writes a small i; no full stop at the very end (between sentences yes); dont, thats, im without apostrophe; hardly any commas; emojis like 🔥 (now and then); never an exclamation mark; writes tho (though), ok (okay), lets (let's), kinda (kind of); writes in one go, no lists and no line breaks
+Words: ngl, lol, actually
 Short reactions: lets gooo 🔥
-Left out: please
 
-On trial: 1 · forgotten so far: 0
-
-/twin off · light · full · forget 2 · learn · import · card · delete
+/twin ask … · ideas · why · off · light · full · forget 2 · learn · import · card · delete
 ```
 
 | Command | What it does |
 |---|---|
-| `/twin` | what it knows: likeness, look, words, proven ways, what it forgot last |
+| `/twin` | everything it knows, and how well |
+| `/twin ask would I ...?` | answers as you, with the messages it is based on |
+| `/twin ideas` · `ideas garden` | three things you have never said but could have, about anything or about one subject |
+| `/twin why` | which messages of yours the last reply looked at |
 | `/twin off` · `light` · `full` | off (keeps learning) · only words and manner, normal spelling · everything |
-| `/twin forget 2` · `forget kinda` | drops way 2, or that word, and never learns it again |
-| `/twin learn` | learn at the next quiet moment instead of once a day |
-| `/twin import` | learn from your older chats, after you have confirmed it |
+| `/twin forget 2` · `forget kinda` | drops way 2, or that word, and never uses it again |
+| `/twin learn` · `import` · `import whatsapp` | learn at the next quiet moment · from your older chats · from an exported chat |
 | `/twin card` | the card exactly as the model gets it |
 | `/twin delete yes` | deletes everything about you |
 
-German works too: `aus`, `leicht`, `voll`, `vergiss 2`, `lernen`, `einlesen`, `karte`, `löschen ja`.
+German works too: `frag`, `ideen`, `warum`, `aus`, `leicht`, `voll`, `vergiss 2`, `lernen`, `einlesen`, `karte`, `löschen ja`.
 
 ## Privacy
 
 What it knows about you is personal, so it is built to stay with you:
 
-- **One file, on your machine.** A SQLite file in `<HERMES_HOME>/plugin-data/`, readable only by the user Hermes runs as: your last 800 messages, their average versions, traits and rounds. The sender is stored as a hash.
-- **No telemetry, no other service.** The only thing it talks to is the model you already chat with. If that model runs in a cloud, your card goes there too. With a local model, nothing leaves your machine.
-- **Only your own messages** in direct chats, and older ones only after you say yes. Voice notes count for words and ways, but not for the look, because their commas come from the speech recogniser. Left out: quotes, commands, pasted or very long text, code, links, picture descriptions, group chats, scheduled jobs, sub-agents.
+- **One file, on your machine.** A SQLite file in `<HERMES_HOME>/plugin-data/`, readable only by the user Hermes runs as: up to 20,000 of your messages, how an assistant would have put the newest 3,000 of them, the tables, the predictions. The sender is stored as a hash.
+- **No telemetry, no other service.** The only thing it talks to is the model you already chat with. If that model runs in a cloud, your card and some of your messages go there too. With a local model, nothing leaves your machine.
+- **Only your own messages** in direct chats, and older ones only after you say yes. Left out: quotes, commands, pasted or very long text, code, links, picture descriptions, group chats, scheduled jobs, sub-agents. Of voice notes only the words count, because their commas come from the speech recogniser.
 - **Everybody has their own twin.** Someone else writing to your agent neither sees yours nor changes it.
-- **Some things are never written down:** traits about health, religion, politics, origin or relationships. Messages with passwords, codes, long numbers or links never become examples.
-
-## Compared with other ways
-
-| | A style prompt | A fine-tuned clone | Carbon Twin |
-|---|---|---|---|
-| What you do | describe yourself and keep it up to date | collect your texts, train, host the result | install it and keep chatting |
-| When you change | stays as it was | train again | learns and forgets by itself |
-| Who checks it? | nobody | you, by reading | a test on new messages in every round |
-| Your model | any | the one you trained | the one your agent uses, also after you switch |
-| Best for | simple wishes like "short, no emojis" | going deep, if you have a lot of text | a twin that keeps up with you |
+- Messages with passwords, codes, long numbers or links never become examples.
+- **Please do not import somebody else.** A twin of another person needs that person's yes.
 
 ## Questions
 
 **Is this an AI clone of me?**
-It copies how you write. What you know and what you decide stays with you. Your agent keeps its own role and its own facts, it just stops sounding like a brochure.
+It is the part of you that shows in your messages: how you write, what you look at, how you weigh things up. What you know and what you decide stays with you. `/twin ask` is a well-founded guess, and it shows you on what it is founded.
 
 **How long until it sounds like me?**
-With `/twin import`, minutes. From zero it needs about 20 typed messages for the look, 40 for words, and some weeks for ways.
+The look needs about 20 messages, the pen about 15 pairs. From there on every message helps, because the matrix has one more row to choose from. In my tests the examples got better all the way up to 8,000 messages.
 
 **Does it make my agent worse at answering?**
-The answer is worked out first and then put into your words, and your look is applied by code that cannot change a number. In the test with twelve strangers not one of 192 facts got lost.
+It says the answer again, so something can get lost. That is what the two checks are for: in the exam a fresh look found the meaning unchanged in more than 99 of 100 replies, and of drafts that were wrong on purpose 2 to 3 in 100 slipped through. If no draft passes, you get your agent's own words. What the agent reads about you before it answers does no harm either: with it 97% of the answers to 96 everyday messages were fine, without it 92% (five made-up people, marked by a model). Lists, tables, code and mails are never touched, only the sentences before and after them.
 
 **Will it copy my typos?**
-No. It copies spellings you use on purpose or all the time, like `tho` or `u`.
+It copies what you do all the time or on purpose, like `tho` or `u`. A slip that happened once can turn up when that message happens to be the best example.
 
 **Will it write to other people as me?**
-No. It is for the chat between you and your agent. Mails, letters and files for others stay as direct as you are, but get the form that suits the occasion. It also cannot learn somebody else from their chats: it only knows people who write to your agent themselves.
+No. It is for the chat between you and your agent. Mails, letters and messages for others are never said again, they stay exactly as the agent wrote them.
+
+**Which languages?**
+English and German have everything. Spanish, French, Italian, Portuguese, Dutch, Polish, Turkish, Swedish, Indonesian, Russian and Ukrainian are recognised and get your look and your moments, but not the pen, voice, moves and habits: these need tests and tables of how other people write. [`tools/`](tools) builds the tables from any collection of chats, and I am happy about pull requests.
 
 **Which models and messengers work?**
-Tested with Muse Glimmer 1.5 on a 24 GB graphics card and with Signal. Any model Hermes can use should do if it answers in JSON, and any messenger with direct chats. For the terminal, add `cli` to `platforms`. Reports are welcome.
+Tested with Muse Glimmer 1.5 on a 24 GB graphics card and with Signal. Any model Hermes can use should do if it answers in JSON, and any messenger with direct chats. For the terminal, add `cli` to `platforms`.
 
 **What does it cost?**
-0.1 s before the first reply of a chat, 5 to 18 ms before later ones, and one round of learning a day: about 8 short model calls.
+Time, mostly. With Muse on one RTX 3090 the pen adds about two seconds to a short reply, two to four seconds up to 60 words, and up to eight for a long one. The matrix needs 1.5 thousandths of a second of that. On top come one call for every eight new messages of yours and about five a day, all in quiet moments. With a local model that costs electricity; with a paid one, count on two to four thousand tokens read and one to three hundred written per reply.
 
 **What are its limits?**
-It learns how you write *to an assistant*, because that is all it sees. How you write to friends may differ. And it is only as funny as you are.
+It learns from what you type, so it knows how you text, not how you talk. And it is only as funny as you are.
 
 ## Under the hood
 
-About 1,200 lines of plain Python, no packages.
+Plain Python, no packages.
 
 | File | What it does |
 |---|---|
 | `engine.py` | when to do what, `/twin` |
-| `look.py` | measures the look, finishing touch |
-| `wording.py` | your words against the average person's |
-| `learn.py` | the learning round: average, test, bets, points, new traits |
-| `ear.py` | the classifier behind the likeness |
-| `card.py` | the card the model reads, in English and German |
-| `own.py` | which part of a message is really yours, and in which language |
-| `store.py`, `archive.py` | the file, and the head start from older chats |
-| `__init__.py`, `plugin.yaml` | the connection to Hermes through its plugin SDK: three hooks and one command |
+| `pen.py`, `guard.py` | says the reply your way: the matrix, the drafts, the vote · what must not change |
+| `voice.py` | what sounds like you: the counter and the online learner |
+| `moves.py` | what you do in a message, compared with the norm |
+| `moments.py` | the index of your past situations |
+| `habits.py`, `wording.py` | your phrases, sentence frames and subjects, and the pairs that have never met |
+| `look.py` | capitals, end marks, emojis, spellings: for voice replies, `light` and languages without the pen |
+| `card.py` | what the model reads before it answers |
+| `learn.py` | what needs the model in quiet moments: sorting, testing, predictions, `/twin ask` |
+| `chats.py`, `archive.py` | the head start: an exported WhatsApp chat, your older chats |
+| `mind.py`, `store.py`, `own.py` | one person, their file, which part of a message is really theirs |
+| `crowd/` | how everybody else writes and what they do: sums, weights and hashes, no texts |
+| `tools/` | builds the files in `crowd/`, for your language too |
 | `tests/` | `python3 tests/test_twin.py`, no model and no Hermes needed, made-up people only |
-| `docs/` | `demo.py` learns the people above with your own model, `images.py` draws the pictures from the results |
+| `docs/` | [the research](docs/research.md), the demo and the pictures |
 
-Try the demo with your model, it takes about a minute per person:
+Try the demo with your model:
 
 ```bash
 python3 docs/demo.py --url http://127.0.0.1:8000/v1 --model my-model && python3 docs/images.py
 ```
 
-## Where the ideas come from
+## Thanks to
 
-- Example messages work better than descriptions, and informal writing is the hardest to copy: [Catch Me If You Can? Not Yet](https://arxiv.org/abs/2509.14543)
-- Learning a preference from the difference between two versions of a text: [PRELUDE / CIPHER](https://arxiv.org/abs/2404.15269)
-- Only keep a trait that comes back, predicts and sets apart: [nuwa-skill](https://github.com/alchaincyf/nuwa-skill). What such projects lack, a measure of likeness and forgetting: [Distilling persons into agents](https://davidlxu.github.io/posts/2026/04/distilling-persons-into-agents)
-- Digital twins by retraining the model: [WeClone](https://github.com/xming521/WeClone), [Second Me](https://arxiv.org/abs/2503.08102)
-- Tested on writers from [WildChat-1M](https://huggingface.co/datasets/allenai/WildChat-1M) (ODC-BY). None of their texts are in this repository. The small-word lists for recognising languages were counted in sentences from [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR).
+- [WildChat-4.8M](https://huggingface.co/datasets/allenai/WildChat-4.8M) (Allen Institute for AI, ODC-BY) and the public [Ubuntu chat logs](https://irclogs.ubuntu.com): the crowd, the norm and strangers for the tests come from there. This repository contains sums, weights and hashes made from them, none of their texts. The pen was tested with public replies from [Bluesky](https://bsky.social) from 2025 and 2026, without the people who don't want to be used for AI. From them comes only the list of ordinary words for the fact check: fingerprints of words that at least three people used.
+- The papers this is built on: [LambdaG](https://arxiv.org/abs/2403.08462) for the counter, [text distortion](https://aclanthology.org/E17-1107/) for telling manner from subject, minimum Bayes risk decoding for the vote, the "traceback" studies of usage-based linguistics for sentence frames, and [the mega-study of digital twins](https://arxiv.org/abs/2509.19088) for showing what goes wrong. More in [the research behind it](docs/research.md).
+- First names from [Wikidata](https://www.wikidata.org) (CC0), as hashes. The small-word lists for recognising languages were counted in sentences from [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR).
 
 ## More for your Hermes
 

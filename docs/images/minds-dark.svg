@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 493" width="840" height="493" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="What sets the four made-up people apart: Kim: jokes 7.4 times as often as others, plays with what-ifs 4.9 times as often as others, agrees quickly 1.5 times as often as others, asks for plain facts 0.4 times as often as others; Tom: contradicts 1.9 times as often as others, asks how things are done 0.2 times as often as others; Eleanor: thanks and praises 2 times as often as others, gives orders without detours 0.3 times as often as others; Sam: contradicts 1.9 times as often as others.">
+<text x="0" y="24" font-size="21" fill="#efefef" font-weight="700">How they think, compared with 4,340 other people</text>
+<text x="0" y="50" font-size="16" fill="#9da5ae">How many times as often as usual, after 56 messages. Only what clearly sets somebody apart.</text>
+<rect x="0.5" y="72.5" width="409" height="246" rx="18" fill="#161b22" stroke="#30363d"/>
+<text x="22" y="108" font-size="20" fill="#efefef" font-weight="700">Kim</text>
+<text x="22" y="138" font-size="15.5" fill="#efefef">jokes</text>
+<path d="M184.5 143v20" stroke="#565e68" stroke-width="1.5"/>
+<path d="M185.5 146h110.5a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-110.5z" fill="#338ced"/>
+<text x="308" y="158" font-size="15.5" fill="#efefef" font-weight="700">7.4×</text>
+<text x="22" y="184" font-size="15.5" fill="#efefef">plays with what-ifs</text>
+<path d="M184.5 189v20" stroke="#565e68" stroke-width="1.5"/>
+<path d="M185.5 192h86.9164a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-86.9164z" fill="#338ced"/>
+<text x="284.416" y="204" font-size="15.5" fill="#efefef" font-weight="700">4.9×</text>
+<text x="22" y="230" font-size="15.5" fill="#efefef">agrees quickly</text>
+<path d="M184.5 235v20" stroke="#565e68" stroke-width="1.5"/>
+<path d="M185.5 238h19.1957a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-19.1957z" fill="#338ced"/>
+<text x="216.696" y="250" font-size="15.5" fill="#efefef" font-weight="700">1.5×</text>
+<text x="22" y="276" font-size="15.5" fill="#efefef">asks for plain facts</text>
+<path d="M184.5 281v20" stroke="#565e68" stroke-width="1.5"/>
+<path d="M183.5 284h-48.4189a4 4 0 0 0 -4 4v6a4 4 0 0 0 4 4h48.4189z" fill="#e76624"/>
+<text x="123.081" y="296" font-size="15.5" fill="#efefef" font-weight="700" text-anchor="end">0.4×</text>
+<rect x="430.5" y="72.5" width="409" height="246" rx="18" fill="#161b22" stroke="#30363d"/>
+<text x="452" y="108" font-size="20" fill="#efefef" font-weight="700">Tom</text>
+<text x="452" y="138" font-size="15.5" fill="#efefef">contradicts</text>
+<path d="M614.5 143v20" stroke="#565e68" stroke-width="1.5"/>
+<path d="M615.5 146h32.719a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-32.719z" fill="#338ced"/>
+<text x="660.219" y="158" font-size="15.5" fill="#efefef" font-weight="700">1.9×</text>
+<text x="452" y="184" font-size="15.5" fill="#efefef">asks how things are done</text>
+<path d="M614.5 189v20" stroke="#565e68" stroke-width="1.5"/>
+<path d="M613.5 192h-88.0722a4 4 0 0 0 -4 4v6a4 4 0 0 0 4 4h88.0722z" fill="#e76624"/>
+<text x="513.428" y="204" font-size="15.5" fill="#efefef" font-weight="700" text-anchor="end">0.2×</text>
+<rect x="0.5" y="338.5" width="409" height="154" rx="18" fill="#161b22" stroke="#30363d"/>
+<text x="22" y="374" font-size="20" fill="#efefef" font-weight="700">Eleanor</text>
+<text x="22" y="404" font-size="15.5" fill="#efefef">thanks and praises</text>
+<path d="M184.5 409v20" stroke="#565e68" stroke-width="1.5"/>
+<path d="M185.5 412h35.6533a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-35.6533z" fill="#338ced"/>
+<text x="233.153" y="424" font-size="15.5" fill="#efefef" font-weight="700">2×</text>
+<text x="22" y="450" font-size="15.5" fill="#efefef">gives orders without detours</text>
+<path d="M184.5 455v20" stroke="#565e68" stroke-width="1.5"/>
+<path d="M183.5 458h-64.8765a4 4 0 0 0 -4 4v6a4 4 0 0 0 4 4h64.8765z" fill="#e76624"/>
+<text x="106.624" y="470" font-size="15.5" fill="#efefef" font-weight="700" text-anchor="end">0.3×</text>
+<rect x="430.5" y="338.5" width="409" height="154" rx="18" fill="#161b22" stroke="#30363d"/>
+<text x="452" y="374" font-size="20" fill="#efefef" font-weight="700">Sam</text>
+<text x="452" y="404" font-size="15.5" fill="#efefef">contradicts</text>
+<path d="M614.5 409v20" stroke="#565e68" stroke-width="1.5"/>
+<path d="M615.5 412h32.719a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-32.719z" fill="#338ced"/>
+<text x="660.219" y="424" font-size="15.5" fill="#efefef" font-weight="700">1.9×</text>
+</svg>

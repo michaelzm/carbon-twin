@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 488" width="840" height="488" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="Learning curve: People writing to an assistant, English: 10 messages 50%, 30 messages 61%, 100 messages 71%, 300 messages 76%; People in a chat room, German: 10 messages 27%, 30 messages 42%, 100 messages 51%, 300 messages 61%, 1000 messages 67%, 3000 messages 70%; People in a chat room, English: 10 messages 35%, 30 messages 46%, 100 messages 55%, 300 messages 64%, 1000 messages 71%, 3000 messages 74%. Guessing: 10%.">
+<text x="0" y="24" font-size="21" fill="#efefef" font-weight="700">The more it has read, the better it knows somebody</text>
+<text x="0" y="50" font-size="16" fill="#9da5ae">Ten messages, one by the person and nine by others in a very similar moment.</text>
+<text x="0" y="71.76" font-size="16" fill="#9da5ae">How often does it find the right one? 56 strangers, on messages it had never seen.</text>
+<path d="M54 424H590" stroke="#30363d"/>
+<text x="44" y="429" font-size="15" fill="#9da5ae" text-anchor="end">0%</text>
+<path d="M54 354.667H590" stroke="#30363d"/>
+<text x="44" y="359.667" font-size="15" fill="#9da5ae" text-anchor="end">20%</text>
+<path d="M54 285.333H590" stroke="#30363d"/>
+<text x="44" y="290.333" font-size="15" fill="#9da5ae" text-anchor="end">40%</text>
+<path d="M54 216H590" stroke="#30363d"/>
+<text x="44" y="221" font-size="15" fill="#9da5ae" text-anchor="end">60%</text>
+<path d="M54 146.667H590" stroke="#30363d"/>
+<text x="44" y="151.667" font-size="15" fill="#9da5ae" text-anchor="end">80%</text>
+<path d="M54 389.333H590" stroke="#9da5ae" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="604" y="394.333" font-size="15" fill="#9da5ae">guessing: 10%</text>
+<text x="70" y="448" font-size="15" fill="#9da5ae" text-anchor="middle">10</text>
+<text x="167.076" y="448" font-size="15" fill="#9da5ae" text-anchor="middle">30</text>
+<text x="273.462" y="448" font-size="15" fill="#9da5ae" text-anchor="middle">100</text>
+<text x="370.538" y="448" font-size="15" fill="#9da5ae" text-anchor="middle">300</text>
+<text x="476.924" y="448" font-size="15" fill="#9da5ae" text-anchor="middle">1,000</text>
+<text x="574" y="448" font-size="15" fill="#9da5ae" text-anchor="middle">3,000</text>
+<text x="322" y="474" font-size="15" fill="#9da5ae" text-anchor="middle">messages of the person it has learned from</text>
+<path d="M70.0 252.1L167.1 211.1L273.5 177.5L370.5 159.1" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70.0" cy="252.1" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="167.1" cy="211.1" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="273.5" cy="177.5" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<circle cx="370.5" cy="159.1" r="5" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="370.538" y="146.147" font-size="16" fill="#efefef" font-weight="700" text-anchor="middle">76%</text>
+<path d="M70.0 330.1L167.1 277.0L273.5 246.9L370.5 213.9L476.9 191.4L574.0 182.7" fill="none" stroke="#e76624" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70.0" cy="330.1" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="167.1" cy="277.0" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="273.5" cy="246.9" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="370.5" cy="213.9" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="476.9" cy="191.4" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<circle cx="574.0" cy="182.7" r="5" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<text x="574" y="206.72" font-size="16" fill="#efefef" font-weight="700" text-anchor="middle">70%</text>
+<path d="M70.0 303.4L167.1 265.2L273.5 233.7L370.5 203.5L476.9 178.9L574.0 167.5" fill="none" stroke="#00a888" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70.0" cy="303.4" r="5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="167.1" cy="265.2" r="5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="273.5" cy="233.7" r="5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="370.5" cy="203.5" r="5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="476.9" cy="178.9" r="5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<circle cx="574.0" cy="167.5" r="5" fill="#00a888" stroke="#0d1117" stroke-width="2"/>
+<text x="574" y="154.467" font-size="16" fill="#efefef" font-weight="700" text-anchor="middle">74%</text>
+<path d="M604 120.867h22" stroke="#338ced" stroke-width="2.5" stroke-linecap="round"/><circle cx="615" cy="120.867" r="5" fill="#338ced"/>
+<text x="634" y="125.867" font-size="15" fill="#efefef" font-weight="600">Writing to an assistant</text>
+<text x="634" y="144.867" font-size="15" fill="#9da5ae">English, 24 people</text>
+<path d="M604 170.867h22" stroke="#e76624" stroke-width="2.5" stroke-linecap="round"/><circle cx="615" cy="170.867" r="5" fill="#e76624"/>
+<text x="634" y="175.867" font-size="15" fill="#efefef" font-weight="600">In a chat room</text>
+<text x="634" y="194.867" font-size="15" fill="#9da5ae">German, 14 people</text>
+<path d="M604 220.867h22" stroke="#00a888" stroke-width="2.5" stroke-linecap="round"/><circle cx="615" cy="220.867" r="5" fill="#00a888"/>
+<text x="634" y="225.867" font-size="15" fill="#efefef" font-weight="600">In a chat room</text>
+<text x="634" y="244.867" font-size="15" fill="#9da5ae">English, 18 people</text>
+</svg>

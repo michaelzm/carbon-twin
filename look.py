@@ -74,13 +74,6 @@ def measure(t, lang=""):
     return m
 
 
-def neutral(t, lang=""):
-    """the standard look, for the average version of a message: capitals at the start of a sentence, a capital I, an end mark"""
-    t = re.sub(r"(^\W*|[.!?…]\s+)([a-zäöü])(?=[a-zäöüß]*\b)", lambda m: m[1] + m[2].upper(), t.strip())
-    if lang in ("", "en"): t = re.sub(r"(?<![\w'’.])i(?=['’](?:m|ve|ll|d)\b|[\s,]|$)", "I", t)
-    return t + ("?" if asks(t) else ".") if t and (t[-1].isalnum() or t[-1] in ")%€") else t
-
-
 class Look:
     """the measured habits of one person in one language: share of messages that show a habit, newer messages count more"""
 

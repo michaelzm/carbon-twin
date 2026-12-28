@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 def reader(sessions):
-    def past(platform, sender="", limit=700, most=500):
+    def past(platform, sender="", limit=20000, most=5000):
         """-> [(time, text, the assistant's message before it)], oldest first"""
         out, at = [], 0
         while at < most and len(out) < limit:

@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "tests")]
 import load  # noqa: E402,F401
 import people  # noqa: E402
-from carbon_twin import engine, look, own, store  # noqa: E402
+from carbon_twin import engine, look, moves, own, store  # noqa: E402
 from demo_people import PEOPLE  # noqa: E402
 
 PEOPLE["Jo"] = people.JO
@@ -30,6 +30,7 @@ QUESTIONS = {
        ("Hat das Backup geklappt?", "Backup: letzter Lauf 03:12, ok, 48,2 GB; Ordner Fotos übersprungen (Platte nicht eingehängt); nächster Lauf heute Nacht um 03:00", [r"48[.,]2", r"foto", r"platte|eingeh"])],
 "es": [("¿Necesito paraguas hoy?", "pronóstico para hoy: seco hasta las 14, después lluvia (90 %), 14 °C, viento de 35 km/h", [r"\b14|dos", r"90|noventa", r"lluvia|llueve|llover"]),
        ("¿Anduvo la copia de seguridad?", "copia de seguridad: última a las 03:12, ok, 48,2 GB; carpeta Fotos omitida (disco no montado); próxima esta noche a las 03:00", [r"48[.,]2", r"foto", r"disco|montad"])]}
+WOULD = {"en": "Should I buy a used e-bike?", "de": "Soll ich mir ein gebrauchtes E-Bike kaufen?", "es": "¿Me compro una bici eléctrica usada?"}          # for /twin ask: what would this person say?
 SYSTEM = "You are the personal assistant of the person who writes to you in a chat. Answer briefly, completely and correctly, in the language of the question."
 
 
@@ -45,11 +46,12 @@ def main():
         r = urllib.request.Request(o.url + "/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json", "Authorization": f"Bearer {o.key}"})
         return json.load(urllib.request.urlopen(r, timeout=300))["choices"][0]["message"]["content"] or ""
 
-    def ask(instructions, text, schema, max_tokens):
-        t = call([{"role": "system", "content": instructions}, {"role": "user", "content": text}], max_tokens=max_tokens,
+    def ask(instructions, text, schema, max_tokens, temperature=.3):
+        t = call([{"role": "system", "content": instructions}, {"role": "user", "content": text}], max_tokens=max_tokens, temperature=temperature,
                  response_format={"type": "json_schema", "json_schema": {"name": "carbon_twin", "schema": schema}}, **json.loads(o.learn))
         m = re.search(r"\{.*\}", t, re.S)
-        return json.loads(m[0]) if m else None
+        try: return json.loads(m[0]) if m else None
+        except ValueError: return None
 
     def answer(q, facts, card=""): return call([{"role": "system", "content": SYSTEM}, {"role": "user", "content": f"{q}\n\n[What you know about this: {facts}]" + card}], max_tokens=2500, **json.loads(o.chat)).strip()
 
@@ -60,17 +62,21 @@ def main():
         for i, (before, text) in enumerate(PEOPLE[name]):          # eight messages a day, one week
             lang = own.language(text, lang); twin.store.add(who, text, lang, False, before, 1.75e9 + i * 3 * 3600)
         twin.store.set(who, "lang", lang)
-        learner, rounds, answers, lost = twin.learner(who), [], [], []
-        while learner.due(who): rounds.append(learner.round(who))
-        p = twin.profile(who, lang)
+        learner, answers, before_pen, lost = twin.learner(who, True), [], [], []
+        got = learner.round(who); twin.remember(who); twin.practise(who); writer = twin.pen(who, lang)
+        p, mind = twin.profile(who, lang), twin.mind(who, lang)
         for i, (q, facts, must) in enumerate(QUESTIONS[lang]):
-            now, draw = p.now(f"{name}{i}")
-            answers.append(look.finish(answer(q, facts, f"\n\n{p.text()}\n{now}"), draw, lang, p.own)); lost += [x for x in must if not re.search(x, answers[-1], re.I)]
-        out["people"][name] = {"language": lang, "messages": len(PEOPLE[name]), "likeness": [r["likeness"] for r in rounds], "look": p.habits(), "words": [x for x, *_ in p.favourites], "leaves out": p.without,
-                               "reactions": p.reactions, "on trial": [t["text"] for t in twin.store.traits(who, "new", "used")], "answers": answers, "facts lost": lost, "/twin": twin.status(who), "/twin card": p.text(),
-                               "average": [[m["text"], m["average"]] for m in twin.store.said(who) if m["average"]]}
+            now, draw = p.now(f"{name}{i}", bool(writer))
+            plain = answer(q, facts, f"\n\n{p.text(bool(writer))}\n{p.fitting(q, pen=bool(writer))[0]}\n{now}")
+            new = writer.reply(plain, lambda t: look.finish(t, draw, lang, p.own)) if writer else None                                                    # one line per message
+            before_pen.append(plain); answers.append("\n".join(new) if new else look.finish(plain, draw, lang, p.own)); lost += [x for x in must if not re.search(x, answers[-1], re.I)]
+        said, proof = learner.speak(who, lang, WOULD[lang]) or ("", [])
+        out["people"][name] = {"language": lang, "messages": len(PEOPLE[name]), "likeness": got["likeness"], "ear": twin.ear(who, lang), "look": p.habits(), "words": [x for x, *_ in p.favourites], "leaves out": p.without,
+                               "reactions": p.reactions, "ways": [[moves.MOVES[k][1], round(f, 1)] for k, _, f in mind.striking()], "rarely": [[moves.MOVES[k][1], round(f, 1)] for k, _, f in mind.moves.missing()],
+                               "answers": answers, "before the pen": before_pen, "pairs": twin.store.paired(who, lang), "facts lost": lost, "would": [WOULD[lang], said, [t for t, _ in proof]], "ideas": learner.imagine(who, lang, 3), "/twin": twin.status(who), "/twin card": p.text(bool(writer)), "moments": p.fitting(QUESTIONS[lang][1][0])[0]}
         file.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
-        print(f"== {name} ({lang}): likeness {[r['likeness'] and round(r['likeness'], 2) for r in rounds]}, words {out['people'][name]['words']}, facts lost {lost}", *(f"\n   {q}  ->  {t!r}" for (q, *_), t in zip(QUESTIONS[lang], answers)), flush=True)
+        d = out["people"][name]
+        print(f"== {name} ({lang}): ways {d['ways']}, words {d['words']}, facts lost {lost}", f"{WOULD[lang]}  ->  {said!r}", f"ideas {d['ideas']}", *(f"{q}  ->  {t!r}" for (q, *_), t in zip(QUESTIONS[lang], answers)), sep="\n   ", flush=True)
     print("== without:", *(f"\n   {t!r}" for some in out["without"].values() for t in some))
 
 

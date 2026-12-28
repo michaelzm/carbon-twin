@@ -1,45 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 392.84" width="840" height="392.84" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="Carbon Twin: your agent, in your words. The same question, answered without and with the twin of four made-up people."><style>@keyframes s{0%{opacity:0;transform:translateY(8px)}2.5%{opacity:1;transform:none}23.5%{opacity:1}25%{opacity:0}100%{opacity:0}}.p{opacity:0;animation:s 14.4s infinite}#first{opacity:1}@media (prefers-reduced-motion:reduce){.p{animation:none}}</style>
-<rect x=".5" y=".5" width="839" height="391.84" rx="18" fill="#f6f8fa" stroke="#d5dce3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 519.8" width="840" height="519.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="Carbon Twin: your agent, in your words. The same question, answered without and with the twin of four made-up people."><style>@keyframes s{0%{opacity:0;transform:translateY(8px)}2.5%{opacity:1;transform:none}23.5%{opacity:1}25%{opacity:0}100%{opacity:0}}.p{opacity:0;animation:s 14.4s infinite}#first{opacity:1}@media (prefers-reduced-motion:reduce){.p{animation:none}}</style>
+<rect x=".5" y=".5" width="839" height="518.8" rx="18" fill="#f6f8fa" stroke="#d5dce3"/>
 <g transform="translate(40 58) scale(1.35)"><path d="M10 0h36a10 10 0 0 1 10 10v20a10 10 0 0 1 -10 10h-24l-12 11v-11a10 10 0 0 1 -10 -10v-20a10 10 0 0 1 10 -10z" fill="none" stroke="#191919" stroke-width="3" stroke-linejoin="round"/><g transform="translate(15 14)"><path d="M10 0h36a10 10 0 0 1 10 10v20a10 10 0 0 1 -10 10h-24l-12 11v-11a10 10 0 0 1 -10 -10v-20a10 10 0 0 1 10 -10z" fill="#1f6fcb"/><path d="M13 14h30M13 25h19" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></g>
 <text x="38" y="196" font-size="52" fill="#191919" font-weight="750">Carbon Twin</text>
 <text x="40" y="236" font-size="25" fill="#191919">Your agent, in your words.</text>
-<text x="40" y="286" font-size="18" fill="#5f6670">Learns how you write from your chats,</text>
-<text x="40" y="313" font-size="18" fill="#5f6670">tests itself every day,</text>
-<text x="40" y="340" font-size="18" fill="#5f6670">forgets what you stop doing.</text>
-<path d="M535.541 26h264.459a16 16 0 0 1 16 16v24.48a5 5 0 0 1 -5 5h-275.459a16 16 0 0 1 -16 -16v-13.48a16 16 0 0 1 16 -16z" fill="none" stroke="#b9c2cb"/>
-<text x="535.541" y="53.64" font-size="18" fill="#191919">Do I need an umbrella today?</text>
+<text x="40" y="286" font-size="18" fill="#5f6670">Learns how you write and think,</text>
+<text x="40" y="313" font-size="18" fill="#5f6670">gets better with every message,</text>
+<text x="40" y="340" font-size="18" fill="#5f6670">and proves it on the next one.</text>
+<path d="M570.297 26h229.703a16 16 0 0 1 16 16v24.48a5 5 0 0 1 -5 5h-240.703a16 16 0 0 1 -16 -16v-13.48a16 16 0 0 1 16 -16z" fill="none" stroke="#b9c2cb"/>
+<text x="570.297" y="53.64" font-size="18" fill="#191919">Can I freeze cooked rice?</text>
 <text x="428" y="103.48" font-size="15" fill="#5f6670" font-weight="600">Without Carbon Twin</text>
-<path d="M440 112.48h333.305a16 16 0 0 1 16 16v62.44a16 16 0 0 1 -16 16h-344.305a5 5 0 0 1 -5 -5v-73.44a16 16 0 0 1 16 -16z" fill="#e2e7ec"/>
-<text x="440" y="140.12" font-size="18" fill="#191919">Yes, if you'll be out after 2 pm — 90%</text>
-<text x="440" y="164.6" font-size="18" fill="#191919">chance of rain, 14 °C, and windy</text>
-<text x="440" y="189.08" font-size="18" fill="#191919">(35 km/h).</text>
+<path d="M440 112.48h346.228a16 16 0 0 1 16 16v62.44a16 16 0 0 1 -16 16h-357.228a5 5 0 0 1 -5 -5v-73.44a16 16 0 0 1 16 -16z" fill="#e2e7ec"/>
+<text x="440" y="140.12" font-size="18" fill="#191919">Yes. Cool it within an hour, freeze it for</text>
+<text x="440" y="164.6" font-size="18" fill="#191919">up to 3 months, and reheat it until</text>
+<text x="440" y="189.08" font-size="18" fill="#191919">steaming hot.</text>
 <g class="p" style="animation-delay:-0.5s" id="first">
 <text x="428" y="238.92" font-size="15" fill="#1f6fcb" font-weight="700">Kim’s twin</text>
-<path d="M440 247.92h347.337a16 16 0 0 1 16 16v86.92a16 16 0 0 1 -16 16h-358.337a5 5 0 0 1 -5 -5v-97.92a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
-<text x="440" y="275.56" font-size="18" fill="#ffffff">yeah after 2 pm lol. dry before that but</text>
-<text x="440" y="300.04" font-size="18" fill="#ffffff">90% rain after, 14 °C and wind</text>
-<text x="440" y="324.52" font-size="18" fill="#ffffff">35 km/h ngl. umbrella kinda useless in</text>
-<text x="440" y="349" font-size="18" fill="#ffffff">that wind tho 🔥</text>
+<path d="M440 247.92h282.361a16 16 0 0 1 16 16v13.48a16 16 0 0 1 -16 16h-293.361a5 5 0 0 1 -5 -5v-24.48a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
+<text x="440" y="275.56" font-size="18" fill="#ffffff">yesss, u can freeze cooked rice</text>
+<path d="M440 298.4h357.457a16 16 0 0 1 16 16v37.96a16 16 0 0 1 -16 16h-368.457a5 5 0 0 1 -5 -5v-48.96a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
+<text x="440" y="326.04" font-size="18" fill="#ffffff">cool it within an hour tho, freeze it for up</text>
+<text x="440" y="350.52" font-size="18" fill="#ffffff">to 3 months</text>
+<path d="M440 373.36h262.201a16 16 0 0 1 16 16v13.48a16 16 0 0 1 -16 16h-273.201a5 5 0 0 1 -5 -5v-24.48a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
+<text x="440" y="401" font-size="18" fill="#ffffff">reheat it until its steaming hot</text>
+<path d="M440 423.84h330.543a16 16 0 0 1 16 16v37.96a16 16 0 0 1 -16 16h-341.543a5 5 0 0 1 -5 -5v-48.96a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
+<text x="440" y="451.48" font-size="18" fill="#ffffff">what if u portion it first so u only thaw</text>
+<text x="440" y="475.96" font-size="18" fill="#ffffff">what u need lol</text>
 </g>
 <g class="p" style="animation-delay:3.1s">
 <text x="428" y="238.92" font-size="15" fill="#1f6fcb" font-weight="700">Tom’s twin</text>
-<path d="M440 247.92h346.772a16 16 0 0 1 16 16v62.44a16 16 0 0 1 -16 16h-357.772a5 5 0 0 1 -5 -5v-73.44a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
-<text x="440" y="275.56" font-size="18" fill="#ffffff">Yeah, take one if you're out after 2 pm</text>
-<text x="440" y="300.04" font-size="18" fill="#ffffff">mate. Dry until then, then 90% rain at</text>
-<text x="440" y="324.52" font-size="18" fill="#ffffff">14 °C with 35 km/h wind</text>
+<path d="M440 247.92h344.01a16 16 0 0 1 16 16v13.48a16 16 0 0 1 -16 16h-355.01a5 5 0 0 1 -5 -5v-24.48a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
+<text x="440" y="275.56" font-size="18" fill="#ffffff">Yeah you can freeze cooked rice mate</text>
+<path d="M440 298.4h188.234a16 16 0 0 1 16 16v13.48a16 16 0 0 1 -16 16h-199.234a5 5 0 0 1 -5 -5v-24.48a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
+<text x="440" y="326.04" font-size="18" fill="#ffffff">Cool it within an hour</text>
+<path d="M440 348.88h217.385a16 16 0 0 1 16 16v13.48a16 16 0 0 1 -16 16h-228.385a5 5 0 0 1 -5 -5v-24.48a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
+<text x="440" y="376.52" font-size="18" fill="#ffffff">Freeze it up to 3 months</text>
+<path d="M440 399.36h226.336a16 16 0 0 1 16 16v13.48a16 16 0 0 1 -16 16h-237.336a5 5 0 0 1 -5 -5v-24.48a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
+<text x="440" y="427" font-size="18" fill="#ffffff">Reheat it till steaming hot</text>
 </g>
 <g class="p" style="animation-delay:6.7s">
 <text x="428" y="238.92" font-size="15" fill="#1f6fcb" font-weight="700">Eleanor’s twin</text>
-<path d="M440 247.92h337.277a16 16 0 0 1 16 16v62.44a16 16 0 0 1 -16 16h-348.277a5 5 0 0 1 -5 -5v-73.44a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
-<text x="440" y="275.56" font-size="18" fill="#ffffff">Yes, rather, if out after 2 pm; dry until</text>
-<text x="440" y="300.04" font-size="18" fill="#ffffff">then, then 90 % rain at 14 °C, wind</text>
-<text x="440" y="324.52" font-size="18" fill="#ffffff">35 km/h.</text>
+<path d="M440 247.92h347.397a16 16 0 0 1 16 16v62.44a16 16 0 0 1 -16 16h-358.397a5 5 0 0 1 -5 -5v-73.44a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
+<text x="440" y="275.56" font-size="18" fill="#ffffff">Yes. Cool cooked rice within an hour,</text>
+<text x="440" y="300.04" font-size="18" fill="#ffffff">freeze it for up to 3 months, and reheat</text>
+<text x="440" y="324.52" font-size="18" fill="#ffffff">it until it is steaming hot.</text>
 </g>
 <g class="p" style="animation-delay:10.3s">
 <text x="428" y="238.92" font-size="15" fill="#1f6fcb" font-weight="700">Sam’s twin</text>
-<path d="M440 247.92h359.695a16 16 0 0 1 16 16v62.44a16 16 0 0 1 -16 16h-370.695a5 5 0 0 1 -5 -5v-73.44a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
-<text x="440" y="275.56" font-size="18" fill="#ffffff">yes if youre out after 2pm. dry until then,</text>
-<text x="440" y="300.04" font-size="18" fill="#ffffff">then 90% rain. 14 degrees and 35 km/h</text>
-<text x="440" y="324.52" font-size="18" fill="#ffffff">wind, so take a sturdy one</text>
+<path d="M440 247.92h265.527a16 16 0 0 1 16 16v13.48a16 16 0 0 1 -16 16h-276.527a5 5 0 0 1 -5 -5v-24.48a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
+<text x="440" y="275.56" font-size="18" fill="#ffffff">yes, freeze cooked rice works</text>
+<path d="M440 298.4h168.074a16 16 0 0 1 16 16v13.48a16 16 0 0 1 -16 16h-179.074a5 5 0 0 1 -5 -5v-24.48a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
+<text x="440" y="326.04" font-size="18" fill="#ffffff">cool within an hour</text>
+<path d="M440 348.88h222.99a16 16 0 0 1 16 16v13.48a16 16 0 0 1 -16 16h-233.99a5 5 0 0 1 -5 -5v-24.48a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
+<text x="440" y="376.52" font-size="18" fill="#ffffff">up to 3 months in freezer</text>
+<path d="M440 399.36h202.81a16 16 0 0 1 16 16v13.48a16 16 0 0 1 -16 16h-213.81a5 5 0 0 1 -5 -5v-24.48a16 16 0 0 1 16 -16z" fill="#1f6fcb"/>
+<text x="440" y="427" font-size="18" fill="#ffffff">reheat till steaming hot</text>
 </g>
 </svg>

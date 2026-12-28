@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 627.92" width="840" height="627.92" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="The matrix: one row for every message, one column for every word, a 1 where the word is in the message. The rows that share the rarest words with the reply show how you said it last time.">
+<text x="0" y="24" font-size="21" fill="#efefef" font-weight="700">The matrix: how did you say something like this last time?</text>
+<text x="0" y="58" font-size="15" fill="#9da5ae" font-weight="600">What your agent wants to say</text>
+<path d="M16 68h549.058a16 16 0 0 1 16 16v37.96a16 16 0 0 1 -16 16h-560.058a5 5 0 0 1 -5 -5v-48.96a16 16 0 0 1 16 -16z" fill="#2d333b"/>
+<text x="16" y="95.64" font-size="18" fill="#efefef">The washing machine is done. Shall I remind you again in ten</text>
+<text x="16" y="120.12" font-size="18" fill="#efefef">minutes?</text>
+<text x="0" y="219.96" font-size="15" fill="#9da5ae" font-weight="600">Your messages, said formally</text>
+<text x="553" y="219.96" font-size="15" fill="#9da5ae" font-weight="600">What you really typed</text>
+<text x="313" y="219.96" font-size="14.5" fill="#efefef" transform="rotate(-52 313 219.96)">washing</text>
+<text x="346" y="219.96" font-size="14.5" fill="#efefef" transform="rotate(-52 346 219.96)">machine</text>
+<text x="379" y="219.96" font-size="14.5" fill="#efefef" transform="rotate(-52 379 219.96)">done</text>
+<text x="412" y="219.96" font-size="14.5" fill="#efefef" transform="rotate(-52 412 219.96)">remind</text>
+<text x="445" y="219.96" font-size="14.5" fill="#efefef" transform="rotate(-52 445 219.96)">again</text>
+<text x="478" y="219.96" font-size="14.5" fill="#efefef" transform="rotate(-52 478 219.96)">ten</text>
+<text x="511" y="219.96" font-size="14.5" fill="#efefef" transform="rotate(-52 511 219.96)">minutes</text>
+<text x="0" y="253.96" font-size="14.5" fill="#efefef">The washing machine is very loud.</text>
+<rect x="301.5" y="232.96" width="29" height="30" rx="6" fill="#1f6feb"/>
+<text x="316.5" y="252.96" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<rect x="334.5" y="232.96" width="29" height="30" rx="6" fill="#1f6feb"/>
+<text x="349.5" y="252.96" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<rect x="367.5" y="232.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="382.5" y="252.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="400.5" y="232.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="415.5" y="252.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="433.5" y="232.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="448.5" y="252.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="466.5" y="232.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="481.5" y="252.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="499.5" y="232.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="514.5" y="252.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<path d="M569 230.96h198.566a16 16 0 0 1 16 16v8.72a16 16 0 0 1 -16 16h-209.566a5 5 0 0 1 -5 -5v-19.72a16 16 0 0 1 16 -16z" fill="#1f6feb"/>
+<text x="569" y="255.17" font-size="14.5" fill="#ffffff">washing machine is so loud</text>
+<text x="0" y="295.96" font-size="14.5" fill="#efefef">I will remind you in ten minutes.</text>
+<rect x="301.5" y="274.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="316.5" y="294.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="334.5" y="274.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="349.5" y="294.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="367.5" y="274.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="382.5" y="294.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="400.5" y="274.96" width="29" height="30" rx="6" fill="#1f6feb"/>
+<text x="415.5" y="294.96" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<rect x="433.5" y="274.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="448.5" y="294.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="466.5" y="274.96" width="29" height="30" rx="6" fill="#1f6feb"/>
+<text x="481.5" y="294.96" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<rect x="499.5" y="274.96" width="29" height="30" rx="6" fill="#1f6feb"/>
+<text x="514.5" y="294.96" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<path d="M569 272.96h108.321a16 16 0 0 1 16 16v8.72a16 16 0 0 1 -16 16h-119.321a5 5 0 0 1 -5 -5v-19.72a16 16 0 0 1 16 -16z" fill="#1f6feb"/>
+<text x="569" y="297.17" font-size="14.5" fill="#ffffff">ill poke u in ten</text>
+<text x="0" y="337.96" font-size="14.5" fill="#efefef">The dishwasher is done.</text>
+<rect x="301.5" y="316.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="316.5" y="336.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="334.5" y="316.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="349.5" y="336.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="367.5" y="316.96" width="29" height="30" rx="6" fill="#1f6feb"/>
+<text x="382.5" y="336.96" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<rect x="400.5" y="316.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="415.5" y="336.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="433.5" y="316.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="448.5" y="336.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="466.5" y="316.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="481.5" y="336.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="499.5" y="316.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="514.5" y="336.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<path d="M569 314.96h151.633a16 16 0 0 1 16 16v8.72a16 16 0 0 1 -16 16h-162.633a5 5 0 0 1 -5 -5v-19.72a16 16 0 0 1 16 -16z" fill="#1f6feb"/>
+<text x="569" y="339.17" font-size="14.5" fill="#ffffff">dishwashers done lol</text>
+<text x="0" y="379.96" font-size="14.5" fill="#9da5ae">Shall I try it again?</text>
+<rect x="301.5" y="358.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="316.5" y="378.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="334.5" y="358.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="349.5" y="378.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="367.5" y="358.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="382.5" y="378.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="400.5" y="358.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="415.5" y="378.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="433.5" y="358.96" width="29" height="30" rx="6" fill="#1f6feb"/>
+<text x="448.5" y="378.96" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<rect x="466.5" y="358.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="481.5" y="378.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="499.5" y="358.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="514.5" y="378.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<path d="M569 356.96h146.225a16 16 0 0 1 16 16v8.72a16 16 0 0 1 -16 16h-157.225a5 5 0 0 1 -5 -5v-19.72a16 16 0 0 1 16 -16z" fill="#2d333b"/>
+<text x="569" y="381.17" font-size="14.5" fill="#efefef">want me to try again</text>
+<text x="0" y="421.96" font-size="14.5" fill="#9da5ae">The printer has run out of paper.</text>
+<rect x="301.5" y="400.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="316.5" y="420.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="334.5" y="400.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="349.5" y="420.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="367.5" y="400.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="382.5" y="420.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="400.5" y="400.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="415.5" y="420.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="433.5" y="400.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="448.5" y="420.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="466.5" y="400.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="481.5" y="420.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="499.5" y="400.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="514.5" y="420.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<path d="M569 398.96h132.697a16 16 0 0 1 16 16v8.72a16 16 0 0 1 -16 16h-143.697a5 5 0 0 1 -5 -5v-19.72a16 16 0 0 1 16 -16z" fill="#2d333b"/>
+<text x="569" y="423.17" font-size="14.5" fill="#efefef">printer outta paper</text>
+<text x="0" y="463.96" font-size="14.5" fill="#9da5ae">I am on the train now.</text>
+<rect x="301.5" y="442.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="316.5" y="462.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="334.5" y="442.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="349.5" y="462.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="367.5" y="442.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="382.5" y="462.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="400.5" y="442.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="415.5" y="462.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="433.5" y="442.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="448.5" y="462.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="466.5" y="442.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="481.5" y="462.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<rect x="499.5" y="442.96" width="29" height="30" rx="6" fill="#2d333b"/>
+<text x="514.5" y="462.96" font-size="14" fill="#9da5ae" text-anchor="middle">0</text>
+<path d="M569 440.96h100.201a16 16 0 0 1 16 16v8.72a16 16 0 0 1 -16 16h-111.201a5 5 0 0 1 -5 -5v-19.72a16 16 0 0 1 16 -16z" fill="#2d333b"/>
+<text x="569" y="465.17" font-size="14.5" fill="#efefef">on the train rn</text>
+<text x="0" y="515.96" font-size="16.5" fill="#9da5ae">The best matches become examples.</text>
+<text x="0" y="539.885" font-size="16.5" fill="#9da5ae">The model writes six drafts from them.</text>
+<text x="0" y="563.81" font-size="16.5" fill="#9da5ae">The one the others agree with wins,</text>
+<text x="0" y="587.735" font-size="16.5" fill="#9da5ae">if it still says the same.</text>
+<text x="330" y="511.96" font-size="15" fill="#338ced" font-weight="700">What reaches you</text>
+<path d="M346 523.96h216.256a16 16 0 0 1 16 16v13.48a16 16 0 0 1 -16 16h-227.256a5 5 0 0 1 -5 -5v-24.48a16 16 0 0 1 16 -16z" fill="#1f6feb"/>
+<text x="346" y="551.6" font-size="18" fill="#ffffff">washing machines done</text>
+<path d="M346 574.44h285.768a16 16 0 0 1 16 16v13.48a16 16 0 0 1 -16 16h-296.768a5 5 0 0 1 -5 -5v-24.48a16 16 0 0 1 16 -16z" fill="#1f6feb"/>
+<text x="346" y="602.08" font-size="18" fill="#ffffff">want me to poke u again in ten?</text>
+</svg>

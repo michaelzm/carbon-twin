@@ -1,23 +1,19 @@
 """Draws the pictures of the README, light and dark, from docs/demo.json (real answers for made-up people, see demo.py) and docs/measured.json (the tests).
 
-    python3 docs/images.py            no packages needed
+    python3 docs/images.py            all of them; or only some: images.py curve loop. No packages needed
 """
 import json
 import re
-import statistics
+import math
 import sys
 from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "tests"))
-import load  # noqa: E402,F401
-from carbon_twin import learn  # noqa: E402
-
 DEMO, MEASURED, OUT = json.loads((HERE / "demo.json").read_text()), json.loads((HERE / "measured.json").read_text()), HERE / "images"
 W = 840
-THEMES = {"light": {"card": "#f6f8fa", "line": "#d5dce3", "ink": "#191919", "soft": "#5f6670", "plain": "#e2e7ec", "twin": "#1f6fcb", "mark": "#1f6fcb", "faint": "#b9c2cb", "band": "#1f6fcb"},
-          "dark": {"card": "#161b22", "line": "#30363d", "ink": "#efefef", "soft": "#9da5ae", "plain": "#2d333b", "twin": "#1f6feb", "mark": "#338ced", "faint": "#565e68", "band": "#338ced"}}
+THEMES = {"light": {"card": "#f6f8fa", "line": "#d5dce3", "ink": "#191919", "soft": "#5f6670", "plain": "#e2e7ec", "twin": "#1f6fcb", "mark": "#1f6fcb", "faint": "#b9c2cb", "band": "#1f6fcb", "a": "#257de0", "b": "#f47230", "c": "#00b894"},
+          "dark": {"card": "#161b22", "line": "#30363d", "ink": "#efefef", "soft": "#9da5ae", "plain": "#2d333b", "twin": "#1f6feb", "mark": "#338ced", "faint": "#565e68", "band": "#338ced", "a": "#338ced", "b": "#e76624", "c": "#00a888"}}
 FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif"
 WIDE = dict(zip(" !\"#$%&'()*+,-./0123456789:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz¿¡°·", (
     278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, *[556] * 10, 278, 278, 556, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722,
@@ -55,6 +51,9 @@ class Pen:
 
     def bubble(self, x, y, s, most, size=18, kind="twin", right=False):
         """a speech bubble around the text; x is its left edge (or the right one) -> lower edge"""
+        if "\n" in s and kind == "twin":                    # several messages: one bubble each
+            for part in s.split("\n"): y = self.bubble(x, y, part, most, size, kind, right) + 5
+            return y - 5
         rows = wrap(s, size, most - 32); w, h = min(most, max(width(r, size) for r in rows) + 32), len(rows) * size * 1.36 + 21
         x0, a, b = (x - w, 16, 5) if right else (x, 5, 16)
         line = f' stroke="{self.c["faint"]}"' if kind == "empty" else ""
@@ -112,9 +111,9 @@ def person(p, x, y, w, name, question, ask=False, note=""):
 
 
 def hero(p):
-    q, names, each = 0, ["Kim", "Tom", "Eleanor", "Sam"], 3.6
+    q, names, each = 3, ["Kim", "Tom", "Eleanor", "Sam"], 3.6
     p.logo(40, 58, 1.35).text(38, 196, "Carbon Twin", 52, weight=750).text(40, 236, "Your agent, in your words.", 25, "ink")
-    p.lines(40, 286, ["Learns how you write from your chats,", "tests itself every day,", "forgets what you stop doing."], 18, "soft", 1.5)
+    p.lines(40, 286, ["Learns how you write and think,", "gets better with every message,", "and proves it on the next one."], 18, "soft", 1.5)
     x, w = 424, 392
     y = p.bubble(x + w, 26, DEMO["questions"]["en"][q][0], w, 18, "empty", True)
     p.text(x + 4, y + 32, "Without Carbon Twin", 15, "soft", 600); y = p.bubble(x, y + 41, DEMO["without"]["en"][q], w, 18, "plain") + 32
@@ -151,84 +150,100 @@ def world(p):
 
 
 def loop(p):
-    real, average = next(x for x in DEMO["people"]["Kim"]["average"] if x[0].startswith("five??"))
-    w, h, gap = 366, 190, W - 2 * 366
+    w, h, gap = 366, 196, W - 2 * 366
     spots = [(0, 0), (w + gap, 0), (w + gap, h + 74), (0, h + 74)]
-    heads = ["1  You write", "2  An average person writes", "3  The difference is a bet", "4  Your next messages decide"]
+    heads = ["1  You write", "2  It guesses before it learns", "3  It learns, one small step", "4  The next answer uses it"]
     for (x, y), t in zip(spots, heads): p.box(x + .5, y + .5, w - 1, h, "card", 18, "line").text(x + 22, y + 37, t, 18.5, weight=700)
-    p.bubble(22, 58, real, w - 44, 19); p.bubble(w + gap + 22, 58, average, w - 44, 19, "plain")
-    p.text(22, h - 24, "As always, in the chat with your agent.", 17, "soft").text(w + gap + 22, h - 24, "Your own model writes this version.", 17, "soft")
-    x, y = spots[2]; at = p.chips(x + 22, y + 58, ["ngl", "kinda", "thats", "small letters"], w - 44, 17, "mark")
-    p.lines(x + 22, at + 30, ["What both would say is ordinary.", "What only you say might be you."], 17, "soft")
+    p.bubble(22, 58, "five?? ngl thats kinda wild", w - 44, 19); p.lines(22, h - 46, ["As always, in the chat with", "your agent."], 17, "soft")
+    x, y = spots[1]; at = p.chips(x + 22, y + 56, ["you", "one of nine strangers"], w - 44, 17, "mark")
+    p.lines(x + 22, at + 34, ["Every message is a test it cannot", "cheat in. That is how you can see", "whether it really knows you."], 17, "soft")
+    x, y = spots[2]
+    for i, (a, b) in enumerate((("Voice", "131,072 weights, a few move"), ("Moves", "jokes, asks why, contradicts"), ("Moments", "what was said, what you said"), ("Habits", "your phrases, your subjects"))): p.text(x + 22, y + 74 + i * 29, a, 16, weight=700).text(x + 112, y + 74 + i * 29, b, 15.5, "soft")
     x, y = spots[3]
-    p.add(f'<path d="M{x + 25} {y + 74}l6 7 12 -14" fill="none" stroke="{p.c["mark"]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>').lines(x + 56, y + 79, ["It shows up again: it stays, and", "your agent starts using it."], 17)
-    p.add(f'<path d="M{x + 27} {y + 131}l12 12m0 -12l-12 12" stroke="{p.c["soft"]}" stroke-width="3" stroke-linecap="round"/>').lines(x + 56, y + 143, ["Everybody does it, or you stopped:", "it is forgotten."], 17)
+    p.lines(x + 22, y + 74, ["What you would look at first, then", "the matrix: how you said something", "like it. Drafts, a vote, two checks."], 17); p.text(x + 22, y + h - 22, "The facts stay what they are.", 17, "soft")
     head = lambda x, y, dx, dy: f'<path d="M{x + 7 * dy - 9 * dx} {y + 7 * dx - 9 * dy}L{x} {y}L{x - 7 * dy - 9 * dx} {y - 7 * dx - 9 * dy}" fill="none" stroke="{p.c["mark"]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
     def arrow(x1, y1, x2, y2):
         dx, dy = (x2 > x1) - (x2 < x1), (y2 > y1) - (y2 < y1)
         p.add(f'<path d="M{x1} {y1}L{x2} {y2}" stroke="{p.c["mark"]}" stroke-width="3" stroke-linecap="round"/>').add(head(x2, y2, dx, dy))
     m = h + 37
     arrow(w + 24, h / 2, W - w - 24, h / 2); arrow(W - w / 2, h + 16, W - w / 2, h + 58); arrow(W - w - 24, 1.5 * h + 74, w + 24, 1.5 * h + 74); arrow(w / 2, h + 58, w / 2, h + 16)
-    p.text(w / 2 + 20, m + 6, "every day again", 17, "soft")
-    p.save("loop", 2 * h + 75, "How it learns: you write, an average person would write it differently, the difference is a bet, your next messages decide whether it stays.")
+    p.text(w / 2 + 20, m + 6, "with every message", 17, "soft")
+    p.save("loop", 2 * h + 75, "How it learns: you write, it guesses whether that was you or a stranger, it learns one small step, the next answer uses it.")
 
 
-def likeness(p):
-    runs = MEASURED["likeness"]; dots = [(i, v) for r in runs for i, v in enumerate([x for x in r if x is not None], 1)]
-    values = [v for _, v in dots]; inside = sum(.8 <= v <= 1.2 for v in values); last = max(i for i, _ in dots)
-    left, right, top, base = 66, W - 176, 84, 400
-    X, Y = (lambda i: left + 50 + (i - 1) * (right - left - 90) / (last - 1)), (lambda v: base - v * (base - top) / 2.2)
-    p.text(0, 24, "Does the twin sound like the person?", 21, weight=700).text(0, 50, f"Every dot is a test with one of {sum(any(x is not None for x in r) for r in runs)} strangers, on messages the twin had not seen.", 16, "soft")
-    p.add(f'<rect x="{left}" y="{Y(1.2):g}" width="{right - left}" height="{Y(.8) - Y(1.2):g}" fill="{p.c["band"]}" opacity=".13"/>')
-    for v in (0, .5, 1, 1.5, 2): p.add(f'<path d="M{left} {Y(v):g}H{right}" stroke="{p.c["line"]}"/>').text(left - 10, Y(v) + 5, f"{v:.0%}", 15, "soft", anchor="end")
-    p.add(f'<path d="M{left} {Y(1):g}H{right}" stroke="{p.c["soft"]}" stroke-width="1.5" stroke-dasharray="6 4"/>')
-    for y, a, b in ((Y(1), "The person", "100%"), (Y(0), "Average person", "0%")): p.text(right + 12, y - 2, a, 16, weight=600).text(right + 12, y + 18, b, 15, "soft")
-    p.text(right + 12, Y(2) + 5, "Overdone", 16, "soft")
-    for i in range(1, last + 1):
-        placed = []
-        for v in sorted(v for k, v in dots if k == i):                       # dots that would overlap move aside
-            dx = next(d for d in (0, 13, -13, 26, -26, 39, -39) if all(abs(Y(v) - y) > 12 or abs(d - x) > 12 for x, y in placed)); placed.append((dx, Y(v)))
-            p.add(f'<circle cx="{X(i) + dx:g}" cy="{Y(v):g}" r="6" fill="{p.c["mark"]}" stroke="{p.c["page"] if "page" in p.c else "none"}" stroke-width="2"/>')
-        p.text(X(i), base + 24, ("1st", "2nd", "3rd")[i - 1] if i < 4 else f"{i}th", 15, "soft", anchor="middle")
-    p.text((left + right) / 2, base + 50, "test of the same person", 15, "soft", anchor="middle")
-    p.lines(0, base + 86, [f"{len(values)} tests, median {statistics.median(values):.0%}. {inside} of them lie in the blue band between 80 and 120%.", "Later tests exist only for people who wrote more."], 16, "soft")
-    p.save("likeness", base + 118, f"{len(values)} tests with strangers: median likeness {statistics.median(values):.0%}, {inside} of them between 80 and 120 percent.")
+def matrix(p):
+    """how the pen finds its examples, with made-up messages"""
+    reply = "The washing machine is done. Shall I remind you again in ten minutes?"
+    words = ["washing", "machine", "done", "remind", "again", "ten", "minutes"]
+    rows = [("The washing machine is very loud.", "washing machine is so loud"), ("I will remind you in ten minutes.", "ill poke u in ten"), ("The dishwasher is done.", "dishwashers done lol"),
+            ("Shall I try it again?", "want me to try again"), ("The printer has run out of paper.", "printer outta paper"), ("I am on the train now.", "on the train rn")]
+    own = [set(re.findall(r"[a-z]+", a.lower())) for a, _ in rows]
+    rare = {w: math.log(1 + len(rows) / (1 + sum(w in o for o in own))) for w in words}
+    fit = [sum(rare[w] ** 2 for w in words if w in o) for o in own]; best = sorted(range(len(rows)), key=lambda i: -fit[i])[:3]
+    p.text(0, 24, "The matrix: how did you say something like this last time?", 21, weight=700)
+    p.text(0, 58, "What your agent wants to say", 15, "soft", 600); y = p.bubble(0, 68, reply, 620, 18, "plain")
+    x0, cell, top = 300, 33, y + 92
+    p.text(0, top - 10, "Your messages, said formally", 15, "soft", 600).text(x0 + len(words) * cell + 22, top - 10, "What you really typed", 15, "soft", 600)
+    for k, w in enumerate(words): p.add(f'<text x="{x0 + k * cell + 13}" y="{top - 10}" font-size="14.5" fill="{p.c["ink"]}" transform="rotate(-52 {x0 + k * cell + 13} {top - 10})">{w}</text>')
+    for i, (formal, typed) in enumerate(rows):
+        at, on = top + i * 42, i in best
+        p.text(0, at + 24, formal, 14.5, "ink" if on else "soft")
+        for k, w in enumerate(words):
+            one = w in own[i]
+            p.box(x0 + k * cell + 1.5, at + 3, cell - 4, 30, "twin" if one else "plain", 6).text(x0 + k * cell + cell / 2, at + 23, "1" if one else "0", 14, "#ffffff" if one else "soft", 700 if one else 400, "middle")
+        p.bubble(x0 + len(words) * cell + 22, at + 1, typed, W - x0 - len(words) * cell - 22, 14.5, "twin" if on else "plain")
+    y = top + len(rows) * 42 + 34
+    p.lines(0, y, ["The best matches become examples.", "The model writes six drafts from them.", "The one the others agree with wins,", "if it still says the same."], 16.5, "soft", 1.45)
+    p.text(x0 + 30, y - 4, "What reaches you", 15, "mark", 700); low = p.bubble(x0 + 30, y + 8, "washing machines done\nwant me to poke u again in ten?", 420, 18)
+    p.save("matrix", max(low, y + 84) + 8, "The matrix: one row for every message, one column for every word, a 1 where the word is in the message. The rows that share the rarest words with the reply show how you said it last time.")
 
 
-def life(p):
-    """the plugin's own scoring, fed with a habit that is dropped after ten days and with a wrong guess"""
-    def run(signs):
-        out, points = [0.0], 0.0
-        for s in signs:
-            points = min(learn.TOP, points * learn.FADE + learn.Learner.bet(*s, 24)); out.append(points)
-            if points <= -1 or (points < learn.DROP and len(out) > 6): break
-        return out
-    habit, guess, stop = run([(3, 0, 0)] * 10 + [(0, 0, 0)] * 40), run([(1, 3, 0)] * 9), 10
-    left, right, top, base, days = 40, W - 150, 84, 384, len(habit) + 1
-    X, Y = (lambda d: left + d * (right - left) / days), (lambda v: base - 56 - v * (base - 56 - top) / 8.4)
-    p.text(0, 24, "The life of a habit", 21, weight=700).text(0, 50, "Points of a trait, one round of learning a day. Simulated with the plugin\u2019s own scoring.", 16, "soft")
-    for v in (0, 2, 4, 6, 8): p.add(f'<path d="M{left} {Y(v):g}H{right}" stroke="{p.c["line"]}"/>').text(left - 10, Y(v) + 5, str(v), 15, "soft", anchor="end")
-    for v, t in ((learn.USE, "used from 2 on"), (learn.DROP, "forgotten below 1")): p.add(f'<path d="M{left} {Y(v):g}H{right}" stroke="{p.c["soft"]}" stroke-width="1.5" stroke-dasharray="6 4"/>').text(right + 10, Y(v) + 5, t, 15, "soft")
-    path = lambda run: "M" + "L".join(f"{X(d):.1f} {Y(v):.1f}" for d, v in enumerate(run))
-    p.add(f'<path d="{path(guess)}" fill="none" stroke="{p.c["faint"]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>').add(f'<path d="{path(habit)}" fill="none" stroke="{p.c["mark"]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
-    use = next(d for d, v in enumerate(habit) if v >= learn.USE)
-    for d, v, c in ((0, 0, "mark"), (use, habit[use], "mark"), (stop, habit[stop], "mark"), (len(habit) - 1, habit[-1], "mark"), (len(guess) - 1, guess[-1], "faint")): p.add(f'<circle cx="{X(d):.1f}" cy="{Y(v):.1f}" r="6" fill="{p.c[c]}"/>')
-    p.text(X(use) + 14, Y(habit[use]) + 12, f"day {use}: proven, in use", 16, weight=600).text(X(stop) + 14, Y(habit[stop]) - 6, f"day {stop}: you stop doing it", 16, weight=600)
-    p.text(X(len(habit) - 1), Y(0) + 24, f"day {len(habit) - 1}: forgotten", 16, weight=600, anchor="middle").text(X(len(guess) - 1) + 14, Y(guess[-1]) + 6, "a wrong guess: everybody does that, so it goes", 16, "soft")
-    for d in range(0, days + 1, 5): p.text(X(d), base + 22, f"day {d}" if d else "0", 15, "soft", anchor="middle")
-    p.save("life", base + 34, f"A trait is used from day {use}, the person drops the habit on day {stop}, on day {len(habit) - 1} it is forgotten.")
+def curve(p):
+    rows = [dict(r, points=[q for q in r["points"] if q[2] >= 4]) for r in MEASURED["curve"]]; rows = [r for r in rows if len(r["points"]) >= 4]
+    left, right, top, base = 54, W - 250, 112, 424
+    X, Y = (lambda n: left + 16 + math.log10(n / 10) * (right - left - 32) / math.log10(300)), (lambda v: base - v * (base - top) / .9)
+    p.text(0, 24, "The more it has read, the better it knows somebody", 21, weight=700)
+    p.lines(0, 50, ["Ten messages, one by the person and nine by others in a very similar moment.", f"How often does it find the right one? {sum(r['people'] for r in rows)} strangers, on messages it had never seen."], 16, "soft")
+    for v in (0, .2, .4, .6, .8): p.add(f'<path d="M{left} {Y(v):g}H{right}" stroke="{p.c["line"]}"/>').text(left - 10, Y(v) + 5, f"{v:.0%}", 15, "soft", anchor="end")
+    p.add(f'<path d="M{left} {Y(.1):g}H{right}" stroke="{p.c["soft"]}" stroke-width="1.5" stroke-dasharray="6 4"/>').text(right + 14, Y(.1) + 5, "guessing: 10%", 15, "soft")
+    for n in (10, 30, 100, 300, 1000, 3000): p.text(X(n), base + 24, f"{n:,}", 15, "soft", anchor="middle")
+    p.text((left + right) / 2, base + 50, "messages of the person it has learned from", 15, "soft", anchor="middle")
+    for r, c in zip(rows, "abc"):
+        p.add(f'<path d="M{"L".join(f"{X(n):.1f} {Y(v):.1f}" for n, v, _ in r["points"])}" fill="none" stroke="{p.c[c]}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')
+        for n, v, _ in r["points"]: p.add(f'<circle cx="{X(n):.1f}" cy="{Y(v):.1f}" r="5" fill="{p.c[c]}" stroke="{p.c["page"]}" stroke-width="2"/>')
+        n, v, _ = r["points"][-1]; p.text(X(n), Y(v) + (24 if c == "b" else -13), f"{v:.0%}", 16, weight=700, anchor="middle")
+    y = Y(.86)
+    for r, c in zip(rows, "abc"):
+        a, b = r["name"].split(", "); p.add(f'<path d="M{right + 14} {y - 5:g}h22" stroke="{p.c[c]}" stroke-width="2.5" stroke-linecap="round"/><circle cx="{right + 25}" cy="{y - 5:g}" r="5" fill="{p.c[c]}"/>').text(right + 44, y, a.replace("People writing to", "Writing to").replace("People in", "In"), 15, weight=600).text(right + 44, y + 19, f"{b}, {r['people']} people", 15, "soft")
+        y += 50
+    p.save("curve", base + 64, "Learning curve: " + "; ".join(f"{r['name']}: " + ", ".join(f"{n} messages {v:.0%}" for n, v, _ in r["points"]) for r in rows) + ". Guessing: 10%.")
 
 
-def numbers(p):
-    tiles = MEASURED["tiles"]; w = (W - 14 * (len(tiles) - 1)) / len(tiles)
-    for i, (value, label) in enumerate(tiles):
-        x = i * (w + 14); p.box(x + .5, .5, w - 1, 137, "card", 16, "line").text(x + 18, 54, value, 29, weight=700).lines(x + 18, 84, wrap(label, 15, w - 32), 15, "soft", 1.3)
-    p.save("numbers", 138, ". ".join(f"{v}: {t}" for v, t in tiles))
+def minds(p):
+    """what sets the four apart, counted and compared with the norm: more often to the right, less often to the left, twice and half are equally far"""
+    names, w = ["Kim", "Tom", "Eleanor", "Sam"], (W - 20) / 2
+    of = {n: sorted(DEMO["people"][n]["ways"][:3] + [x for x in DEMO["people"][n]["rarely"] if x[1] > 0][:3], key=lambda x: -x[1]) for n in names}
+    far = max(abs(math.log2(f)) for some in of.values() for _, f in some)
+    p.text(0, 24, "How they think, compared with 4,340 other people", 21, weight=700).text(0, 50, "How many times as often as usual, after 56 messages. Only what clearly sets somebody apart.", 16, "soft")
+    y = 72
+    for pair in (names[:2], names[2:]):
+        h = 62 + 46 * max(1, *(len(of[n]) for n in pair))
+        for i, n in enumerate(pair):
+            x = i * (w + 20); mid = x + w * .45; room = w * .45 - 70
+            p.box(x + .5, y + .5, w - 1, h, "card", 18, "line").text(x + 22, y + 36, n, 20, weight=700)
+            for j, (what, f) in enumerate(of[n]):
+                at, long = y + 66 + 46 * j, max(6, room * abs(math.log2(f)) / far); up = f >= 1; s = 1 if up else -1
+                p.text(x + 22, at, what, 15.5).add(f'<path d="M{mid:g} {at + 5}v20" stroke="{p.c["faint"]}" stroke-width="1.5"/>')
+                p.add(f'<path d="M{mid + s:g} {at + 8}h{s * (long - 4):g}a4 4 0 0 {int(up)} {4 * s} 4v6a4 4 0 0 {int(up)} {-4 * s} 4h{-s * (long - 4):g}z" fill="{p.c["a" if up else "b"]}"/>')
+                p.text(mid + s * (long + 9), at + 20, f"{f:g}\u00d7", 15.5, weight=700, anchor="start" if up else "end")
+        y += h + 20
+    p.save("minds", y - 19, "What sets the four made-up people apart: " + "; ".join(f"{n}: " + ", ".join(f"{a} {f:g} times as often as others" for a, f in of[n]) for n in names) + ".")
 
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     THEMES["light"]["page"], THEMES["dark"]["page"] = "#ffffff", "#0d1117"
     for theme in THEMES:
-        for draw in (hero, voices, world, loop, likeness, life, numbers): draw(Pen(theme))
+        for draw in (hero, voices, world, minds, loop, matrix, curve):
+            if not sys.argv[1:] or draw.__name__ in sys.argv[1:]: draw(Pen(theme))
     print("written:", ", ".join(sorted(f.name for f in OUT.glob("*.svg"))))

@@ -1,9 +1,9 @@
 manifest_version: 2
 api_version: 1
 name: carbon-twin
-version: 0.3.1
+version: 1.0.0
 kind: standalone
-description: Learns how you write and think in the chat and lets your agent answer the same way. Every trait is a bet on your next messages, checked daily by your own Hermes model; what stops being true is forgotten. Everything stays on your machine. Disclosure - stores your recent chat messages and the learned profile in one file below <HERMES_HOME>/plugin-data, reads your older chats on the same platform once, only after you confirm it with /twin import yes (or set read_archive), makes about eight short calls per learning round (once a day, in the first days after every chat) to the model you use for Hermes, no other network access, no telemetry.
+description: A digital twin that learns how you write and think, and says your agent's replies the way you would type them, in several short messages if that is what you do. Your agent decides what is said; the twin finds your own messages that come closest, writes drafts from them and checks that nothing was lost. Everything stays on your machine. Disclosure - stores up to 20,000 of your own chat messages, what an assistant would have said instead, and the learned tables in one file below <HERMES_HOME>/plugin-data; reads your older chats on the same platform once, only after you confirm it with /twin import yes (or set read_archive), and WhatsApp exports only if you put them into its import folder yourself; makes two or three short calls per chat reply (a few more if no draft is good enough), one for every eight new messages and about five a day to the model you use for Hermes; no other network access, no telemetry.
 author: michaelzm
 license: MIT
 tags: [persona, writing-style, digital-twin, self-learning, personalization, humanize, local-llm]
@@ -17,7 +17,7 @@ config_schema:
     type: string
     enum: [auto, en, de]
     default: auto
-    description: Language of /twin and of the learned traits. auto = the language of Hermes
+    description: Language of /twin. auto = the language of Hermes
   platforms:
     type: array
     items: {type: string}
@@ -26,8 +26,12 @@ config_schema:
   quiet_minutes:
     type: number
     default: 3
-    description: How long the chat has to be quiet before it learns
+    description: How long the chat has to be quiet before it uses the model
   read_archive:
     type: boolean
     default: false
     description: Learn from your older chats on these platforms without asking. The archive does not say who wrote a message, so only if nobody else writes with your agent there. Without this, /twin import asks first
+  separate_messages:
+    type: boolean
+    default: true
+    description: Send a reply as several short messages if you write that way. Off means one message with several lines

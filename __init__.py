@@ -16,6 +16,10 @@ twins = {}                          # one per Hermes profile, made in setup
 NO_CHAT = {"email", "homeassistant", "ntfy", "a2a", "raft"}        # platforms where nobody chats: letters, events, other agents
 
 
+# Its own entry under "auxiliary" in config.yaml: somebody is waiting for the pen, so the model answers at once instead of thinking first. Another model can be set there, too
+plugin.auxiliary_task("carbon_twin", display_name="Carbon Twin", description="Says replies the way you would, and learns from your messages", defaults={"reasoning_effort": "none"})
+
+
 def _language(services):
     want = str(services.settings.get("language", "auto") or "auto").lower()
     if want == "auto": want = str(services.host_settings.get("display.language") or "en").lower()
@@ -23,10 +27,10 @@ def _language(services):
 
 
 def _ask(llm):
-    def ask(instructions, text, schema, max_tokens):
-        """one structured answer from the model Hermes uses; a second try with a little more freedom if it was not usable"""
-        for temperature in (.3, .6):
-            try: r = llm.structured(instructions, [text], schema=schema, max_tokens=max_tokens, temperature=temperature, timeout=180, purpose="carbon-twin")
+    def ask(instructions, text, schema, max_tokens, temperature=None):
+        """one structured answer from the model Hermes uses. With a temperature somebody is waiting: one try, and not for long; otherwise a second one with a little more freedom"""
+        for heat in (.3, .6) if temperature is None else (temperature,):
+            try: r = llm.structured(instructions, [text], schema=schema, max_tokens=max_tokens, temperature=heat, timeout=180 if temperature is None else 25, purpose="carbon-twin", task="carbon_twin")
             except ValueError: continue                                  # JSON, but not in the form that was asked for
             got = r.data
             if not isinstance(got, dict) and (m := re.search(r"\{.*\}", r.text or "", re.S)):
@@ -71,9 +75,15 @@ def before(ctx: HookContext, event: TurnInput):
     except Exception: log.warning("skipped for this message", exc_info=True)
 
 
-@plugin.on(model.output)            # without hold_stream: if this ever fails, the reply goes out as it was
+@plugin.on(model.output, hold_stream=True)      # the pen says the reply again, so nobody should see the first version
 def finished(ctx: HookContext, event: ModelOutput):
-    try: return twins[ctx.services.profile].outgoing(event.response_text, event.turn_id)
+    try:
+        new = twins[ctx.services.profile].outgoing(event.response_text, event.turn_id)
+        if not new: return None
+        if not ctx.services.settings.get("separate_messages", True): return "\n".join(new)
+        for i, message in enumerate(new[:-1]):                          # one after the other, the way they type; the last one is the reply itself
+            if not ctx.session.post(message).ok: return "\n".join(new[i:])
+        return new[-1]
     except Exception: log.warning("reply left as it is", exc_info=True)
 
 
@@ -82,7 +92,7 @@ def after(ctx: HookContext, event: TurnReply):
     if twin := twins.get(ctx.services.profile): twin.done(event.turn_id)
 
 
-@plugin.command("twin", "What Carbon Twin knows about the way you write", args_hint="[off|light|full|forget 2|learn|import|card|delete]", busy_policy="dispatch")
+@plugin.command("twin", "What Carbon Twin knows about the way you write and think", args_hint="[ask ...|ideas|why|off|light|full|forget 2|learn|import|card|delete]", busy_policy="dispatch")
 def command(ctx: CommandContext, raw_args: str):
     chat = ctx.session.origin       # None in a terminal or in the app: one person, no sender
     return twins[ctx.services.profile].command(raw_args, (chat.platform if chat else ctx.platform or "cli").lower(), chat.user_id if chat else "")
