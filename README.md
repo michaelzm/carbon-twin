@@ -352,8 +352,8 @@ python3 docs/demo.py --url http://127.0.0.1:8000/v1 --model my-model && python3 
 
 ## More for your Hermes
 
-- [Carbon Atlas](https://github.com/michaelzm/hermes-improvement-kit): the whole self-hosted setup this twin grew up in, from the local model to memory, web search, mail and smart home, each part tested and documented
-- [Carbon Shelf](https://github.com/michaelzm/bookhawk): photograph your shelves and let your agent know every book you own
+- [Carbon Atlas](https://github.com/michaelzm/carbon-atlas): the whole self-hosted setup this twin grew up in, from the local model to memory, web search, mail and smart home, each part tested and documented
+- [Carbon Shelf](https://github.com/michaelzm/carbon-shelf): photograph your shelves and let your agent know every book you own
 
 ---
 
