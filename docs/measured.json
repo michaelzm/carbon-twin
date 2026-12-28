@@ -1,0 +1,99 @@
+{
+ "about": "Twelve frequent writers from the open WildChat data (8 English, 4 German), 48 to 168 messages each. likeness: one list per person, one value per learning round, 0 = average person, 1 = the person, null = could not be measured yet. Only numbers, none of their texts.",
+ "likeness": [
+  [
+   null,
+   1.65,
+   1.21,
+   0.86
+  ],
+  [
+   null,
+   1.13,
+   0.94,
+   0.96
+  ],
+  [
+   null,
+   null,
+   0.0,
+   1.61
+  ],
+  [
+   null,
+   1.25,
+   1.03,
+   0.97
+  ],
+  [
+   null,
+   1.18,
+   0.84
+  ],
+  [
+   null,
+   2.08
+  ],
+  [
+   null,
+   null,
+   0.08
+  ],
+  [
+   null,
+   null,
+   null
+  ],
+  [
+   null,
+   0.98,
+   1.01,
+   0.98,
+   0.96,
+   0.97
+  ],
+  [
+   null,
+   0.73,
+   0.88,
+   1.08,
+   0.94,
+   0.86,
+   0.82
+  ],
+  [
+   null,
+   1.0,
+   1.24,
+   0.96,
+   1.06,
+   1.15,
+   1.31
+  ],
+  [
+   null,
+   1.08,
+   1.13,
+   0.92,
+   1.02
+  ]
+ ],
+ "tiles": [
+  [
+   "99%",
+   "median likeness in 36 tests with strangers"
+  ],
+  [
+   "0 of 192",
+   "facts lost in the replies of twelve twins"
+  ],
+  [
+   "110 of 144",
+   "replies matched to the right person by style alone (chance: 72)"
+  ],
+  [
+   "0.1 s",
+   "before the first reply of a chat, 5 to 18 ms later"
+  ]
+ ]
+}

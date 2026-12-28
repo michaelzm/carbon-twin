@@ -22,7 +22,9 @@ dont don't doesnt doesn't didnt didn't cant can't wont won't isnt isn't nich net
 # words that make a very short message a reaction ("ok great") and not a command ("lights off")
 REACTION = set("""ok okay okey k ja jo jap jep yep yup yes yea yeah ye no nope nah nein nee nö ne passt danke dankeschön merci thx thanks ty gut super perfekt perfect cool nice great geil mega stark top klasse
 klar alles stimmt genau eben egal schade mist krass wow haha hahaha lol lmao noted done fine sure right true exactly exact awesome sweet good gg lfg lets let's sounds love hm hmm hmmm mhm aha achso oh uff puh
-na naja leider sorry sry läuft weiter fertig erledigt gerne bitte pls please bravo wtf omg damn crazy verstanden verstehe understood got agreed deal""".split())
+na naja leider sorry sry läuft weiter fertig erledigt gerne bitte pls please bravo wtf omg damn crazy verstanden verstehe understood got agreed deal
+dale vale listo genial perfecto gracias claro buenísimo obvio jaja jajaja venga guay merci parfait nickel ouais mdr ptdr grazie perfetto certo ottimo dai obrigado obrigada valeu beleza blz perfeito legal kkk
+prima bedankt helder dzięki spoko jasne dobra tamam teşekkürler süper aynen harika tack toppen okej makasih siap oke sip mantap wkwk спасибо спс ок хорошо понял супер класс отлично ладно ага дякую добре клас""".split())
 
 
 def grams(t, most=3):

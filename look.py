@@ -13,7 +13,8 @@ SMILEY = re.compile(r"(?<!\S)(?:[:;=xX]-?[)(DPp3/|]|[:;]'\(|<3|\^\^|xD+)(?!\S)")
 SENTENCE = re.compile(r"(?<=[.!?…])[\"“”')]*\s+|\n+")
 ASKS = set("""wer was wann wo wie wieso warum weshalb welche welcher welches welchen womit wohin woher kannst könntest kann können soll sollen sollte
 hast hat habe ist sind gibt geht machst willst weißt who what whats when where why how which whose can could would should do does did is are was were will
-have has any""".split())
+have has any qué cuál cuándo dónde cómo quién cuánto cuánta pourquoi combien comment perché quanto quando onde quem hoe waarom wanneer waar czy dlaczego kiedy gdzie
+neden nasıl kaç hur varför när kenapa kapan gimana berapa почему когда где кто сколько зачем чому коли де хто скільки""".split())
 # words that are never capitalised inside a German sentence: only these may lose the capital at a sentence start
 SMALL_DE = set("""ich du er sie es wir ihr der die das den dem des ein eine einen einem einer eines kein keine keinen und oder aber denn doch weil dass wenn als ob
 wie was wer wo wann warum wieso ja nein ne nee jo ok okay okey also dann danach davor da dort hier heute morgen gestern jetzt gleich später bald noch nur auch schon
@@ -59,7 +60,7 @@ def measure(t, lang=""):
     first = re.match(r"\W*([^\W\d_])", t)
     if first and not re.match(r"\W*(?:\S*\d|https?:|\S+@)", t) and not (len(w[0]) > 1 and w[0].isupper()): m["low_start"] = int(first[1].islower())
     if lang == "de" and len(w) > 4: m["low_all"] = int(not any(c.isupper() for x in w if not x.isupper() for c in x))
-    if lang != "de" and (i := re.findall(r"(?<![\w'’])[iI](?=['’](?:m|ve|ll|d)\b|\s|$|,)", t)): m["low_i"] = int("I" not in i)
+    if lang in ("", "en") and (i := re.findall(r"(?<![\w'’])[iI](?=['’](?:m|ve|ll|d)\b|\s|$|,)", t)): m["low_i"] = int("I" not in i)
     if len(s) > 1: m["low_next"] = int(sum(bool(re.match(r"\W*[a-zäöü]", x)) for x in s[1:]) * 2 > len(s) - 1)
     if bare and len(w) > 1: m["no_mark" if asks(t) else "no_end"] = int(bare[-1] not in ".!?…" if not asks(t) else not bare.endswith(("?", "?!", "!")))
     m["emoji"], m["shout"], m["dots"] = int(bool(EMOJI.search(t) or SMILEY.search(t))), int("!" in t), int(bool(re.search(r"\.\.|…", t)))
@@ -67,6 +68,7 @@ def measure(t, lang=""):
     if len(w) > 7: m["comma"] = int("," in t)
     if c := re.findall(r"\b(?:don|doesn|didn|can|won|isn|aren|wasn|couldn|shouldn|wouldn|haven|hasn)(['’]?)t\b|\b(?:that|what|there|it|let)(['’])s\b|\b(?:thats|whats|theres|lets|im|ive)()\b", t, re.I):
         m["no_apostrophe"] = int(not any("".join(x) for x in c))
+    if lang == "es" and re.search(r"[?!]", t): m["no_open"] = int(not re.search("[¿¡]", t))
     if lang == "de" and (i := ICH.findall(t)): m["no_e"] = int(not any(x[2] or x[4] for x in i))
     m["words"], m["per_sentence"] = len(w), len(w) / max(1, len(s))
     return m
@@ -75,7 +77,7 @@ def measure(t, lang=""):
 def neutral(t, lang=""):
     """the standard look, for the average version of a message: capitals at the start of a sentence, a capital I, an end mark"""
     t = re.sub(r"(^\W*|[.!?…]\s+)([a-zäöü])(?=[a-zäöüß]*\b)", lambda m: m[1] + m[2].upper(), t.strip())
-    if lang != "de": t = re.sub(r"(?<![\w'’.])i(?=['’](?:m|ve|ll|d)\b|[\s,]|$)", "I", t)
+    if lang in ("", "en"): t = re.sub(r"(?<![\w'’.])i(?=['’](?:m|ve|ll|d)\b|[\s,]|$)", "I", t)
     return t + ("?" if asks(t) else ".") if t and (t[-1].isalnum() or t[-1] in ")%€") else t
 
 
@@ -111,7 +113,7 @@ class Look:
     def _spelling(messages, lang, keep):
         """-> {usual form: (how they write it, share)}, for words they needed at least four times"""
         out, texts = {}, [(keep ** i, t.replace("’", "'")) for i, t in enumerate(reversed(messages))]
-        for usual, forms in SHORT.get("de" if lang == "de" else "en", {}).items():
+        for usual, forms in SHORT.get(lang or "en", {}).items():
             count = {}
             for x in (usual, *forms):
                 rx = whole(x.replace("+", " "))
@@ -131,7 +133,7 @@ class Look:
     def draw(self, seed):
         """How often comes from the person, code throws the dice: a habit they show in 60 % of their messages appears in 60 % of the replies."""
         dice, out = random.Random(str(seed)), {}
-        for h in ("low_start", "low_next", "low_all", "low_i", "no_end", "no_mark", "no_apostrophe", "no_e", "emoji"):
+        for h in ("low_start", "low_next", "low_all", "low_i", "no_end", "no_mark", "no_open", "no_apostrophe", "no_e", "emoji"):
             p, roll = self.p(h), dice.random()
             if p is None: continue
             if h != "emoji": p = 1 if p > .85 else 0 if p < .15 else p
@@ -189,6 +191,7 @@ def _line(s, draw, lang, own):
         s = "".join(parts)
     if draw.get("low_i") and lang != "de": s = re.sub(r"(?<![\w'’.])I(?=['’](?:m|ve|ll|d)\b|[\s,]|$)", "i", s)
     if draw.get("no_apostrophe"): s = re.sub(r"\b(\w+n)['’]t\b|\b([Ii])['’](m|ve)\b|\b([Tt]hat|[Ww]hat|[Tt]here|[Ll]et)['’]s\b", lambda m: m[0].replace("'", "").replace("’", ""), s)
+    if draw.get("no_open"): s = re.sub("[¿¡]", "", s)
     if draw.get("no_end"): s = re.sub(r"(?<![.\s])(?<!\b\w)(?<!usw)(?<!etc)(?<!bzw)\.((?:\*\*|__)?\s*)$", r"\1", s)
     if draw.get("no_mark"):
         last = re.split(r"(?<=[.!?…])\s+", s.rstrip())[-1]

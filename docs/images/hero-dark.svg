@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 392.84" width="840" height="392.84" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="Carbon Twin: your agent, in your words. The same question, answered without and with the twin of four made-up people."><style>@keyframes s{0%{opacity:0;transform:translateY(8px)}2.5%{opacity:1;transform:none}23.5%{opacity:1}25%{opacity:0}100%{opacity:0}}.p{opacity:0;animation:s 14.4s infinite}#first{opacity:1}@media (prefers-reduced-motion:reduce){.p{animation:none}}</style>
+<rect x=".5" y=".5" width="839" height="391.84" rx="18" fill="#161b22" stroke="#30363d"/>
+<g transform="translate(40 58) scale(1.35)"><path d="M10 0h36a10 10 0 0 1 10 10v20a10 10 0 0 1 -10 10h-24l-12 11v-11a10 10 0 0 1 -10 -10v-20a10 10 0 0 1 10 -10z" fill="none" stroke="#efefef" stroke-width="3" stroke-linejoin="round"/><g transform="translate(15 14)"><path d="M10 0h36a10 10 0 0 1 10 10v20a10 10 0 0 1 -10 10h-24l-12 11v-11a10 10 0 0 1 -10 -10v-20a10 10 0 0 1 10 -10z" fill="#1f6feb"/><path d="M13 14h30M13 25h19" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></g>
+<text x="38" y="196" font-size="52" fill="#efefef" font-weight="750">Carbon Twin</text>
+<text x="40" y="236" font-size="25" fill="#efefef">Your agent, in your words.</text>
+<text x="40" y="286" font-size="18" fill="#9da5ae">Learns how you write from your chats,</text>
+<text x="40" y="313" font-size="18" fill="#9da5ae">tests itself every day,</text>
+<text x="40" y="340" font-size="18" fill="#9da5ae">forgets what you stop doing.</text>
+<path d="M535.541 26h264.459a16 16 0 0 1 16 16v24.48a5 5 0 0 1 -5 5h-275.459a16 16 0 0 1 -16 -16v-13.48a16 16 0 0 1 16 -16z" fill="none" stroke="#565e68"/>
+<text x="535.541" y="53.64" font-size="18" fill="#efefef">Do I need an umbrella today?</text>
+<text x="428" y="103.48" font-size="15" fill="#9da5ae" font-weight="600">Without Carbon Twin</text>
+<path d="M440 112.48h333.305a16 16 0 0 1 16 16v62.44a16 16 0 0 1 -16 16h-344.305a5 5 0 0 1 -5 -5v-73.44a16 16 0 0 1 16 -16z" fill="#2d333b"/>
+<text x="440" y="140.12" font-size="18" fill="#efefef">Yes, if you'll be out after 2 pm — 90%</text>
+<text x="440" y="164.6" font-size="18" fill="#efefef">chance of rain, 14 °C, and windy</text>
+<text x="440" y="189.08" font-size="18" fill="#efefef">(35 km/h).</text>
+<g class="p" style="animation-delay:-0.5s" id="first">
+<text x="428" y="238.92" font-size="15" fill="#338ced" font-weight="700">Kim’s twin</text>
+<path d="M440 247.92h347.337a16 16 0 0 1 16 16v86.92a16 16 0 0 1 -16 16h-358.337a5 5 0 0 1 -5 -5v-97.92a16 16 0 0 1 16 -16z" fill="#1f6feb"/>
+<text x="440" y="275.56" font-size="18" fill="#ffffff">yeah after 2 pm lol. dry before that but</text>
+<text x="440" y="300.04" font-size="18" fill="#ffffff">90% rain after, 14 °C and wind</text>
+<text x="440" y="324.52" font-size="18" fill="#ffffff">35 km/h ngl. umbrella kinda useless in</text>
+<text x="440" y="349" font-size="18" fill="#ffffff">that wind tho 🔥</text>
+</g>
+<g class="p" style="animation-delay:3.1s">
+<text x="428" y="238.92" font-size="15" fill="#338ced" font-weight="700">Tom’s twin</text>
+<path d="M440 247.92h346.772a16 16 0 0 1 16 16v62.44a16 16 0 0 1 -16 16h-357.772a5 5 0 0 1 -5 -5v-73.44a16 16 0 0 1 16 -16z" fill="#1f6feb"/>
+<text x="440" y="275.56" font-size="18" fill="#ffffff">Yeah, take one if you're out after 2 pm</text>
+<text x="440" y="300.04" font-size="18" fill="#ffffff">mate. Dry until then, then 90% rain at</text>
+<text x="440" y="324.52" font-size="18" fill="#ffffff">14 °C with 35 km/h wind</text>
+</g>
+<g class="p" style="animation-delay:6.7s">
+<text x="428" y="238.92" font-size="15" fill="#338ced" font-weight="700">Eleanor’s twin</text>
+<path d="M440 247.92h337.277a16 16 0 0 1 16 16v62.44a16 16 0 0 1 -16 16h-348.277a5 5 0 0 1 -5 -5v-73.44a16 16 0 0 1 16 -16z" fill="#1f6feb"/>
+<text x="440" y="275.56" font-size="18" fill="#ffffff">Yes, rather, if out after 2 pm; dry until</text>
+<text x="440" y="300.04" font-size="18" fill="#ffffff">then, then 90 % rain at 14 °C, wind</text>
+<text x="440" y="324.52" font-size="18" fill="#ffffff">35 km/h.</text>
+</g>
+<g class="p" style="animation-delay:10.3s">
+<text x="428" y="238.92" font-size="15" fill="#338ced" font-weight="700">Sam’s twin</text>
+<path d="M440 247.92h359.695a16 16 0 0 1 16 16v62.44a16 16 0 0 1 -16 16h-370.695a5 5 0 0 1 -5 -5v-73.44a16 16 0 0 1 16 -16z" fill="#1f6feb"/>
+<text x="440" y="275.56" font-size="18" fill="#ffffff">yes if youre out after 2pm. dry until then,</text>
+<text x="440" y="300.04" font-size="18" fill="#ffffff">then 90% rain. 14 degrees and 35 km/h</text>
+<text x="440" y="324.52" font-size="18" fill="#ffffff">wind, so take a sturdy one</text>
+</g>
+</svg>

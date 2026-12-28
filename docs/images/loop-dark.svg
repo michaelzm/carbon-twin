@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 455" width="840" height="455" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="How it learns: you write, an average person would write it differently, the difference is a bet, your next messages decide whether it stays.">
+<rect x="0.5" y="0.5" width="365" height="190" rx="18" fill="#161b22" stroke="#30363d"/>
+<text x="22" y="37" font-size="18.5" fill="#efefef" font-weight="700">1  You write</text>
+<rect x="474.5" y="0.5" width="365" height="190" rx="18" fill="#161b22" stroke="#30363d"/>
+<text x="496" y="37" font-size="18.5" fill="#efefef" font-weight="700">2  An average person writes</text>
+<rect x="474.5" y="264.5" width="365" height="190" rx="18" fill="#161b22" stroke="#30363d"/>
+<text x="496" y="301" font-size="18.5" fill="#efefef" font-weight="700">3  The difference is a bet</text>
+<rect x="0.5" y="264.5" width="365" height="190" rx="18" fill="#161b22" stroke="#30363d"/>
+<text x="22" y="301" font-size="18.5" fill="#efefef" font-weight="700">4  Your next messages decide</text>
+<path d="M38 58h242.464a16 16 0 0 1 16 16v14.84a16 16 0 0 1 -16 16h-253.464a5 5 0 0 1 -5 -5v-25.84a16 16 0 0 1 16 -16z" fill="#1f6feb"/>
+<text x="38" y="86.62" font-size="19" fill="#ffffff">five?? ngl thats kinda wild</text>
+<path d="M512 58h228.249a16 16 0 0 1 16 16v40.68a16 16 0 0 1 -16 16h-239.249a5 5 0 0 1 -5 -5v-51.68a16 16 0 0 1 16 -16z" fill="#2d333b"/>
+<text x="512" y="86.62" font-size="19" fill="#efefef">Five hours? That seems</text>
+<text x="512" y="112.46" font-size="19" fill="#efefef">surprising.</text>
+<text x="22" y="166" font-size="17" fill="#9da5ae">As always, in the chat with your agent.</text>
+<text x="496" y="166" font-size="17" fill="#9da5ae">Your own model writes this version.</text>
+<rect x="496" y="322" width="45.3994" height="30" rx="14" fill="none" stroke="#338ced"/>
+<text x="518.7" y="343" font-size="17" fill="#efefef" text-anchor="middle">ngl</text>
+<rect x="548.399" y="322" width="65.5056" height="30" rx="14" fill="none" stroke="#338ced"/>
+<text x="581.152" y="343" font-size="17" fill="#efefef" text-anchor="middle">kinda</text>
+<rect x="620.905" y="322" width="61.2787" height="30" rx="14" fill="none" stroke="#338ced"/>
+<text x="651.544" y="343" font-size="17" fill="#efefef" text-anchor="middle">thats</text>
+<rect x="689.184" y="322" width="121.559" height="30" rx="14" fill="none" stroke="#338ced"/>
+<text x="749.963" y="343" font-size="17" fill="#efefef" text-anchor="middle">small letters</text>
+<text x="496" y="382" font-size="17" fill="#9da5ae">What both would say is ordinary.</text>
+<text x="496" y="405.12" font-size="17" fill="#9da5ae">What only you say might be you.</text>
+<path d="M25 338l6 7 12 -14" fill="none" stroke="#338ced" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="343" font-size="17" fill="#efefef">It shows up again: it stays, and</text>
+<text x="56" y="366.12" font-size="17" fill="#efefef">your agent starts using it.</text>
+<path d="M27 395l12 12m0 -12l-12 12" stroke="#9da5ae" stroke-width="3" stroke-linecap="round"/>
+<text x="56" y="407" font-size="17" fill="#efefef">Everybody does it, or you stopped:</text>
+<text x="56" y="430.12" font-size="17" fill="#efefef">it is forgotten.</text>
+<path d="M390 95.0L450 95.0" stroke="#338ced" stroke-width="3" stroke-linecap="round"/>
+<path d="M441 102.0L450 95.0L441 88.0" fill="none" stroke="#338ced" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M657.0 206L657.0 248" stroke="#338ced" stroke-width="3" stroke-linecap="round"/>
+<path d="M664.0 239L657.0 248L650.0 239" fill="none" stroke="#338ced" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M450 359.0L390 359.0" stroke="#338ced" stroke-width="3" stroke-linecap="round"/>
+<path d="M399 352.0L390 359.0L399 366.0" fill="none" stroke="#338ced" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M183.0 248L183.0 206" stroke="#338ced" stroke-width="3" stroke-linecap="round"/>
+<path d="M176.0 215L183.0 206L190.0 215" fill="none" stroke="#338ced" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="203" y="233" font-size="17" fill="#9da5ae">every day again</text>
+</svg>

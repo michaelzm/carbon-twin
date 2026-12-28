@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 518" width="840" height="518" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="36 tests with strangers: median likeness 99%, 26 of them between 80 and 120 percent.">
+<text x="0" y="24" font-size="21" fill="#191919" font-weight="700">Does the twin sound like the person?</text>
+<text x="0" y="50" font-size="16" fill="#5f6670">Every dot is a test with one of 11 strangers, on messages the twin had not seen.</text>
+<rect x="66" y="227.636" width="598" height="57.4545" fill="#1f6fcb" opacity=".13"/>
+<path d="M66 400H664" stroke="#d5dce3"/>
+<text x="56" y="405" font-size="15" fill="#5f6670" text-anchor="end">0%</text>
+<path d="M66 328.182H664" stroke="#d5dce3"/>
+<text x="56" y="333.182" font-size="15" fill="#5f6670" text-anchor="end">50%</text>
+<path d="M66 256.364H664" stroke="#d5dce3"/>
+<text x="56" y="261.364" font-size="15" fill="#5f6670" text-anchor="end">100%</text>
+<path d="M66 184.545H664" stroke="#d5dce3"/>
+<text x="56" y="189.545" font-size="15" fill="#5f6670" text-anchor="end">150%</text>
+<path d="M66 112.727H664" stroke="#d5dce3"/>
+<text x="56" y="117.727" font-size="15" fill="#5f6670" text-anchor="end">200%</text>
+<path d="M66 256.364H664" stroke="#5f6670" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="676" y="254.364" font-size="16" fill="#191919" font-weight="600">The person</text>
+<text x="676" y="274.364" font-size="15" fill="#5f6670">100%</text>
+<text x="676" y="398" font-size="16" fill="#191919" font-weight="600">Average person</text>
+<text x="676" y="418" font-size="15" fill="#5f6670">0%</text>
+<text x="676" y="117.727" font-size="16" fill="#5f6670">Overdone</text>
+<circle cx="116" cy="400" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="129" cy="388.509" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="116" cy="295.145" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="116" cy="259.236" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="129" cy="256.364" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="116" cy="244.873" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="129" cy="237.691" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="116" cy="230.509" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="129" cy="220.455" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="116" cy="163" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="116" cy="101.236" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<text x="116" y="424" font-size="15" fill="#5f6670" text-anchor="middle">1st</text>
+<circle cx="217.6" cy="279.345" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="230.6" cy="273.6" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="217.6" cy="264.982" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="230.6" cy="254.927" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="217.6" cy="252.055" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="217.6" cy="237.691" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="230.6" cy="226.2" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="217.6" cy="221.891" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="217.6" cy="168.745" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<text x="217.6" y="424" font-size="15" fill="#5f6670" text-anchor="middle">2nd</text>
+<circle cx="319.2" cy="276.473" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="332.2" cy="267.855" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="319.2" cy="262.109" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="306.2" cy="262.109" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="345.2" cy="260.673" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="293.2" cy="259.236" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="319.2" cy="244.873" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<text x="319.2" y="424" font-size="15" fill="#5f6670" text-anchor="middle">3rd</text>
+<circle cx="420.8" cy="264.982" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="433.8" cy="262.109" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="407.8" cy="253.491" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="420.8" cy="247.745" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<text x="420.8" y="424" font-size="15" fill="#5f6670" text-anchor="middle">4th</text>
+<circle cx="522.4" cy="276.473" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="522.4" cy="260.673" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="522.4" cy="234.818" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<text x="522.4" y="424" font-size="15" fill="#5f6670" text-anchor="middle">5th</text>
+<circle cx="624" cy="282.218" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="624" cy="211.836" r="6" fill="#1f6fcb" stroke="#ffffff" stroke-width="2"/>
+<text x="624" y="424" font-size="15" fill="#5f6670" text-anchor="middle">6th</text>
+<text x="365" y="450" font-size="15" fill="#5f6670" text-anchor="middle">test of the same person</text>
+<text x="0" y="486" font-size="16" fill="#5f6670">36 tests, median 99%. 26 of them lie in the blue band between 80 and 120%.</text>
+<text x="0" y="507.76" font-size="16" fill="#5f6670">Later tests exist only for people who wrote more.</text>
+</svg>

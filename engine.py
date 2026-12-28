@@ -3,6 +3,7 @@ It knows nothing about Hermes; __init__.py connects the two."""
 import contextvars
 import json
 import logging
+import re
 import threading
 import time
 from collections import OrderedDict
@@ -188,7 +189,8 @@ class Twin:
         tested = [r["likeness"] for r in rounds if r["likeness"] is not None][:7]
         if not rounds and not p: return "\n".join(out + [s["empty"], "", s["help"]])
         show = lambda x: max(0, round(100 * x))
-        out.append(s["alike"].format(a=show(tested[0]), b=show(sum(tested) / len(tested)), n=len(tested)) if tested else s["untested"])
+        alike = s["alike"].format(a=show(tested[0]), b=show(sum(tested) / len(tested)), n=len(tested)) if tested else s["untested"]
+        out.append(re.sub(r",[^\n]*1\.", ".", alike) if len(tested) == 1 else alike)
         out.append(s["from"].format(n=sum(r["n"] for r in rounds), r=len(rounds), w=len(st.fresh(who))))
         if p.look: out += ["", s["look"] + "; ".join(p.habits())]
         if p.favourites: out.append(s["words"] + ", ".join(x for x, *_ in p.favourites))

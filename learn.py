@@ -22,7 +22,12 @@ from . import ear, look, own, wording
 BATCH, LEAST, FADE, TOP, USE, DROP = 24, 8, .97, 8.0, 2.0, 1.0
 ABSENT = .4                         # what a trait loses when a whole round goes by without it
 MOST = 12                           # traits in use, and as many on trial
-TONGUE = {"de": "German", "en": "English"}
+
+
+def tongue(lang):
+    """how a prompt names the language; for the less tested ones the messages themselves decide (a Dane is taken for a Swede)"""
+    return own.NAMES[lang] if lang in ("en", "de") else "the language of the messages" + (f", probably {own.NAMES[lang]}" if lang in own.NAMES else "")
+
 
 AVERAGE = """Below are chat messages someone sent to their assistant. In brackets: how the assistant's message before that ended.
 For each one do two things.
@@ -137,10 +142,10 @@ class Learner:
                 good = True
                 for p in filter(None, ([m for m in x if not m[column]] for x in pieces)):
                     lang = p[0]["lang"]
-                    got = take(self.ask(prompt % (TONGUE.get(lang, "the language of the message"), len(p)), numbered(show(m) for m in p), schema, 3500))
+                    got = take(self.ask(prompt % (tongue(lang), len(p)), numbered(show(m) for m in p), schema, 3500))
                     if len(got) != len(p): good = False; continue
                     for m, text in zip(p, got):
-                        if lang and own.language(str(text), lang) != lang: good = False; continue            # wrong language: no use as a yardstick
+                        if lang and own.language(str(text)) not in ("", lang): good = False; continue            # wrong language: no use as a yardstick
                         m[column] = look.neutral(re.sub(r"^(?:\d+\.\s*)?(?:\[….*?\]\s*)?", "", str(text or "")).replace(" / ", "\n"), m["lang"])
                         self.store.do(f"update said set {column}=? where id=?", m[column], m["id"])
                 if good: break

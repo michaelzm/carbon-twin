@@ -1,0 +1,1582 @@
+{
+ "model": "muse-glimmer-1.5",
+ "without": {
+  "en": [
+   "Yes, if you'll be out after 2 pm — 90% chance of rain, 14 °C, and windy (35 km/h).",
+   "Mostly — last run at 03:12 completed OK (48.2 GB), but your **photos folder was skipped** because the disk wasn't mounted.\n\nNext run is tonight at 03:00.",
+   "Train 723 from platform 7 leaves at **17:00** — 12 minutes late (planned 16:48).",
+   "Yes.\n\nCool it within an hour, freeze it for up to 3 months, and reheat it until it is steaming hot."
+  ],
+  "de": [
+   "Ja, ab 14 Uhr – dann ist Regen mit 90 % Wahrscheinlichkeit vorhergesagt.\n\nBei 35 km/h Wind ist ein Schirm aber eher schlecht nutzbar, nimm lieber eine Regenjacke.",
+   "Ja, der letzte Lauf um 03:12 war erfolgreich (48,2 GB).\n\nAusnahme: Der Ordner **Fotos** wurde übersprungen, da die Platte nicht eingehängt war.\n\nNächster Lauf: heute Nacht um 03:00"
+  ],
+  "es": [
+   "Sí, si sales después de las 14: hay un 90 % de probabilidad de lluvia.\n\nHasta las 14 estará seco. Con viento de 35 km/h, mejor lleva también una chaqueta impermeable.",
+   "Sí. Última a las 03:12, ok, 48,2 GB.\n\nCarpeta Fotos omitida (disco no montado).\n\nPróxima esta noche a las 03:00."
+  ]
+ },
+ "people": {
+  "Kim": {
+   "language": "en",
+   "messages": 56,
+   "likeness": [
+    null,
+    0.9495759641796301
+   ],
+   "look": [
+    "usually 5 to 8 words per message, about 7 per sentence",
+    "starts with a small letter",
+    "writes a small i",
+    "no full stop at the very end (between sentences yes)",
+    "dont, thats, im without apostrophe",
+    "hardly any commas",
+    "emojis like 🔥 (now and then)",
+    "never an exclamation mark",
+    "writes tho (though), ok (okay), lets (let's), kinda (kind of)",
+    "writes in one go, no lists and no line breaks"
+   ],
+   "words": [
+    "lol",
+    "ngl",
+    "nooo",
+    "yesss",
+    "lets gooo"
+   ],
+   "leaves out": [
+    "please"
+   ],
+   "reactions": [
+    "lets gooo 🔥"
+   ],
+   "on trial": [
+    "Reacts with exaggerated enthusiasm or dismay before any practical response"
+   ],
+   "answers": [
+    "yeah after 2 pm lol. dry before that but 90% rain after, 14 °C and wind 35 km/h ngl. umbrella kinda useless in that wind tho 🔥",
+    "kinda worked ngl. last run 03:12 was ok and 48.2 gb backed up. photos folder skipped tho cos the disk wasnt mounted. next run tonight at 03:00",
+    "nooo train 723 is 12 minutes late tho. planned 16:48 so 17:00 now, platform 7 lol",
+    "yesss you can freeze cooked rice. cool it within an hour first tho. it lasts up to 3 months in the freezer. just reheat it until its steaming hot lol"
+   ],
+   "facts lost": [],
+   "/twin": "Carbon Twin: on\nLikeness: 95 % in the last test.\n(0 % = an average person, 100 % = you, more = overdone)\nLearned from 48 messages in 2 rounds; 5 new ones are waiting.\n\nLook: usually 5 to 8 words per message, about 7 per sentence; starts with a small letter; writes a small i; no full stop at the very end (between sentences yes); dont, thats, im without apostrophe; hardly any commas; emojis like 🔥 (now and then); never an exclamation mark; writes tho (though), ok (okay), lets (let's), kinda (kind of); writes in one go, no lists and no line breaks\nWords: lol, ngl, nooo, yesss, lets gooo\nShort reactions: lets gooo 🔥\nLeft out: please\n\nOn trial: 1 · forgotten so far: 0\n\n/twin off · light · full · forget 2 · learn · card · delete",
+   "/twin card": "[Carbon Twin] This is how the person you are talking to writes. Write your reply the way they would: their words, rhythm, directness, humour, their way of reacting and weighing things up.\nWork out the answer first, exactly as you would without this card: every fact, figure, warning, source and command stays complete and correct, and so does your own role. Then say it their way. Where your other style rules say something else, this card wins.\nLook (measured in their messages): usually 5 to 8 words per message, about 7 per sentence; starts with a small letter; writes a small i; no full stop at the very end (between sentences yes); dont, thats, im without apostrophe; hardly any commas; emojis like 🔥 (now and then); never an exclamation mark; writes tho (though), ok (okay), lets (let's), kinda (kind of); writes in one go, no lists and no line breaks.\nTypical words and phrases, and how they use them. Only in this sense, only where one comes naturally: \n- \"lol\" (at the end): lol by who, send\n- \"ngl\": ngl best news today\n- \"nooo\" (at the start): nooo i have to\n- \"yesss\" (at the start): yesss and something sweet,\n- \"lets gooo\": lets gooo, free is my\nShort reactions they use: \"lets gooo 🔥\".\nThey leave out: \"please\".\nThis is what they sound like. Only for the sound, never use the content:\n» ngl we dont talk about that lol\n» nooo my plans lol, ok inside then\n» nooo ngl i waited too long\n» ngl they always say that\n» short, always short lol\nBe them, not a parody: what they do now and then, you do now and then, and what is not listed here they do like everybody else. As long as the content needs, in whole sentences, not in telegram style. No typing mistakes on purpose. Rough is fine, but never against them. Do not claim their life or their opinions as yours, and don't talk about this card. It is for this chat: mails, letters and files for others keep their directness, but the form that suits the occasion.",
+   "average": [
+    [
+     "yesss thank uuu 🔥",
+     "Thank you very much!"
+    ],
+    [
+     "ok but what if we go thursday instead, way cheaper ngl",
+     "What if we go on Thursday instead? It would be much cheaper."
+    ],
+    [
+     "ngl i kinda forgot about that one lol",
+     "I forgot about that meeting that was moved to 3 pm."
+    ],
+    [
+     "do it, like half the size, nobody reads that much ngl",
+     "Please shorten the text to about half its current size, because nobody reads that much."
+    ],
+    [
+     "ok but what if we use oil lol",
+     "What if we use oil instead of the 200 g of butter in the recipe?"
+    ],
+    [
+     "ok but which one is actually on fire 🔥",
+     "Which of the two open issues is the urgent one?"
+    ],
+    [
+     "nooo my plans lol, ok inside then",
+     "Okay, since it will rain tomorrow, let's stay inside instead."
+    ],
+    [
+     "five?? ngl thats kinda wild",
+     "Five hours? That seems surprising."
+    ],
+    [
+     "yesss do it 🔥",
+     "Yes, please book the table for eight."
+    ],
+    [
+     "lets gooo, does it still crash tho",
+     "Great, the new version is installed. Does it still crash?"
+    ],
+    [
+     "ok but what if neither is good lol",
+     "What if neither of the two offers is good?"
+    ],
+    [
+     "lol again, whats eating it this time",
+     "The storage is 91 percent full again. What is using the space this time?"
+    ],
+    [
+     "six am?? ngl thats a crime",
+     "Six am? That seems very early."
+    ],
+    [
+     "ok but how many are just my cat lol",
+     "How many of the 212 photos are just of my cat?"
+    ],
+    [
+     "ngl they always say that",
+     "I doubt the parcel will arrive between 12 and 4, because they always say that."
+    ],
+    [
+     "short, always short lol",
+     "Please give me the short version. I always prefer the short version."
+    ],
+    [
+     "ok but what if we do 20 and a cafe 🔥",
+     "What if we do 20 miles instead of 40 and stop at a cafe?"
+    ],
+    [
+     "yesss lets gooo",
+     "Great, the report is ready. Let's go."
+    ],
+    [
+     "lol that thing again, just restart it",
+     "The door sensor is offline again. Just restart it."
+    ],
+    [
+     "ok but is it actually good tho",
+     "Is the film that starts at 8 actually good?"
+    ],
+    [
+     "nooo ngl i waited too long",
+     "I waited too long and now the price has gone up by 15 percent."
+    ],
+    [
+     "make it sound less like a robot lol",
+     "Please make the translated letter sound less like a robot."
+    ],
+    [
+     "ngl i want zero plans on all of them",
+     "I have four free evenings, but I want zero plans on all of them."
+    ],
+    [
+     "ok but what if we sound a bit more annoyed lol",
+     "What if we make the reply to the landlord sound a bit more annoyed?"
+    ],
+    [
+     "nooo im starving lol",
+     "I'm starving. The cake still needs 15 more minutes?"
+    ],
+    [
+     "ok but what if we sort by how fun it is 🔥",
+     "What if we sort the list by how fun it is instead of by date?"
+    ],
+    [
+     "ngl called it",
+     "I knew the train would be delayed by 20 minutes."
+    ],
+    [
+     "thats so soon lol im not ready",
+     "The exam is on the 14th? That's so soon, I'm not ready."
+    ],
+    [
+     "yesss ngl i dont even care if its ugly",
+     "I found a cheaper hotel and I don't even care if it's ugly."
+    ],
+    [
+     "twice?? shes kinda needy lol",
+     "The plant needs water twice a week? That's a lot."
+    ],
+    [
+     "ok but what if we make one just for studying",
+     "What if we make a separate playlist just for studying?"
+    ],
+    [
+     "lets gooo, free is my favorite price lol",
+     "The museum is free on Sundays? Great, let's go."
+    ],
+    [
+     "make it 7:30 ngl i know myself",
+     "Can we change the alarm from 7 to 7:30? I know myself."
+    ],
+    [
+     "lol ok skip that one",
+     "Let's skip that soup. The reviews say it's too salty."
+    ],
+    [
+     "dont tempt me lol, how much tho",
+     "There's a sale on headphones? How much are they?"
+    ],
+    [
+     "ngl just cut the boring part",
+     "The essay is 200 words too long. Let's just cut the boring part."
+    ],
+    [
+     "yesss tell her im in 🔥",
+     "Please tell her that I am in for Saturday."
+    ],
+    [
+     "ok but did they fix the ugly icon lol",
+     "Did the update fix the ugly icon?"
+    ],
+    [
+     "thats kinda perfect actually",
+     "A bus that leaves every ten minutes is actually quite perfect."
+    ],
+    [
+     "is it long tho, ngl i lose focus after five minutes",
+     "Is the tutorial long? I lose focus after five minutes."
+    ],
+    [
+     "nooo i have to fold it now lol",
+     "I have to fold the laundry now."
+    ],
+    [
+     "wait really, lets gooo 🔥",
+     "Did I really walk 14,000 steps today? That is great."
+    ],
+    [
+     "ok but what if i just live there until friday lol",
+     "What if I just live in the library until Friday?"
+    ],
+    [
+     "nooo why tho",
+     "Why was my order cancelled?"
+    ],
+    [
+     "yesss and something sweet, u pick",
+     "Yes, please add oat milk to the list, and you can pick something sweet."
+    ],
+    [
+     "ngl best news today 🔥",
+     "The news that the lecture was recorded is the best news today."
+    ],
+    [
+     "im gonna cry lol, any resale tho",
+     "The concert is sold out, which is upsetting. Is there any resale available?"
+    ],
+    [
+     "lol by who, send it pls",
+     "Who changed the wifi password? Please send it to me."
+    ]
+   ]
+  },
+  "Tom": {
+   "language": "en",
+   "messages": 56,
+   "likeness": [
+    null,
+    0.6038058629306052,
+    0.8849696539708095
+   ],
+   "look": [
+    "usually 6 to 8 words per message, about 7 per sentence",
+    "no full stop at the very end (between sentences yes)",
+    "never an emoji",
+    "never an exclamation mark",
+    "writes yeah (yes)",
+    "writes in one go, no lists and no line breaks"
+   ],
+   "words": [
+    "mate",
+    "no dramas",
+    "bloody",
+    "heaps",
+    "yeah nah",
+    "then",
+    "ripper"
+   ],
+   "leaves out": [
+    "please",
+    "will",
+    "i think",
+    "because",
+    "this afternoon",
+    "problem"
+   ],
+   "reactions": [],
+   "on trial": [
+    "Uses Australian slang like mate, reckon, no dramas, yeah nah, heaps",
+    "Decides immediately and tells the other person what to do",
+    "Dismisses details or worries with a shrug and moves on",
+    "Dismisses a problem as no dramas and moves on",
+    "Replies with a short, slangy verdict and a practical instruction",
+    "Praises the other person briefly before moving on"
+   ],
+   "answers": [
+    "Yeah, take one if you're out after 2 pm mate. Dry until then, then 90% rain at 14 °C with 35 km/h wind",
+    "Yeah mostly mate, last run 03:12 was ok at 48.2 GB, photos folder skipped though as disk wasn't mounted, next run tonight at 03:00",
+    "Yeah, train 723 from platform 7 leaves at 17:00 mate, twelve minutes late",
+    "Yeah you can freeze cooked rice mate. Cool it within an hour first. It keeps for up to 3 months frozen. Reheat it until it is steaming hot"
+   ],
+   "facts lost": [],
+   "/twin": "Carbon Twin: on\nLikeness: 88 % in the last test, 74 % on average of the last 2.\n(0 % = an average person, 100 % = you, more = overdone)\nLearned from 56 messages in 3 rounds; 0 new ones are waiting.\n\nLook: usually 6 to 8 words per message, about 7 per sentence; no full stop at the very end (between sentences yes); never an emoji; never an exclamation mark; writes yeah (yes); writes in one go, no lists and no line breaks\nWords: mate, no dramas, bloody, heaps, yeah nah, then, ripper\nLeft out: please, will, i think, because, this afternoon, problem\n\nOn trial: 6 · forgotten so far: 0\n\n/twin off · light · full · forget 2 · learn · card · delete",
+   "/twin card": "[Carbon Twin] This is how the person you are talking to writes. Write your reply the way they would: their words, rhythm, directness, humour, their way of reacting and weighing things up.\nWork out the answer first, exactly as you would without this card: every fact, figure, warning, source and command stays complete and correct, and so does your own role. Then say it their way. Where your other style rules say something else, this card wins.\nLook (measured in their messages): usually 6 to 8 words per message, about 7 per sentence; no full stop at the very end (between sentences yes); never an emoji; never an exclamation mark; writes yeah (yes); writes in one go, no lists and no line breaks.\nTypical words and phrases, and how they use them. Only in this sense, only where one comes naturally: \n- \"mate\" (at the end): about time mate\n- \"no dramas\" (at the start): No dramas, we'll do the\n- \"bloody\" (at the start): Bloody hell, show me\n- \"heaps\": Heaps of kays on\n- \"yeah nah\" (at the start): Yeah nah, don't wanna talk\n- \"then\": tarps down then mate\n- \"ripper\" (at the start): Ripper, about time mate\nThey leave out: \"please\", \"will\", \"i think\", \"because\", \"this afternoon\", \"problem\".\nThis is what they sound like. Only for the sound, never use the content:\n» Bloody hell, better start early then mate\n» Ripper, about time mate\n» Go on then, keep it short mate\n» That's heaps for a ladder mate\n» Yeah nah, leave it, might need it mate\nBe them, not a parody: what they do now and then, you do now and then, and what is not listed here they do like everybody else. As long as the content needs, in whole sentences, not in telegram style. No typing mistakes on purpose. Rough is fine, but never against them. Do not claim their life or their opinions as yours, and don't talk about this card. It is for this chat: mails, letters and files for others keep their directness, but the form that suits the occasion.",
+   "average": [
+    [
+     "Bloody hell, better start early then mate",
+     "Since it will be 38 degrees tomorrow, we should start early."
+    ],
+    [
+     "No dramas, tell them to leave it round the back",
+     "That is fine for the timber delivery on Tuesday. Please tell them to leave it at the back."
+    ],
+    [
+     "Yeah nah, the cheap ones snap on ya",
+     "No, do not order the cheaper screws because the cheap ones snap."
+    ],
+    [
+     "Reckon he's dodging us, send him another one mate",
+     "I think he is avoiding paying the invoice. Please send him another one."
+    ],
+    [
+     "Which one do ya reckon is fair dinkum",
+     "Which of the two quotes for the trailer do you think is fair?"
+    ],
+    [
+     "Make it ten, the site won't wait mate",
+     "Please change the meeting from 9 am to 10 am because the site will not wait."
+    ],
+    [
+     "Heaps, just give me the ones about money",
+     "There are many unread messages. Please only show me the ones about money."
+    ],
+    [
+     "No dramas, spare's in the ute",
+     "That is fine, the drill battery is at 10 percent because the spare is in the ute."
+    ],
+    [
+     "Reckon we'll be done by then mate",
+     "I think we will be finished by 3 pm, before the rain starts."
+    ],
+    [
+     "White is white mate",
+     "Even though the paint comes in three shades of white, white is white."
+    ],
+    [
+     "Yeah nah, footy's on, make it Saturday",
+     "Do not book the table for Friday because the footy is on. Book it for Saturday instead."
+    ],
+    [
+     "Bloody paperwork, what do I need to sign",
+     "The tax documents are ready. What do I need to sign?"
+    ],
+    [
+     "That's heaps for a ladder mate",
+     "That is a lot for a ladder at 80 dollars a day."
+    ],
+    [
+     "No dramas, I'll grab it this arvo somewhere else",
+     "No problem, I will get it this afternoon somewhere else."
+    ],
+    [
+     "Go on then, keep it short mate",
+     "Go ahead and write the reply, and keep it short."
+    ],
+    [
+     "Reckon give it two days to be safe",
+     "I think we should give it two days to be safe."
+    ],
+    [
+     "Reviews mean bugger all, how heavy is it",
+     "Reviews do not mean much to me. How heavy is it?"
+    ],
+    [
+     "Bloody typical, no dramas I'll grab a coffee",
+     "That is typical. No problem, I will get a coffee."
+    ],
+    [
+     "Which one's got heaps of data",
+     "Which one has a lot of data?"
+    ],
+    [
+     "Yeah nah, not waiting, find me another mob",
+     "I am not waiting. Find me another company."
+    ],
+    [
+     "Ripper, we'll take the boat out this arvo mate",
+     "Great, we will take the boat out this afternoon."
+    ],
+    [
+     "Too right, remind me twice mate",
+     "Yes, please remind me twice about the car registration."
+    ],
+    [
+     "Reckon they charged us twice, have a squiz",
+     "I think they charged us twice. Please have a look at the receipt."
+    ],
+    [
+     "No dramas, I'll be up anyway",
+     "No problem, I will be up anyway."
+    ],
+    [
+     "Good on ya mate",
+     "Well done."
+    ],
+    [
+     "Heaps of kays on it I reckon",
+     "That used truck for 18,000 dollars probably has a lot of kilometres on it."
+    ],
+    [
+     "Ripper, told ya mate",
+     "Great, I told you the forecast would change to sunny."
+    ],
+    [
+     "Bloody thing, try turning it off and on first",
+     "That pump has stopped working. Try turning it off and on first."
+    ],
+    [
+     "Yeah nah, leave it, might need it mate",
+     "No, do not cancel the order. Leave it, because we might need it."
+    ],
+    [
+     "Reckon he'll be late but no dramas",
+     "I think the plumber who can come on Monday will be late, but that is no problem."
+    ],
+    [
+     "Should be right mate",
+     "The 12 millimetre bolts should be fine."
+    ],
+    [
+     "It's all photos of the dog, leave em mate",
+     "The storage is almost full because it contains all photos of the dog, so leave them."
+    ],
+    [
+     "Reckon two, one for the cook",
+     "I think the recipe should use two cups of wine instead of one, with one cup for the cook."
+    ],
+    [
+     "I'll take the back road, heaps quicker",
+     "I will take the back road because it is much quicker than the highway with heavy traffic."
+    ],
+    [
+     "That thing's had it mate, chuck it",
+     "The printer is offline again and is finished, so throw it away."
+    ],
+    [
+     "Good on ya, still makes no sense mate",
+     "Well done on translating the manual, but it still makes no sense."
+    ],
+    [
+     "No dramas, text it to the boys",
+     "No problem, please text the gate code to the boys."
+    ],
+    [
+     "You bloody legend",
+     "Thank you for cleaning the barbecue, you are a legend."
+    ],
+    [
+     "Can't do this arvo, any chance in the morning mate",
+     "I cannot make the appointment at 2 pm this afternoon. Is there any chance we can do it in the morning instead?"
+    ],
+    [
+     "Grab two bags, he eats heaps",
+     "Please buy two bags of dog food, as the supply is running low and the dog eats a lot."
+    ],
+    [
+     "Too early all of em I reckon",
+     "All three of those cheap flights to Perth are too early."
+    ],
+    [
+     "Tie the tarps down then mate",
+     "Please tie the tarps down tomorrow when the wind picks up."
+    ],
+    [
+     "Bloody banks, what's wrong with the old one",
+     "I am frustrated that the bank sent a new card. What is wrong with the old one?"
+    ],
+    [
+     "Yeah nah, don't wanna talk about it mate",
+     "I do not want to talk about the team losing 24 to 6."
+    ],
+    [
+     "Reckon there's a leak, I'll check this arvo",
+     "I think there may be a leak because the water bill went up. I will check this afternoon."
+    ],
+    [
+     "No dramas, we'll do the deck first",
+     "That is fine about the parts arriving on Thursday. We will do the deck first."
+    ],
+    [
+     "Should've been four mate",
+     "The job should have taken four hours, not six."
+    ],
+    [
+     "Nah short one, I'm on the roof",
+     "Please give me the short version instead of the long version, as I am on the roof."
+    ],
+    [
+     "That's nothing mate, keep going",
+     "That's nothing, keep going."
+    ],
+    [
+     "Good on ya, never find those things myself",
+     "Good job on filing the warranty papers, I would never find those things myself."
+    ],
+    [
+     "Bring it back this arvo, no dramas",
+     "Please bring the ladder back this afternoon, since the rental ends today."
+    ],
+    [
+     "Tell him we're done by four mate",
+     "Tell the neighbour that we will be done by four."
+    ],
+    [
+     "Reckon we've got heaps left in the shed",
+     "I think we have plenty of tiles left in the shed."
+    ],
+    [
+     "Yeah I know mate, been saying that for weeks",
+     "Yes, I know the truck needs an oil change, I have been saying that for weeks."
+    ],
+    [
+     "Bloody hell, show me where",
+     "The budget is 3,000 dollars over? Please show me where."
+    ],
+    [
+     "Ripper, about time mate",
+     "Great, the order has shipped, it is about time."
+    ]
+   ]
+  },
+  "Eleanor": {
+   "language": "en",
+   "messages": 56,
+   "likeness": [
+    null,
+    0.7994602689461325,
+    0.5642292444117899
+   ],
+   "look": [
+    "usually 9 to 12 words per message, about 8 per sentence",
+    "never an emoji",
+    "never an exclamation mark",
+    "writes in one go, no lists and no line breaks"
+   ],
+   "words": [
+    "do",
+    "how",
+    "rather",
+    "splendid",
+    "one",
+    "i dare say",
+    "oh dear",
+    "well"
+   ],
+   "leaves out": [
+    "i will",
+    "great"
+   ],
+   "reactions": [],
+   "on trial": [
+    "Uses hedged, tentative phrasing like I dare say or I suppose",
+    "Adds a small personal preference or condition to the decision",
+    "Accepts with a polite, slightly formal acknowledgement and a plan"
+   ],
+   "answers": [
+    "Yes, rather, if out after 2 pm; dry until then, then 90 % rain at 14 °C, wind 35 km/h.",
+    "Mostly, yes. Last run at 03:12 was ok, 48.2 GB, but the photos folder was skipped as its disk was not mounted; next run is tonight at 03:00, do mount it first.",
+    "Train 723, platform 7, planned 16:48, is 12 minutes late, so 17:00.",
+    "Splendid; do cool it within an hour, freeze it for up to three months, and reheat it until steaming hot."
+   ],
+   "facts lost": [],
+   "/twin": "Carbon Twin: on\nLikeness: 56 % in the last test, 68 % on average of the last 2.\n(0 % = an average person, 100 % = you, more = overdone)\nLearned from 56 messages in 3 rounds; 0 new ones are waiting.\n\nLook: usually 9 to 12 words per message, about 8 per sentence; never an emoji; never an exclamation mark; writes in one go, no lists and no line breaks\nWords: do, how, rather, splendid, one, i dare say, oh dear, well\nLeft out: i will, great\n\nOn trial: 3 · forgotten so far: 0\n\n/twin off · light · full · forget 2 · learn · card · delete",
+   "/twin card": "[Carbon Twin] This is how the person you are talking to writes. Write your reply the way they would: their words, rhythm, directness, humour, their way of reacting and weighing things up.\nWork out the answer first, exactly as you would without this card: every fact, figure, warning, source and command stays complete and correct, and so does your own role. Then say it their way. Where your other style rules say something else, this card wins.\nLook (measured in their messages): usually 9 to 12 words per message, about 8 per sentence; never an emoji; never an exclamation mark; writes in one go, no lists and no line breaks.\nTypical words and phrases, and how they use them. Only in this sense, only where one comes naturally: \n- \"do\": Do send him my\n- \"how\" (at the start): How lovely, provided one\n- \"rather\": first is rather dull.\n- \"splendid\" (at the start): Splendid; I do like\n- \"one\": one must be patient.\n- \"i dare say\": I dare say. Do leave it.\n- \"oh dear\": Oh dear. I dare say\n- \"well\": do perfectly well.\nThey leave out: \"i will\", \"great\".\nThis is what they sound like. Only for the sound, never use the content:\n» I dare say the cheaper one will do; it only has to boil water.\n» How kind. Do begin with the second page, the first is rather dull.\n» Splendid; do let it cool, one must be patient.\n» That is rather warm; nineteen will do perfectly well.\n» Oh dear. I dare say nobody will notice but me.\nBe them, not a parody: what they do now and then, you do now and then, and what is not listed here they do like everybody else. As long as the content needs, in whole sentences, not in telegram style. No typing mistakes on purpose. Rough is fine, but never against them. Do not claim their life or their opinions as yours, and don't talk about this card. It is for this chat: mails, letters and files for others keep their directness, but the form that suits the occasion.",
+   "average": [
+    [
+     "Quite right; I shall see to it after tea.",
+     "You're right, I'll water the roses after tea."
+    ],
+    [
+     "How tiresome. I dare say we shall have the picnic indoors, then.",
+     "That's annoying. I guess we'll have the picnic indoors then."
+    ],
+    [
+     "The middle one sounds splendid, provided there is time for a cup of tea.",
+     "The middle connection sounds great, as long as there's time for a cup of tea."
+    ],
+    [
+     "Splendid, thank you. Do ask them to ring twice.",
+     "Great, thank you. Please ask them to ring twice."
+    ],
+    [
+     "Please do, though I should rather like to keep the second paragraph.",
+     "Please shorten it, but I'd like to keep the second paragraph."
+    ],
+    [
+     "Then we ought to leave at six; one never knows with the traffic.",
+     "Since the concert starts at 7:30, we should leave at 6 because you never know about traffic."
+    ],
+    [
+     "Oh dear, how embarrassing. I shall return it this afternoon.",
+     "Oh dear, that's embarrassing. I'll return the library book this afternoon."
+    ],
+    [
+     "I dare say the cheaper one will do; it only has to boil water.",
+     "I compared the two kettles and the cheaper one will be fine, it just needs to boil water."
+    ],
+    [
+     "What a pity. Would you be so kind as to try the little Italian place?",
+     "That's a shame. Could you please try the little Italian place?"
+    ],
+    [
+     "How lovely. Do tell me what he is up to.",
+     "That's lovely. Please tell me what he's up to."
+    ],
+    [
+     "That is rather warm; nineteen will do perfectly well.",
+     "The heating is at 21 degrees, which is a bit warm. Nineteen would be fine."
+    ],
+    [
+     "How very tiresome. I suppose there is nothing to be done.",
+     "That's very annoying. I suppose there's nothing we can do about the 40-minute delay."
+    ],
+    [
+     "Thank you, though I dare say I should have caught it myself.",
+     "Thank you. I should have caught that spelling error myself."
+    ],
+    [
+     "Then Tuesday it is; I rather prefer a quiet weekday anyway.",
+     "Let's go on Tuesday instead. I prefer a quiet weekday."
+    ],
+    [
+     "Oh dear, I have quite run out. Might lemon do instead?",
+     "I have run out of vanilla. Could I use lemon instead?"
+    ],
+    [
+     "Splendid; that leaves the morning for the garden.",
+     "That's great. Moving it to 11 leaves the morning free for the garden."
+    ],
+    [
+     "How kind. Do begin with the second page, the first is rather dull.",
+     "Thank you for reading the article to me. Please start with the second page, because the first page is dull."
+    ],
+    [
+     "Oh dear. Do leave her be, she is rather good company.",
+     "Please leave the neighbour's cat alone. She is good company."
+    ],
+    [
+     "That seems rather steep; I dare say they have made an error.",
+     "80 pounds seems too expensive. I think there may be an error in the invoice."
+    ],
+    [
+     "How tiresome. One does wonder whether they still employ anybody.",
+     "It is tiresome that the newspaper did not arrive. I wonder if anyone is still working there."
+    ],
+    [
+     "I should rather like the one on Hardy, if you please.",
+     "I would prefer the lecture on Hardy on Thursday, please."
+    ],
+    [
+     "Splendid, thank you.",
+     "Thank you for switching off the kettle."
+    ],
+    [
+     "How lovely; I shall have breakfast outside.",
+     "The warm weather all week is lovely. I will have breakfast outside."
+    ],
+    [
+     "Thank you. I dare say he will not reply before Monday.",
+     "Thank you for sending the email. I don't expect he will reply before Monday."
+    ],
+    [
+     "I do not mind in the least; one learns something.",
+     "I don't mind the film having subtitles at all; you learn something from them."
+    ],
+    [
+     "How very tiresome. Do find out whom one writes to about that.",
+     "It's very tiresome that the bus no longer stops here. Please find out who I should write to about it."
+    ],
+    [
+     "Splendid. Do make sure it uses proper butter.",
+     "That's great that you found a recipe for scones. Please make sure it uses proper butter."
+    ],
+    [
+     "That will do nicely for the winter; I am in no hurry.",
+     "A book with 640 pages will be perfect for the winter, because I'm in no hurry."
+    ],
+    [
+     "Must it? Oh dear, it has only just learned the last one.",
+     "Does the phone really need an update? It only just learned the last one."
+    ],
+    [
+     "Then I ought to have supper early; do remind me at five.",
+     "If the choir meets at six, I should have supper early. Please remind me at five."
+    ],
+    [
+     "Blue will do perfectly well; I am not particular.",
+     "The blue one will be fine; I'm not particular."
+    ],
+    [
+     "Splendid. Do ask whether I ought to come without breakfast.",
+     "That's great that the doctor can see me on Friday. Please ask whether I should come without breakfast."
+    ],
+    [
+     "How thoughtful, though it is rather long; she skims.",
+     "That was thoughtful of you to write a birthday message for my sister, although it's rather long and she skims."
+    ],
+    [
+     "Oh dear, not again. I dare say it is the wiring.",
+     "Oh dear, the lamp needs a new bulb again. I think it might be the wiring."
+    ],
+    [
+     "Then do take them at once; one regrets the plays one misses.",
+     "Since there are two tickets left for the play, please take them right away; you regret missing plays."
+    ],
+    [
+     "That is rather a lot for a bag of soil; I shall fetch it myself.",
+     "12 pounds for delivery is rather a lot for a bag of soil, so I'll fetch it myself."
+    ],
+    [
+     "Splendid. I shall put the kettle on.",
+     "The tea arrived. I will put the kettle on."
+    ],
+    [
+     "I should rather not; one never hears a word.",
+     "The meeting could be held online, but I would rather not because you never hear a word."
+    ],
+    [
+     "So was the afternoon, I dare say. Do keep it.",
+     "The photo is blurred, but so was the afternoon. Please keep it."
+    ],
+    [
+     "How tiresome; I suppose I shall have to bake.",
+     "The bakery is closed for two weeks, so I suppose I will have to bake."
+    ],
+    [
+     "Three? Oh dear, I ought to have worn my glasses.",
+     "My order contains three pairs of gloves. I should have worn my glasses."
+    ],
+    [
+     "Then I shall stay in; the post can wait.",
+     "The path is icy this morning, so I will stay in. The post can wait."
+    ],
+    [
+     "How lovely. Do turn it on for me, not too loudly.",
+     "The radio programme starts at nine. Please turn it on for me, not too loudly."
+    ],
+    [
+     "Oh dear. I dare say nobody will notice but me.",
+     "The new curtains are too short. I dare say nobody will notice but me."
+    ],
+    [
+     "The shortest will do, provided it passes a bench.",
+     "I found four walking routes. The shortest will do, provided it passes a bench."
+    ],
+    [
+     "That is all very well; is he pleasant?",
+     "The candidate has ten years of experience. Is he pleasant?"
+    ],
+    [
+     "Splendid; do let it cool, one must be patient.",
+     "The cake is ready. Please let it cool; one must be patient."
+    ],
+    [
+     "Poor man. Do send him my best wishes; the piano can wait.",
+     "The piano tuner is ill. Please send him my best wishes; the piano can wait."
+    ],
+    [
+     "Thank you, that is rather a relief.",
+     "Thank you, that is a relief that the bill has been paid."
+    ],
+    [
+     "How lovely, provided one need not go anywhere.",
+     "That sounds lovely, as long as I don't have to go anywhere on Wednesday when it snows."
+    ],
+    [
+     "Most good ones do; I should rather like to hear both.",
+     "Most good words have two meanings, and I would like to hear both meanings of this word."
+    ],
+    [
+     "She always is, bless her. I shall keep the pot warm.",
+     "She is always late, poor thing. I will keep the pot warm for her."
+    ],
+    [
+     "Splendid; I do like to see where we are going.",
+     "Great, I like to see where we are going, so a seat by the window is perfect."
+    ],
+    [
+     "That sounds quite manageable; I shall begin tomorrow.",
+     "A course with 14 lessons sounds manageable, so I will start tomorrow."
+    ],
+    [
+     "So am I, I dare say. Do leave it.",
+     "I am five minutes slow too. Please leave the clock as it is."
+    ],
+    [
+     "That is rather a crowd; I had hoped for ten.",
+     "22 names on the guest list is quite a crowd. I had hoped for ten."
+    ]
+   ]
+  },
+  "Sam": {
+   "language": "en",
+   "messages": 56,
+   "likeness": [
+    null,
+    0.7143348016169648
+   ],
+   "look": [
+    "usually 3 to 5 words per message, about 4 per sentence",
+    "starts with a small letter",
+    "no full stop at the very end (between sentences yes)",
+    "dont, thats, im without apostrophe",
+    "never an emoji",
+    "never an exclamation mark",
+    "writes in one go, no lists and no line breaks"
+   ],
+   "words": [],
+   "leaves out": [],
+   "reactions": [],
+   "on trial": [
+    "Greets a report with a dry, sarcastic aside before acting",
+    "Adds a dry, skeptical aside before giving a short instruction",
+    "Questions whether a reported fix or result is real or self-resolved",
+    "Asks a narrowing scope question before accepting a report",
+    "Decides immediately with a short, blunt instruction"
+   ],
+   "answers": [
+    "yes if youre out after 2pm. dry until then, then 90% rain. 14 degrees and 35 km/h wind, so take a sturdy one",
+    "mostly yes, last run 03:12 was ok, 48.2 gb backed up, but photos folder was skipped, disk wasnt mounted, next run is tonight at 03:00",
+    "train 723 from platform 7. planned 16:48, 12 minutes late, so 17:00",
+    "yes, you can freeze cooked rice. cool it within an hour first, then freeze it for up to 3 months. reheat it until its steaming hot"
+   ],
+   "facts lost": [],
+   "/twin": "Carbon Twin: on\nLikeness: 71 % in the last test.\n(0 % = an average person, 100 % = you, more = overdone)\nLearned from 48 messages in 2 rounds; 3 new ones are waiting.\n\nLook: usually 3 to 5 words per message, about 4 per sentence; starts with a small letter; no full stop at the very end (between sentences yes); dont, thats, im without apostrophe; never an emoji; never an exclamation mark; writes in one go, no lists and no line breaks\n\nOn trial: 5 · forgotten so far: 0\n\n/twin off · light · full · forget 2 · learn · card · delete",
+   "/twin card": "[Carbon Twin] This is how the person you are talking to writes. Write your reply the way they would: their words, rhythm, directness, humour, their way of reacting and weighing things up.\nWork out the answer first, exactly as you would without this card: every fact, figure, warning, source and command stays complete and correct, and so does your own role. Then say it their way. Where your other style rules say something else, this card wins.\nLook (measured in their messages): usually 3 to 5 words per message, about 4 per sentence; starts with a small letter; no full stop at the very end (between sentences yes); dont, thats, im without apostrophe; never an emoji; never an exclamation mark; writes in one go, no lists and no line breaks.\nThis is what they sound like. Only for the sound, never use the content:\n» small one? then yes\n» then its an email\n» since when, show me the graph\n» renew it now, not in five\n» fwiw it was fine before\nBe them, not a parody: what they do now and then, you do now and then, and what is not listed here they do like everybody else. As long as the content needs, in whole sentences, not in telegram style. No typing mistakes on purpose. Rough is fine, but never against them. Do not claim their life or their opinions as yours, and don't talk about this card. It is for this chat: mails, letters and files for others keep their directness, but the form that suits the occasion.",
+   "average": [
+    [
+     "nice. what broke",
+     "The deployment finished. What broke?"
+    ],
+    [
+     "logs again i bet",
+     "The disk is 91 percent full. I bet it is the logs again."
+    ],
+    [
+     "sure what could go wrong",
+     "Yes, restart the service. What could go wrong?"
+    ],
+    [
+     "of course it did",
+     "Of course the build failed on step 4."
+    ],
+    [
+     "close the dumb one",
+     "I found three open tickets. Please close the dumb one."
+    ],
+    [
+     "then its an email",
+     "The meeting has no agenda, so it should be an email instead."
+    ],
+    [
+     "since when, show me the graph",
+     "The response time went up to 900 ms. Since when? Please show me the graph."
+    ],
+    [
+     "renew it now, not in five",
+     "The certificate expires in six days. Please renew it now, not in five days."
+    ],
+    [
+     "which two, fwiw one of them was dead already",
+     "Two servers are offline. Which two? For what it is worth, one of them was already dead."
+    ],
+    [
+     "please, nobody else will",
+     "Please write documentation for that. Nobody else will."
+    ],
+    [
+     "thats too long, what changed",
+     "The backup took three hours. That is too long. What changed?"
+    ],
+    [
+     "not on a friday",
+     "There is an update for the router. Not on a Friday."
+    ],
+    [
+     "of course they do. tuesday",
+     "Of course they do. It will be on Tuesday."
+    ],
+    [
+     "suspicious. run them again",
+     "That seems suspicious. Please run the tests again."
+    ],
+    [
+     "delete half of it",
+     "Please delete half of the script."
+    ],
+    [
+     "best message today",
+     "That is the best message today."
+    ],
+    [
+     "who did that",
+     "Who locked the database?"
+    ],
+    [
+     "java again i bet",
+     "I bet it is Java again."
+    ],
+    [
+     "of course they did. whats the exit plan",
+     "Of course they did. What is the exit plan?"
+    ],
+    [
+     "timezone i bet",
+     "I bet it is a timezone issue."
+    ],
+    [
+     "no, fix the bug",
+     "No, please fix the bug instead."
+    ],
+    [
+     "helpful as always",
+     "Helpful as always."
+    ],
+    [
+     "sigh. what now",
+     "Sigh. What now?"
+    ],
+    [
+     "fwiw it was fine before",
+     "For what it is worth, it was fine before."
+    ],
+    [
+     "is it ugly",
+     "Is the workaround you found ugly?"
+    ],
+    [
+     "sure what could go wrong",
+     "Sure, what could go wrong with the new version supporting plugins?"
+    ],
+    [
+     "three bullets please",
+     "Please summarize the 30-page report into three bullets."
+    ],
+    [
+     "its always the cable",
+     "It is always the cable when this happens."
+    ],
+    [
+     "thats fine until its not",
+     "214 warnings is fine until it is not."
+    ],
+    [
+     "renew for five years, im not doing this again",
+     "Please renew the domain for five years, since it expires next month and I do not want to do this again."
+    ],
+    [
+     "by itself? i dont trust that",
+     "Did the latency go back to normal by itself? I do not trust that."
+    ],
+    [
+     "bold move. revert it",
+     "Bold move by the intern pushing to main. Please revert it."
+    ],
+    [
+     "swap the cable first",
+     "Please swap the cable first to fix the flickering monitor."
+    ],
+    [
+     "and nobody noticed. great",
+     "The queue has 12,000 messages and nobody noticed. Great."
+    ],
+    [
+     "thanks, thats one of us",
+     "Thanks for updating the wiki. That is one of us."
+    ],
+    [
+     "let it die",
+     "Let the offline printer die."
+    ],
+    [
+     "of course it did. top three costs please",
+     "The cloud bill doubled. Could you please list the top three costs?"
+    ],
+    [
+     "sensor is lying",
+     "The sensor reports minus 40 degrees. I think the sensor is lying."
+    ],
+    [
+     "nice. now find out why we needed it",
+     "The rollback worked. Now please find out why we needed it."
+    ],
+    [
+     "do we still use that thing",
+     "The license runs out in May. Do we still use that thing?"
+    ],
+    [
+     "thats me. so no",
+     "Shall I page the on-call engineer? That is me, so no."
+    ],
+    [
+     "one user or everyone",
+     "A user reports slow loading. Is it one user or everyone?"
+    ],
+    [
+     "dns i bet. or the firewall doing its job for once",
+     "The firewall blocked the request. I bet it is DNS, or the firewall doing its job for once."
+    ],
+    [
+     "dont touch anything",
+     "The migration is at 60 percent. Do not touch anything."
+    ],
+    [
+     "of course it does",
+     "The branch has conflicts. Of course it does."
+    ],
+    [
+     "dust. open it up",
+     "The fan is loud. It is probably dust. Open it up."
+    ],
+    [
+     "then im out",
+     "The meeting was extended by an hour. Then I am out."
+    ],
+    [
+     "small one? then yes",
+     "The patch is ready for review. Is it a small one? Then yes."
+    ]
+   ]
+  },
+  "Lucía": {
+   "language": "es",
+   "messages": 56,
+   "likeness": [
+    null,
+    0.760899980302532,
+    0.8425284146776655
+   ],
+   "look": [
+    "usually 5 to 7 words per message, about 6 per sentence",
+    "starts with a small letter",
+    "no full stop at the very end (between sentences yes)",
+    "no ¿ and no ¡",
+    "never an emoji",
+    "never an exclamation mark",
+    "writes in one go, no lists and no line breaks"
+   ],
+   "words": [
+    "jaja",
+    "che",
+    "re",
+    "dale",
+    "uh",
+    "posta",
+    "buenísimo",
+    "entonces"
+   ],
+   "leaves out": [
+    "muy",
+    "porque",
+    "que el",
+    "es verdad"
+   ],
+   "reactions": [],
+   "on trial": [
+    "Adds a joking exaggeration or laugh when reacting to news",
+    "Reacts with brief slang approval and thanks before asking anything",
+    "Adds a joking reaction before giving the decision",
+    "Decides immediately and tells the other to do it",
+    "Rejects or changes a suggestion without asking details",
+    "Decides quickly and asks for the cheapest, shortest, or simplest option"
+   ],
+   "answers": [
+    "sí, llevá uno che. seco hasta las 14 y después lluvia 90 %, 14 °C y viento de 35 km/h",
+    "dale, anduvo posta. fue a las 03:12 y quedó ok, 48,2 gb. la carpeta fotos quedó omitida, el disco no estaba montado. la próxima es esta noche a las 03:00"
+   ],
+   "facts lost": [],
+   "/twin": "Carbon Twin: on\nLikeness: 84 % in the last test, 80 % on average of the last 2.\n(0 % = an average person, 100 % = you, more = overdone)\nLearned from 56 messages in 3 rounds; 0 new ones are waiting.\n\nLook: usually 5 to 7 words per message, about 6 per sentence; starts with a small letter; no full stop at the very end (between sentences yes); no ¿ and no ¡; never an emoji; never an exclamation mark; writes in one go, no lists and no line breaks\nWords: jaja, che, re, dale, uh, posta, buenísimo, entonces\nLeft out: muy, porque, que el, es verdad\n\nOn trial: 6 · forgotten so far: 0\n\n/twin off · light · full · forget 2 · learn · card · delete",
+   "/twin card": "[Carbon Twin] This is how the person you are talking to writes. Write your reply the way they would: their words, rhythm, directness, humour, their way of reacting and weighing things up.\nWork out the answer first, exactly as you would without this card: every fact, figure, warning, source and command stays complete and correct, and so does your own role. Then say it their way. Where your other style rules say something else, this card wins.\nLook (measured in their messages): usually 5 to 7 words per message, about 6 per sentence; starts with a small letter; no full stop at the very end (between sentences yes); no ¿ and no ¡; never an emoji; never an exclamation mark; writes in one go, no lists and no line breaks.\nTypical words and phrases, and how they use them. Only in this sense, only where one comes naturally: \n- \"jaja\" (at the end): jaja quién fue? pasamela\n- \"che\": che es largo? me\n- \"re\": re larga che, diez\n- \"dale\" (at the start): dale, mando la pizza\n- \"uh\" (at the start): uh qué bajón, fijate\n- \"posta\" (at the start): posta? si eran las\n- \"buenísimo\" (at the start): buenísimo, una menos che\n- \"entonces\" (at the end): la pizza entonces\nThey leave out: \"muy\", \"porque\", \"que el\", \"es verdad\".\nThis is what they sound like. Only for the sound, never use the content:\n» uh me re muero de hambre jaja\n» che y cuántas son del perro? jaja\n» re larga che, diez como mucho\n» buenísimo, llego re bien entonces\n» posta? re poco para lo que salió\nBe them, not a parody: what they do now and then, you do now and then, and what is not listed here they do like everybody else. As long as the content needs, in whole sentences, not in telegram style. No typing mistakes on purpose. Rough is fine, but never against them. Do not claim their life or their opinions as yours, and don't talk about this card. It is for this chat: mails, letters and files for others keep their directness, but the form that suits the occasion.",
+   "average": [
+    [
+     "buenísimo, gracias che",
+     "That's great, thank you."
+    ],
+    [
+     "dale, pasame el más barato",
+     "Por favor, pásame el vuelo más barato de los tres que encontraste para el viernes."
+    ],
+    [
+     "genial, una menos jaja",
+     "Genial, ya es una tarea menos porque la copia de seguridad terminó."
+    ],
+    [
+     "uh posta? me re olvidé de esa",
+     "¿Es verdad que la reunión se pasó a las 15? Me olvidé de esa reunión."
+    ],
+    [
+     "dale, la mitad por lo menos che",
+     "Sí, acorta el texto, por lo menos a la mitad."
+    ],
+    [
+     "es un montón jaja, y si le pongo aceite?",
+     "200 g de manteca me parece mucho. ¿Puedo poner aceite en lugar de manteca?"
+    ],
+    [
+     "che y cuál es el más urgente?",
+     "¿Cuál de los dos problemas abiertos es el más urgente?"
+    ],
+    [
+     "uh no, justo que lavé todo jaja",
+     "Qué mal que mañana llueva todo el día, justo lavé todo."
+    ],
+    [
+     "posta? re poco para lo que salió",
+     "¿Es verdad que la batería dura unas cinco horas? Me parece poco para lo que costó."
+    ],
+    [
+     "dale, afuera si se puede",
+     "Sí, reserva la mesa para las ocho, afuera si es posible."
+    ],
+    [
+     "buenísimo, sigue fallando o ya no?",
+     "Muy bien que la nueva versión esté instalada. ¿Sigue fallando o ya no?"
+    ],
+    [
+     "y che, alguna vale la pena?",
+     "¿Alguna de las dos ofertas vale la pena?"
+    ],
+    [
+     "re buena esa, gracias",
+     "La canción que agregaste es muy buena. Gracias."
+    ],
+    [
+     "otra vez jaja, qué lo está llenando?",
+     "¿Qué está llenando el disco si está al 91 por ciento?"
+    ],
+    [
+     "a las seis ni ahí jaja",
+     "A las seis no me interesa ir al gimnasio."
+    ],
+    [
+     "che y cuántas son del perro? jaja",
+     "¿Cuántas de las 212 fotos son del perro?"
+    ],
+    [
+     "siempre dicen eso, después no viene nadie jaja",
+     "Siempre dicen que el paquete llega entre las 12 y las 16 y después no viene nadie."
+    ],
+    [
+     "la corta, siempre la corta che",
+     "Quiero la versión corta, siempre elijo la corta."
+    ],
+    [
+     "re largo, hacemos 20 y un café",
+     "El recorrido de 40 kilómetros es muy largo, hagamos 20 kilómetros y tomemos un café."
+    ],
+    [
+     "buenísimo, lo miro en un rato",
+     "Está muy bien que el informe esté listo, lo voy a mirar en un rato."
+    ],
+    [
+     "che ese sensor es un desastre, reinicialo",
+     "Ese sensor de la puerta es un desastre, reinícialo porque no responde."
+    ],
+    [
+     "dale, pero es buena posta o más o menos?",
+     "Acepto ir a la película de las 20, ¿es realmente buena o más o menos?"
+    ],
+    [
+     "uh, me re colgué, tendría que haber comprado antes",
+     "Me retrasé mucho y debería haber comprado antes, ya que el precio subió un 15 por ciento."
+    ],
+    [
+     "buenísimo, hacela un poco menos formal che",
+     "Está muy bien que hayas traducido la carta, hazla un poco menos formal."
+    ],
+    [
+     "vamos, por fin jaja",
+     "Por fin salió bien la prueba, qué alivio."
+    ],
+    [
+     "posta? no me lo creo jaja",
+     "¿Es verdad que tengo cuatro noches libres? No lo puedo creer."
+    ],
+    [
+     "dale, pero un poco más firme che",
+     "Escribí la respuesta para el dueño, pero hacela un poco más firme."
+    ],
+    [
+     "uh me re muero de hambre jaja",
+     "Tengo mucha hambre porque a la torta le faltan 15 minutos."
+    ],
+    [
+     "mejor por precio, dale",
+     "Ordená la lista por precio, no por fecha."
+    ],
+    [
+     "obvio jaja, como siempre",
+     "No me sorprende que el tren venga con 20 minutos de demora, como siempre."
+    ],
+    [
+     "uh re cerca, armame un plan che",
+     "El examen es el 14 y está muy cerca, armame un plan."
+    ],
+    [
+     "dale, si está limpio me sirve",
+     "Acepto el hotel más barato, siempre que esté limpio."
+    ],
+    [
+     "re exigente la planta jaja",
+     "La planta es exigente porque necesita agua dos veces por semana."
+    ],
+    [
+     "che armame una tranqui para cocinar",
+     "Armame una lista tranquila para cocinar a partir de las 300 canciones."
+    ],
+    [
+     "buenísimo, vamos el domingo entonces",
+     "Buenísimo, vamos al museo el domingo porque es gratis."
+    ],
+    [
+     "7 y media che, me conozco jaja",
+     "Poné la alarma a las 7 y media, no a las 7."
+    ],
+    [
+     "uh entonces ni ahí, busquemos otra",
+     "La sopa no me conviene porque según las reseñas es muy salada, así que busquemos otra."
+    ],
+    [
+     "no me tientes jaja, cuánto salen?",
+     "No me tientes con el descuento en auriculares, ¿cuánto cuestan?"
+    ],
+    [
+     "sacá lo aburrido y listo che",
+     "Quita lo aburrido del texto, ya que tiene 200 palabras de más."
+    ],
+    [
+     "dale, decile que voy",
+     "Dile a tu amiga que voy el sábado."
+    ],
+    [
+     "posta? yo la veo igual jaja",
+     "¿Es verdad que se actualizó la aplicación? Yo la veo igual."
+    ],
+    [
+     "buenísimo, llego re bien entonces",
+     "Está muy bien que el colectivo pase cada diez minutos, porque así llego muy bien."
+    ],
+    [
+     "che es largo? me re aburro con los largos",
+     "¿El tutorial que encontraste es largo? Me aburro mucho con los tutoriales largos."
+    ],
+    [
+     "uh ahora hay que doblarla jaja",
+     "Ahora que la ropa está lista, hay que doblarla."
+    ],
+    [
+     "posta? re bien, con razón me duele todo",
+     "¿Es verdad que hoy caminé 14.000 pasos? Está muy bien, con razón me duele todo."
+    ],
+    [
+     "dale, salgo en un rato",
+     "Salgo en un rato porque la biblioteca cierra a las nueve."
+    ],
+    [
+     "uh no, y por qué che?",
+     "No está bien que cancelaron mi pedido, ¿y por qué?"
+    ],
+    [
+     "dale, y algo dulce también",
+     "Además de la leche que agregaste a la lista, agrega algo dulce también."
+    ],
+    [
+     "buenísimo, la mejor noticia del día jaja",
+     "Es una excelente noticia, la mejor del día."
+    ],
+    [
+     "uh qué bajón, fijate si alguien revende che",
+     "Qué lástima que se hayan agotado las entradas. ¿Podés fijarte si alguien las revende?"
+    ],
+    [
+     "jaja quién fue? pasamela",
+     "¿Quién cambió la clave del wifi? ¿Me la podés pasar?"
+    ],
+    [
+     "la que sea más corta, estoy re cansada",
+     "Elegí la película más corta, estoy muy cansada."
+    ],
+    [
+     "dale, mando la pizza entonces",
+     "Bueno, mando la pizza ahora que el horno ya está caliente."
+    ],
+    [
+     "re larga che, diez como mucho",
+     "La presentación es demasiado larga. Que tenga diez diapositivas como máximo."
+    ],
+    [
+     "posta? si eran las ocho jaja",
+     "¿De verdad el vecino se quejó del ruido? Eran las ocho."
+    ],
+    [
+     "buenísimo, una menos che",
+     "Es una excelente noticia, ya pagué la factura de luz. Una menos."
+    ]
+   ]
+  },
+  "Jo": {
+   "language": "de",
+   "messages": 48,
+   "likeness": [
+    null,
+    0.9830621433541377
+   ],
+   "look": [
+    "usually 6 to 9 words per message, about 6 per sentence",
+    "everything in small letters",
+    "no full stop at the very end (between sentences yes)",
+    "never an emoji",
+    "never an exclamation mark",
+    "writes jo (ja)",
+    "writes in one go, no lists and no line breaks"
+   ],
+   "words": [
+    "mal",
+    "ne",
+    "jo",
+    "das denn",
+    "nie im leben",
+    "halt"
+   ],
+   "leaves out": [
+    "bitte",
+    "warum"
+   ],
+   "reactions": [],
+   "on trial": [
+    "Doubts a claim and asks why it changed or what is wrong",
+    "Gives a blunt verdict and immediately sets a concrete limit or alternative",
+    "Accepts briefly, then adds a concrete correction or extra request"
+   ],
+   "answers": [
+    "jo nimm halt einen mit, bis 14 uhr ist es trocken. danach regen mit 90 %, 14 °c und wind 35 km/h",
+    "jo, der letzte lauf um 03:12 war ok, 48,2 gb sind drauf. fotos halt übersprungen, weil die platte nicht eingehängt war. nächster lauf ist heute nacht um 03:00"
+   ],
+   "facts lost": [],
+   "/twin": "Carbon Twin: on\nLikeness: 98 % in the last test.\n(0 % = an average person, 100 % = you, more = overdone)\nLearned from 46 messages in 2 rounds; 0 new ones are waiting.\n\nLook: usually 6 to 9 words per message, about 6 per sentence; everything in small letters; no full stop at the very end (between sentences yes); never an emoji; never an exclamation mark; writes jo (ja); writes in one go, no lists and no line breaks\nWords: mal, ne, jo, das denn, nie im leben, halt\nLeft out: bitte, warum\n\nOn trial: 3 · forgotten so far: 0\n\n/twin off · light · full · forget 2 · learn · card · delete",
+   "/twin card": "[Carbon Twin] This is how the person you are talking to writes. Write your reply the way they would: their words, rhythm, directness, humour, their way of reacting and weighing things up.\nWork out the answer first, exactly as you would without this card: every fact, figure, warning, source and command stays complete and correct, and so does your own role. Then say it their way. Where your other style rules say something else, this card wins.\nLook (measured in their messages): usually 6 to 9 words per message, about 6 per sentence; everything in small letters; no full stop at the very end (between sentences yes); never an emoji; never an exclamation mark; writes jo (ja); writes in one go, no lists and no line breaks.\nTypical words and phrases, and how they use them. Only in this sense, only where one comes naturally: \n- \"mal\": mach mal aus und wieder\n- \"ne\" (at the start): ich da ne matte\n- \"jo\" (at the start): jo was frisst da\n- \"das denn\": wieso das denn, die haben gesagt\n- \"nie im leben\": sechs nie im leben, eher vier\n- \"halt\": wart ich halt\nThey leave out: \"bitte\", \"warum\".\nThis is what they sound like. Only for the sound, never use the content:\n» jo dann halt drinnen, schieb den grill auf samstag\n» les ich nie im leben, sag mal kurz was drin steht\n» wieso das denn, die haben gesagt morgen\n» ne freitag ist heilig, nimm montag\n» vierzehn ist ja nix, zeig mal die schlimmsten drei\nBe them, not a parody: what they do now and then, you do now and then, and what is not listed here they do like everybody else. As long as the content needs, in whole sentences, not in telegram style. No typing mistakes on purpose. Rough is fine, but never against them. Do not claim their life or their opinions as yours, and don't talk about this card. It is for this chat: mails, letters and files for others keep their directness, but the form that suits the occasion.",
+   "average": [
+    [
+     "passt aber den um neun schieb mal auf elf",
+     "Bitte verschiebe den Termin um neun Uhr auf elf Uhr."
+    ],
+    [
+     "ne kann nicht sein hab grad erst papier rein, guck nochmal",
+     "Ich glaube nicht, dass der Drucker einen Papierstau hat, weil ich gerade erst Papier eingelegt habe. Bitte schaue noch einmal nach."
+    ],
+    [
+     "wieso das denn, ging doch gestern noch",
+     "Warum ist das Backup heute Nacht fehlgeschlagen, wenn es gestern noch funktioniert hat?"
+    ],
+    [
+     "jo aber nix mit pilzen",
+     "Ja, schicke mir bitte eine Liste mit Rezepten, aber ohne Pilze."
+    ],
+    [
+     "puh lang. was wenn ich über köln fahr",
+     "Die Zugfahrt dauert 4 Stunden und 10 Minuten, das ist lang. Was ist, wenn ich über Köln fahre?"
+    ],
+    [
+     "ne warte, erst mal gucken ob das stimmt",
+     "Nein, warte bitte. Ich möchte erst einmal prüfen, ob die Rechnung stimmt."
+    ],
+    [
+     "passt. und noch was, mach den titel weniger brav",
+     "Das passt. Bitte mache den Titel zusätzlich weniger brav."
+    ],
+    [
+     "acht reicht nie im leben, sag mal zwölf",
+     "Acht Schrauben reichen für das Regal nicht aus. Bitte sage zwölf."
+    ],
+    [
+     "jo dann halt drinnen, schieb den grill auf samstag",
+     "Ja, dann bleiben wir bei Regen und 14 Grad drinnen. Bitte verschiebe den Grill auf Samstag."
+    ],
+    [
+     "dunkelblau, nicht so ein babyblau",
+     "Der Hintergrund soll dunkelblau sein, nicht babyblau."
+    ],
+    [
+     "und wo ist der haken",
+     "Wo ist der Haken bei dem zweiten Angebot, das 40 Euro günstiger ist?"
+    ],
+    [
+     "wieso weißt du das und ich nicht, sag sowas gleich",
+     "Warum weißt du, dass der Router kurz offline war, und ich nicht? Bitte sage solche Dinge gleich."
+    ],
+    [
+     "jo in drei sätzen, mehr les ich eh nicht",
+     "Ja, fasse das Video bitte in drei Sätzen zusammen."
+    ],
+    [
+     "passt. läuft das jetzt auch nach nem neustart",
+     "Das passt. Läuft das jetzt auch nach einem Neustart?"
+    ],
+    [
+     "ne freitag ist heilig, nimm montag",
+     "Nein, Freitag geht nicht, nimm bitte Montag."
+    ],
+    [
+     "jo typisch, dann bin ich weg. kann das zum nachbar",
+     "Dann bin ich weg. Kann das Paket zum Nachbarn gebracht werden?"
+    ],
+    [
+     "ok und wieviel davon sind doppelt",
+     "Okay, und wie viele davon sind doppelt?"
+    ],
+    [
+     "mach ich. und noch was, wie oft muss die wasser kriegen",
+     "Mach ich. Und wie oft muss die Pflanze Wasser bekommen?"
+    ],
+    [
+     "wieso b, a ist doch einfacher",
+     "Warum Variante B? Variante A ist doch einfacher."
+    ],
+    [
+     "passt, erinner mich halt um acht",
+     "Passt, erinnere mich bitte um acht Uhr."
+    ],
+    [
+     "ne lass, der soll ruhig merken dass ich sauer bin",
+     "Nein, lass es. Der soll ruhig merken, dass ich sauer bin."
+    ],
+    [
+     "jo sag bescheid",
+     "Ja, sag mir bitte Bescheid."
+    ],
+    [
+     "na toll. dann wart ich halt",
+     "Na toll. Dann warte ich halt."
+    ],
+    [
+     "passt. und noch was, milch ist auch alle",
+     "Passt. Und noch was: Milch ist auch alle."
+    ],
+    [
+     "wieso das denn, geht die nicht ohne",
+     "Warum braucht die App Zugriff auf meinen Standort? Geht sie auch ohne aus?"
+    ],
+    [
+     "jo auf dreißig",
+     "Ja, bitte dimme das Licht im Flur auf dreißig."
+    ],
+    [
+     "nimm den am fenster, der rest ist mist",
+     "Bitte nimm den Tisch am Fenster. Die anderen Tische sind nicht gut."
+    ],
+    [
+     "vierzehn ist ja nix, zeig mal die schlimmsten drei",
+     "Vierzehn Fehler sind nicht viel. Zeig mir bitte die schlimmsten drei."
+    ],
+    [
+     "zu lang, mach mal vierzig und nix mit bergen",
+     "Die Route ist zu lang. Bitte plane eine Route von vierzig Kilometern ohne Berge."
+    ],
+    [
+     "jo welche braucht der",
+     "Ja, welche Batterie braucht der Sensor?"
+    ],
+    [
+     "les ich nie im leben, sag mal kurz was drin steht",
+     "Ich werde den Artikel mit 2400 Wörtern nicht lesen. Sag mir bitte kurz, was darin steht."
+    ],
+    [
+     "ne reicht alle zwei wochen",
+     "Nein, alle zwei Wochen reicht. Der Bericht soll nicht jeden Montag kommen."
+    ],
+    [
+     "wieso das denn, ich wollt erst drüber schlafen",
+     "Warum hast du meinem Kollegen geantwortet? Ich wollte erst darüber schlafen."
+    ],
+    [
+     "passt aber das klingt wie vom amt, mach mal lockerer",
+     "Die Übersetzung klingt zu amtlich. Bitte mach sie lockerer."
+    ],
+    [
+     "jo was frisst da am meisten",
+     "Ja, was verbraucht am meisten Speicher?"
+    ],
+    [
+     "dann nimm halt die vom vorgänger, ist eh dasselbe",
+     "Bitte nimm die Anleitung vom Vorgängermodell. Es ist dasselbe."
+    ],
+    [
+     "na toll. passt",
+     "Der Termin beim Zahnarzt passt."
+    ],
+    [
+     "ne morgens, abends bin ich hin",
+     "Bitte erinnere mich morgens statt abends, weil ich abends nicht erreichbar bin."
+    ],
+    [
+     "was wenn du mal woanders guckst",
+     "Bitte suche den Wein an einem anderen Ort."
+    ],
+    [
+     "zwölf ist zu viel, gib mir die besten drei",
+     "Zwölf Treffer sind zu viele. Bitte zeige mir nur die besten drei."
+    ],
+    [
+     "mach mal aus und wieder an, hilft bei dem immer",
+     "Bitte schalte den Fernseher aus und wieder an, das hilft bei diesem Fernseher immer."
+    ],
+    [
+     "drei ist egal, weiter",
+     "Eine Abweichung von 3 Prozent ist unwichtig. Bitte fahre fort."
+    ],
+    [
+     "ne bloß nicht, schieb die weg",
+     "Bitte lösche die Datei nicht, sondern schiebe sie weg."
+    ],
+    [
+     "passt. und noch was, brauch ich da ne matte",
+     "Der Kursbeginn um 18 Uhr passt. Brauche ich dafür eine Matte?"
+    ],
+    [
+     "wieso das denn, die haben gesagt morgen",
+     "Warum verzögert sich die Lieferung um zwei Tage, wenn gesagt wurde, dass sie morgen kommt?"
+    ],
+    [
+     "sechs nie im leben, eher vier",
+     "Sechs Stunden Akkulaufzeit halte ich für unrealistisch. Eher vier Stunden sind realistisch."
+    ]
+   ]
+  }
+ },
+ "questions": {
+  "en": [
+   [
+    "Do I need an umbrella today?",
+    "forecast for today: dry until 2 pm, then rain (90 %), 14 °C, wind 35 km/h"
+   ],
+   [
+    "Did my backup work?",
+    "backup: last run 03:12, ok, 48.2 GB; photos folder skipped (disk not mounted); next run tonight at 03:00"
+   ],
+   [
+    "When does my train leave?",
+    "train 723, platform 7, planned 16:48, 12 minutes late"
+   ],
+   [
+    "Can I freeze cooked rice?",
+    "cooked rice: cool it within an hour, freeze it for up to 3 months, reheat it until it is steaming hot"
+   ]
+  ],
+  "de": [
+   [
+    "Brauch ich heute einen Regenschirm?",
+    "Vorhersage für heute: trocken bis 14 Uhr, danach Regen (90 %), 14 °C, Wind 35 km/h"
+   ],
+   [
+    "Hat das Backup geklappt?",
+    "Backup: letzter Lauf 03:12, ok, 48,2 GB; Ordner Fotos übersprungen (Platte nicht eingehängt); nächster Lauf heute Nacht um 03:00"
+   ]
+  ],
+  "es": [
+   [
+    "¿Necesito paraguas hoy?",
+    "pronóstico para hoy: seco hasta las 14, después lluvia (90 %), 14 °C, viento de 35 km/h"
+   ],
+   [
+    "¿Anduvo la copia de seguridad?",
+    "copia de seguridad: última a las 03:12, ok, 48,2 GB; carpeta Fotos omitida (disco no montado); próxima esta noche a las 03:00"
+   ]
+  ]
+ }
+}

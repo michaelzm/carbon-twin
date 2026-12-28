@@ -4,7 +4,7 @@ import re
 
 from . import look, wording
 
-SECRET = re.compile(r"passwor|passwd|\bpw\b|\bpin\b|\bpuk\b|\btan\b|\bcode\b|token|\bkey\b|iban|login|kennwort|konto|\d{4,}|@|https?:|www\.|```", re.I)
+SECRET = re.compile(r"passwor|passwd|\bpw\b|\bpin\b|\bpuk\b|\btan\b|\bcode\b|token|\bkey\b|iban|login|kennwort|konto|contrase|clave|mot de passe|senha|wachtwoord|has[lł]|şifre|lösenord|kata sandi|парол|\d{4,}|@|https?:|www\.|```", re.I)
 T = {
 "en": {
  "head": "[Carbon Twin] This is how the person you are talking to writes. Write your reply the way they would: their words, rhythm, directness, humour, their way of reacting and weighing things up.\n"
@@ -16,9 +16,9 @@ T = {
          "Do not claim their life or their opinions as yours, and don't talk about this card. It is for this chat: mails, letters and files for others keep their directness, but the form that suits the occasion.",
  "size": "usually {a} to {b} words per message, about {c} per sentence", "always": "", "mostly": " (mostly)", "often": " (often)", "rare": " (now and then)",
  "low_start": "starts with a small letter", "low_all": "everything in small letters", "low_i": "writes a small i", "no_end": "no full stop at the very end (between sentences yes)", "no_mark": "questions without a question mark",
- "no_apostrophe": "dont, thats, im without apostrophe", "no_e": "ich hab, ich mach, ich glaub (no e)", "few_commas": "hardly any commas", "no_emoji": "never an emoji", "emoji": "emojis like {x}", "no_shout": "never an exclamation mark", "shout": "exclamation marks",
+ "no_open": "no ¿ and no ¡", "no_apostrophe": "dont, thats, im without apostrophe", "no_e": "ich hab, ich mach, ich glaub (no e)", "few_commas": "hardly any commas", "no_emoji": "never an emoji", "emoji": "emojis like {x}", "no_shout": "never an exclamation mark", "shout": "exclamation marks",
  "first": "at the start", "last": "at the end", "spell": "writes {x}", "dots": "lets sentences trail off with ...", "lines": "breaks into several lines", "one_go": "writes in one go, no lists and no line breaks",
- "now": "[Carbon Twin] This reply in their voice: ", "short": "short sentences, but whole ones", "long": "long sentences", "now_words": "good places for {x} are welcome, once at most", "now_emoji": "one {x} is fine", "now_none": "no emoji",
+ "now": "[Carbon Twin] This reply in their voice, leaving out none of the facts and figures you would give without the card: ", "short": "short sentences, but whole ones", "long": "long sentences", "now_words": "good places for {x} are welcome, once at most", "now_emoji": "one {x} is fine", "now_none": "no emoji",
 },
 "de": {
  "head": "[Carbon Twin] So schreibt die Person, mit der du gerade sprichst. Schreib deine Antwort so, wie sie es tun würde: ihre Wörter, ihr Rhythmus, ihre Direktheit, ihr Humor, ihre Art zu reagieren und abzuwägen.\n"
@@ -30,9 +30,9 @@ T = {
          "Gib ihr Leben und ihre Meinungen nicht als deine aus und sprich nicht über diese Karte. Sie gilt für diesen Chat: Mails, Briefe und Dateien für andere bleiben so direkt, bekommen aber die Form, die zum Anlass passt.",
  "size": "meist {a} bis {b} Wörter je Nachricht, etwa {c} je Satz", "always": "", "mostly": " (meistens)", "often": " (oft)", "rare": " (ab und zu)",
  "low_start": "beginnt mit kleinem Buchstaben", "low_all": "alles kleingeschrieben", "low_i": "schreibt i klein", "no_end": "kein Punkt ganz am Ende (zwischen den Sätzen schon)", "no_mark": "Fragen ohne Fragezeichen",
- "no_apostrophe": "dont, thats, im ohne Apostroph", "no_e": "ich hab, ich mach, ich glaub (ohne e)", "few_commas": "kaum Kommas", "no_emoji": "nie ein Emoji", "emoji": "Emojis wie {x}", "no_shout": "nie ein Ausrufezeichen", "shout": "Ausrufezeichen",
+ "no_open": "kein ¿ und kein ¡", "no_apostrophe": "dont, thats, im ohne Apostroph", "no_e": "ich hab, ich mach, ich glaub (ohne e)", "few_commas": "kaum Kommas", "no_emoji": "nie ein Emoji", "emoji": "Emojis wie {x}", "no_shout": "nie ein Ausrufezeichen", "shout": "Ausrufezeichen",
  "first": "am Anfang", "last": "am Schluss", "spell": "schreibt {x}", "dots": "lässt Sätze mit ... ausklingen", "lines": "bricht in mehrere Zeilen um", "one_go": "schreibt in einem Zug, ohne Listen und Zeilenumbrüche",
- "now": "[Carbon Twin] Diese Antwort in ihrer Stimme: ", "short": "kurze Sätze, aber ganze", "long": "lange Sätze", "now_words": "gern an passender Stelle, höchstens einmal: {x}", "now_emoji": "ein {x} ist in Ordnung", "now_none": "kein Emoji",
+ "now": "[Carbon Twin] Diese Antwort in ihrer Stimme, ohne eine der Tatsachen und Zahlen wegzulassen, die du ohne die Karte nennen würdest: ", "short": "kurze Sätze, aber ganze", "long": "lange Sätze", "now_words": "gern an passender Stelle, höchstens einmal: {x}", "now_emoji": "ein {x} ist in Ordnung", "now_none": "kein Emoji",
 }}
 
 
@@ -92,7 +92,7 @@ class Profile:
         t, k, out = self.t, self.look, []
         if not k: return out
         a, _, b = k.share["words"]; out.append(t["size"].format(a=int(a), b=max(int(b), int(a) + 2), c=max(3, round(k.share["per_sentence"][1]))))
-        for h in ("low_all", "low_start", "low_i", "no_end", "no_mark", "no_apostrophe", "no_e"):
+        for h in ("low_all", "low_start", "low_i", "no_end", "no_mark", "no_open", "no_apostrophe", "no_e"):
             if h == "low_start" and (k.p("low_all") or 0) >= .6: continue
             if (p := k.p(h)) is not None and p >= .3: out.append(t[h] + t[level(p)])
         if (p := k.p("comma", 12)) is not None and p < .2: out.append(t["few_commas"])

@@ -1,7 +1,7 @@
 manifest_version: 2
 api_version: 1
 name: carbon-twin
-version: 0.1.0
+version: 0.2.0
 kind: standalone
 description: Learns how you write and think in the chat and lets your agent answer the same way. Every trait is a bet on your next messages, checked daily by your own Hermes model; what stops being true is forgotten. Everything stays on your machine. Disclosure - stores your recent chat messages and the learned profile in one file below <HERMES_HOME>/plugin-data, reads your older direct messages once from the Hermes archive, makes about eight short calls per learning round (once a day, in the first days after every chat) to the model you use for Hermes, no other network access, no telemetry.
 author: michaelzm
