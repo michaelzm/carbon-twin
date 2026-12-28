@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f6fcb" alt="MIT license"></a>
-  <a href="https://github.com/NousResearch/hermes-agent"><img src="https://img.shields.io/badge/Hermes_Agent-1.0.3_or_newer-1f6fcb" alt="for Hermes Agent 1.0.3 or newer"></a>
+  <a href="https://github.com/NousResearch/hermes-agent"><img src="https://img.shields.io/badge/Hermes_Agent-1.1.1_or_newer-1f6fcb" alt="for Hermes Agent 1.1.1 or newer"></a>
   <img src="https://img.shields.io/badge/training-none-1f6fcb" alt="no training">
   <img src="https://img.shields.io/badge/dependencies-none-1f6fcb" alt="no dependencies">
   <a href="#also-in-your-language"><img src="https://img.shields.io/badge/languages-13-1f6fcb" alt="13 languages"></a>
@@ -206,7 +206,20 @@ The twin never grades itself on what it has learned from. Every round it is test
 hermes plugins install michaelzm/carbon-twin --enable      # then restart Hermes
 ```
 
-That is all. At the first start it reads your older direct messages once from Hermes' own archive, so your twin does not begin at zero. You need Hermes 1.0.3 or newer and a model that can answer in JSON.
+That is all: chat as usual, and it learns in the quiet moments. You need Hermes 1.1.1 or newer and a model that can answer in JSON.
+
+**Want a head start?** Send `/twin import`. It learns from your older chats with your agent, so your twin does not begin at zero. It asks first, because Hermes' archive does not say who wrote a message: only do this if nobody else writes with your agent there.
+
+<details>
+<summary>On Hermes 1.0.3 to 1.1.0</summary>
+
+Install version 0.2.0. What it has learned moves along when you update later.
+
+```bash
+hermes plugins install michaelzm/carbon-twin --ref 1dec1ee84b5fe270ec1570b8c9054acd28bba748 --enable
+```
+
+</details>
 
 Settings in `~/.hermes/config.yaml`, all optional:
 
@@ -218,7 +231,7 @@ plugins:
         platforms: [signal]      # where it learns and writes, e.g. [signal, telegram]
         language: auto           # auto, en or de: language of /twin and of the traits
         quiet_minutes: 3         # how long the chat has to be quiet before it learns
-        read_archive: true       # learn from older messages at the first start
+        read_archive: false      # true: learn from your older chats without asking
 ```
 
 Later: `hermes plugins update carbon-twin`, or `hermes plugins remove carbon-twin` if you want your polite stranger back.
@@ -244,7 +257,7 @@ Left out: please
 
 On trial: 1 · forgotten so far: 0
 
-/twin off · light · full · forget 2 · learn · card · delete
+/twin off · light · full · forget 2 · learn · import · card · delete
 ```
 
 | Command | What it does |
@@ -253,10 +266,11 @@ On trial: 1 · forgotten so far: 0
 | `/twin off` · `light` · `full` | off (keeps learning) · only words and manner, normal spelling · everything |
 | `/twin forget 2` · `forget kinda` | drops way 2, or that word, and never learns it again |
 | `/twin learn` | learn at the next quiet moment instead of once a day |
+| `/twin import` | learn from your older chats, after you have confirmed it |
 | `/twin card` | the card exactly as the model gets it |
 | `/twin delete yes` | deletes everything about you |
 
-German works too: `aus`, `leicht`, `voll`, `vergiss 2`, `lernen`, `karte`, `löschen ja`.
+German works too: `aus`, `leicht`, `voll`, `vergiss 2`, `lernen`, `einlesen`, `karte`, `löschen ja`.
 
 ## Privacy
 
@@ -264,7 +278,7 @@ What it knows about you is personal, so it is built to stay with you:
 
 - **One file, on your machine.** A SQLite file in `<HERMES_HOME>/plugin-data/`, readable only by the user Hermes runs as: your last 800 messages, their average versions, traits and rounds. The sender is stored as a hash.
 - **No telemetry, no other service.** The only thing it talks to is the model you already chat with. If that model runs in a cloud, your card goes there too. With a local model, nothing leaves your machine.
-- **Only your own messages** in direct chats. Voice notes count for words and ways, but not for the look, because their commas come from the speech recogniser. Left out: quotes, commands, pasted or very long text, code, links, picture descriptions, group chats, scheduled jobs, sub-agents.
+- **Only your own messages** in direct chats, and older ones only after you say yes. Voice notes count for words and ways, but not for the look, because their commas come from the speech recogniser. Left out: quotes, commands, pasted or very long text, code, links, picture descriptions, group chats, scheduled jobs, sub-agents.
 - **Everybody has their own twin.** Someone else writing to your agent neither sees yours nor changes it.
 - **Some things are never written down:** traits about health, religion, politics, origin or relationships. Messages with passwords, codes, long numbers or links never become examples.
 
@@ -284,7 +298,7 @@ What it knows about you is personal, so it is built to stay with you:
 It copies how you write. What you know and what you decide stays with you. Your agent keeps its own role and its own facts, it just stops sounding like a brochure.
 
 **How long until it sounds like me?**
-If you have chatted with your agent before, minutes after the first quiet moment. From zero it needs about 20 typed messages for the look, 40 for words, and some weeks for ways.
+With `/twin import`, minutes. From zero it needs about 20 typed messages for the look, 40 for words, and some weeks for ways.
 
 **Does it make my agent worse at answering?**
 The answer is worked out first and then put into your words, and your look is applied by code that cannot change a number. In the test with twelve strangers not one of 192 facts got lost.
@@ -317,9 +331,9 @@ About 1,200 lines of plain Python, no packages.
 | `ear.py` | the classifier behind the likeness |
 | `card.py` | the card the model reads, in English and German |
 | `own.py` | which part of a message is really yours, and in which language |
-| `store.py`, `archive.py` | the file, and the first import from Hermes' archive |
-| `__init__.py`, `plugin.yaml` | the connection to Hermes: three hooks and one command |
-| `tests/` | `python3 tests/test_twin.py`, no model needed, made-up people only |
+| `store.py`, `archive.py` | the file, and the head start from older chats |
+| `__init__.py`, `plugin.yaml` | the connection to Hermes through its plugin SDK: three hooks and one command |
+| `tests/` | `python3 tests/test_twin.py`, no model and no Hermes needed, made-up people only |
 | `docs/` | `demo.py` learns the people above with your own model, `images.py` draws the pictures from the results |
 
 Try the demo with your model, it takes about a minute per person:

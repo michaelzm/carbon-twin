@@ -276,7 +276,20 @@ check("deleted", not tw.store.said(who) and not tw.store.traits(who, "used", "ne
 
 # 8 learning by itself: waits for quiet, stops when somebody writes, survives a dead model, starts with the archive ------------------------
 old = [(1.69e9 + i * 7200, t, b) for i, (b, t) in enumerate(people.JO + people.JO[:10])]
-tw = engine.Twin(tempfile.mkdtemp(), Model(), quiet=.3, past=lambda p, s: old if s == "+1" else [])
+def starter(**kw): return engine.Twin(tempfile.mkdtemp(), Model(), quiet=.3, past=lambda p, s: old if s == "+1" else [], **kw)
+tw = starter()
+check("the archive stays closed until somebody asks", "/twin import" in say("") and "/twin import yes" in say("import") and not tw.older(who) and tw.learn(who) and not tw.store.said(who))
+check("asked for: read once", "quiet" in say("import yes") and tw.older(who))
+for _ in range(100):
+    time.sleep(.05)
+    if tw.store.rounds(who) and not tw.watcher.is_alive(): break
+n = len(tw.store.said(who))
+check("and not twice", n >= 40 and say("import yes") == engine.SAY["en"]["read"] and not tw.older(who) and "/twin import learns" not in say(""), n)
+tw.stop(); tw = starter(); t0 = 1.69e9 + 30 * 7200
+for i, t in enumerate(("mach mal weiter so", people.JO[29][1])): tw.store.add(who, t, "de", False, "", t0 + i)
+tw.store.do("update said set round=1 where text='mach mal weiter so'"); tw.start(who, "signal", "+1"); texts = [m["text"] for m in tw.store.said(who)]
+check("what was read along is not imported again", texts.count(people.JO[29][1]) == 1 and texts[-1] == people.JO[29][1] and len(texts) > 25, (len(texts), texts[-2:]))
+tw = starter(auto=True)
 hear("mach mal weiter so", "c", "t1")
 time.sleep(.5)
 check("waits while a reply is running", not tw.store.rounds(who))

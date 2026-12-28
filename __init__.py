@@ -1,38 +1,33 @@
 """Carbon Twin for Hermes Agent: learns how its owner writes and thinks in the chat, and lets the agent answer the same way.
-This file only connects the engine with Hermes: three hooks, one command, the Hermes model."""
+This file only connects the engine with Hermes through the plugin SDK: three hooks, one command, the model Hermes uses."""
 import json
 import logging
 import re
 
+from hermes_sdk import CommandContext, HookContext, ModelOutput, Plugin, SetupContext, model, turn
+from hermes_sdk.hooks import AddContext, TurnInput, TurnReply
+
+from . import archive
+from .engine import Twin
+
 log = logging.getLogger("carbon-twin")
+plugin = Plugin()
+twins = {}                          # one per Hermes profile, made in setup
 
 
-def _typed_by_a_person(ctx):
-    """no sub-agent, no background job, no notice of a machine, no group chat"""
-    if ctx.in_delegated_child() or ctx.fork_origin() or ctx.turn_origin(): return False
-    try:
-        from gateway.session_context import get_session_env
-        return (get_session_env("HERMES_SESSION_CHAT_TYPE", "") or "dm") == "dm"
-    except ImportError: return True
-
-
-def _language(ctx):
-    want = str(ctx.get_config("language", "auto") or "auto").lower()
-    if want == "auto":
-        try:
-            from hermes_cli.config import load_config
-            want = str(((load_config() or {}).get("display") or {}).get("language") or "en").lower()
-        except Exception: want = "en"
+def _language(services):
+    want = str(services.settings.get("language", "auto") or "auto").lower()
+    if want == "auto": want = str(services.host_settings.get("display.language") or "en").lower()
     return want[:2] if want[:2] in ("en", "de") else "en"
 
 
-def _ask(ctx):
+def _ask(llm):
     def ask(instructions, text, schema, max_tokens):
         """one structured answer from the model Hermes uses; a second try with a little more freedom if it was not usable"""
         for temperature in (.3, .6):
-            r = ctx.llm.complete_structured(instructions=instructions, input=[{"type": "text", "text": text}], json_schema=schema, schema_name="carbon_twin",
-                                            temperature=temperature, max_tokens=max_tokens, timeout=180, purpose="carbon-twin")
-            got = r.parsed
+            try: r = llm.structured(instructions, [text], schema=schema, max_tokens=max_tokens, temperature=temperature, timeout=180, purpose="carbon-twin")
+            except ValueError: continue                                  # JSON, but not in the form that was asked for
+            got = r.data
             if not isinstance(got, dict) and (m := re.search(r"\{.*\}", r.text or "", re.S)):
                 try: got = json.loads(m[0])
                 except ValueError: got = None
@@ -41,35 +36,47 @@ def _ask(ctx):
     return ask
 
 
-def register(ctx):
-    from .archive import past
-    from .engine import Twin
-    chats = {str(p).lower() for p in ctx.get_config("platforms", None) or ["signal"]}
-    twin = Twin(ctx.state.data_dir, _ask(ctx), _language(ctx), 60 * float(ctx.get_config("quiet_minutes", 3)), past if ctx.get_config("read_archive", True) else None)
+@plugin.setup
+def start(ctx: SetupContext):
+    s = ctx.services
+    archive.move(s.legacy_data_dir, s.data_dir)
+    twin = Twin(s.data_dir, _ask(s.llm), _language(s), 60 * float(s.settings.get("quiet_minutes", 3)), archive.reader(s.sessions), bool(s.settings.get("read_archive", False)))
+    twin.chats_in = {str(p).lower() for p in s.settings.get("platforms", None) or ["signal"]}
+    twins[s.profile] = twin
 
-    def before(user_message=None, platform="", sender_id="", session_id="", turn_id="", conversation_history=(), **_):
-        try:
-            p = str(platform or "").lower()
-            if p not in chats or not turn_id or not _typed_by_a_person(ctx): return None
-            text = twin.incoming(user_message, p, sender_id, session_id, turn_id, conversation_history)
-            return {"context": text} if text else None
-        except Exception: log.warning("skipped for this message", exc_info=True)
+    def stop():
+        twin.stop()
+        if twins.get(s.profile) is twin: del twins[s.profile]
+    ctx.on_cleanup(stop)
 
-    def finished(response_text=None, turn_id="", **_):
-        try: return twin.outgoing(response_text, turn_id)
-        except Exception: log.warning("reply left as it is", exc_info=True)
 
-    def after(turn_id="", **_): twin.done(turn_id)
+def _typed_by_a_person(chat):
+    """no sub-agent, no background job, no notice of a machine, no group chat"""
+    return not (chat.in_delegated_child() or chat.fork_origin or chat.turn_origin or chat.cron) and (chat.chat_type or "dm") == "dm"
 
-    def command(raw_args="", source=None, platform="", **_):
-        p = str(getattr(getattr(source, "platform", None), "value", None) or platform or "cli").lower()
-        return twin.command(raw_args, p, getattr(source, "user_id", "") or "")
 
-    ctx.register_hook("pre_llm_call", before)
-    ctx.register_hook("transform_llm_output", finished)         # without hold_stream: if this ever fails, the reply goes out as it was
-    ctx.register_hook("post_llm_call", after)
-    de = twin.ui == "de"
-    ctx.register_command("twin", command, description="Was Carbon Twin über deine Art zu schreiben weiß" if de else "What Carbon Twin knows about the way you write",
-                         args_hint="[aus|leicht|voll|vergiss 2|lernen|karte|löschen]" if de else "[off|light|full|forget 2|learn|card|delete]", busy_policy="dispatch")
-    ctx.on_unload(twin.stop)
-    return twin
+@plugin.on(turn.before_start)
+def before(ctx: HookContext, event: TurnInput):
+    try:
+        twin, p = twins[ctx.services.profile], str(event.platform or "").lower()
+        if p not in twin.chats_in or not event.turn_id or not _typed_by_a_person(ctx.session): return None
+        text = twin.incoming(event.user_message, p, event.sender_id, event.session_id, event.turn_id, event.conversation_history)
+        return AddContext(text) if text else None
+    except Exception: log.warning("skipped for this message", exc_info=True)
+
+
+@plugin.on(model.output)            # without hold_stream: if this ever fails, the reply goes out as it was
+def finished(ctx: HookContext, event: ModelOutput):
+    try: return twins[ctx.services.profile].outgoing(event.response_text, event.turn_id)
+    except Exception: log.warning("reply left as it is", exc_info=True)
+
+
+@plugin.on(turn.reply_ready)
+def after(ctx: HookContext, event: TurnReply):
+    if twin := twins.get(ctx.services.profile): twin.done(event.turn_id)
+
+
+@plugin.command("twin", "What Carbon Twin knows about the way you write", args_hint="[off|light|full|forget 2|learn|import|card|delete]", busy_policy="dispatch")
+def command(ctx: CommandContext, raw_args: str):
+    chat = ctx.session.origin       # None in a terminal or in the app: one person, no sender
+    return twins[ctx.services.profile].command(raw_args, (chat.platform if chat else ctx.platform or "cli").lower(), chat.user_id if chat else "")

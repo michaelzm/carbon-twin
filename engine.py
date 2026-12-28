@@ -20,24 +20,29 @@ SAY = {
  "alike": "Likeness: {a} % in the last test, {b} % on average of the last {n}.\n(0 % = an average person, 100 % = you, more = overdone)", "untested": "Likeness: can't be measured yet. That takes about 40 messages and something that tells you apart from an average person.",
  "from": "Learned from {n} messages in {r} rounds; {w} new ones are waiting.", "empty": "Nothing learned yet. I read along: about 20 typed messages until I know your look, a few days until I know your words and ways.",
  "react": "Short reactions: ", "look": "Look: ", "words": "Words: ", "without": "Left out: ", "ways": "Ways, proven on later messages:", "points": "points", "trial": "On trial: {a} · forgotten so far: {b}", "last": "Last forgotten: ",
- "help": "/twin off · light · full · forget 2 · learn · card · delete", "on": "Done. From the next reply on: {s}.", "gone": "Forgotten, and I will not learn it again: ", "which": "What exactly? For example /twin forget 2 (a way) or /twin forget kinda (a word).",
+ "help": "/twin off · light · full · forget 2 · learn · import · card · delete", "on": "Done. From the next reply on: {s}.", "gone": "Forgotten, and I will not learn it again: ", "which": "What exactly? For example /twin forget 2 (a way) or /twin forget kinda (a word).",
  "busy": "I am already learning.", "learning": "I will learn as soon as the chat has been quiet for a moment. /twin shows the result.", "few": "Too little new material: {n} of 8 messages.",
- "sure": "This deletes everything I know about you. If you are sure: /twin delete yes", "deleted": "Everything deleted. I start again from zero.", "nocard": "There is no card yet."},
+ "sure": "This deletes everything I know about you. If you are sure: /twin delete yes", "deleted": "Everything deleted. I start again from zero.", "nocard": "There is no card yet.",
+ "head": "Head start: /twin import learns from your older chats.", "reading": "I will read them as soon as the chat has been quiet for a moment. /twin shows the result.", "read": "I have already read your older chats.",
+ "import": "I can learn from your older {p} chats too, so that you don't have to wait. The archive doesn't say who wrote a message, so only do this if nobody else writes with me there. If that is so: /twin import yes"},
 "de": {
  "state": {"full": "an", "light": "an, leicht (nur Wortwahl und Art, Groß- und Kleinschreibung bleibt normal)", "off": "aus (lernt weiter mit)"}, "title": "Carbon Twin: {s}",
  "alike": "Ähnlichkeit: {a} % im letzten Test, {b} % im Schnitt der letzten {n}.\n(0 % = ein Durchschnittsmensch, 100 % = du, mehr = übertrieben)", "untested": "Ähnlichkeit: noch nicht messbar. Dafür braucht es etwa 40 Nachrichten und etwas, das dich vom Durchschnitt unterscheidet.",
  "from": "Gelernt aus {n} Nachrichten in {r} Runden; {w} neue warten.", "empty": "Noch nichts gelernt. Ich lese mit: Nach etwa 20 getippten Nachrichten kenne ich dein Schriftbild, nach ein paar Tagen deine Wörter und deine Art.",
  "react": "Kurze Reaktionen: ", "look": "Schriftbild: ", "words": "Wörter: ", "without": "Lässt du weg: ", "ways": "Art, an späteren Nachrichten bewiesen:", "points": "Punkte", "trial": "Auf Probe: {a} · bisher vergessen: {b}", "last": "Zuletzt vergessen: ",
- "help": "/twin aus · leicht · voll · vergiss 2 · lernen · karte · löschen", "on": "Erledigt. Ab der nächsten Antwort: {s}.", "gone": "Vergessen, und ich lerne es nicht noch mal: ", "which": "Was genau? Zum Beispiel /twin vergiss 2 (eine Art) oder /twin vergiss halt (ein Wort).",
+ "help": "/twin aus · leicht · voll · vergiss 2 · lernen · einlesen · karte · löschen", "on": "Erledigt. Ab der nächsten Antwort: {s}.", "gone": "Vergessen, und ich lerne es nicht noch mal: ", "which": "Was genau? Zum Beispiel /twin vergiss 2 (eine Art) oder /twin vergiss halt (ein Wort).",
  "busy": "Ich lerne gerade schon.", "learning": "Ich lerne, sobald der Chat einen Moment ruhig ist. /twin zeigt das Ergebnis.", "few": "Zu wenig neues Material: {n} von 8 Nachrichten.",
- "sure": "Das löscht alles, was ich über dich weiß. Wenn du sicher bist: /twin löschen ja", "deleted": "Alles gelöscht. Ich fange wieder bei null an.", "nocard": "Es gibt noch keine Karte."}}
+ "sure": "Das löscht alles, was ich über dich weiß. Wenn du sicher bist: /twin löschen ja", "deleted": "Alles gelöscht. Ich fange wieder bei null an.", "nocard": "Es gibt noch keine Karte.",
+ "head": "Schnellstart: /twin einlesen lernt aus deinen älteren Chats.", "reading": "Ich lese sie, sobald der Chat einen Moment ruhig ist. /twin zeigt das Ergebnis.", "read": "Deine älteren Chats habe ich schon gelesen.",
+ "import": "Ich kann auch aus deinen älteren Chats auf {p} lernen, dann musst du nicht warten. Im Archiv steht nicht, wer eine Nachricht geschrieben hat. Mach das also nur, wenn dort sonst niemand mit mir schreibt. Wenn das so ist: /twin einlesen ja"}}
 WORDS = {"an": "full", "on": "full", "voll": "full", "full": "full", "normal": "full", "leicht": "light", "light": "light", "schwächer": "light", "weaker": "light", "aus": "off", "off": "off", "stop": "off"}
 
 
 class Twin:
-    def __init__(self, folder, ask, ui="en", quiet=180, past=None, clock=time.time):
-        """ask(instructions, text, schema, max_tokens) -> dict or None: the Hermes model · past(platform, sender) -> older messages (time, text, before)"""
-        self.store, self.ask, self.ui, self.quiet, self.past, self.clock = Store(f"{folder}/twin.db"), ask, ui if ui in SAY else "en", quiet, past, clock
+    def __init__(self, folder, ask, ui="en", quiet=180, past=None, auto=False, clock=time.time):
+        """ask(instructions, text, schema, max_tokens) -> dict or None: the Hermes model · past(platform, sender) -> older messages (time, text, before),
+        read once: by itself if `auto`, otherwise only after /twin import yes"""
+        self.store, self.ask, self.ui, self.quiet, self.past, self.auto, self.clock = Store(f"{folder}/twin.db"), ask, ui if ui in SAY else "en", quiet, past, auto, clock
         self.say, self.last, self.running, self.replies, self.chats, self.known = SAY[self.ui], 0.0, {}, OrderedDict(), OrderedDict(), {}
         self.watcher, self.stopped, self.learning, self.lock = None, threading.Event(), threading.Lock(), threading.Lock()
 
@@ -124,7 +129,7 @@ class Twin:
         """-> True when finished, False if the person started writing in between"""
         with self.learning:
             try:
-                if self.past and not self.store.get(who, "past", False): self.start(who, platform, sender)
+                if self.older(who): self.start(who, platform, sender)
                 while most and self.due(who):
                     r, most = self.learner(who).round(who), most - 1
                     if not r: break
@@ -133,20 +138,21 @@ class Twin:
                 return True
             except Interrupted: return False
 
+    def older(self, who):
+        """may the older chats be read, and is that still to be done?"""
+        return bool(self.past) and (self.auto or self.store.get(who, "import", False)) and not self.store.get(who, "past", False)
+
     def start(self, who, platform, sender):
-        """first time: older messages from Hermes' own archive, so that nobody has to wait for weeks"""
-        n, rows = 0, list(self.past(platform, sender) or [])
-        waiting = self.store.fresh(who)
-        if rows and waiting:
-            have = {m["text"] for m in waiting}
-            with self.store.db() as c: c.execute("delete from said where who=? and round=0", (who,))
-        lang = ""
-        for ts, raw, before in rows:
-            if (mine := own.own(raw)) and not (waiting and mine[0] in have):
-                lang = own.language(mine[0], lang)
-                self.store.add(who, mine[0], lang, mine[1], (own.quoted(raw) or before or "")[-300:], ts); n += 1
-        if rows and waiting:
-            for m in waiting: self.store.add(who, m["text"], m["lang"], m["voice"], m["before"], m["ts"])
+        """a head start: messages from Hermes' own archive, up to the first one that was read along; they come before the waiting ones"""
+        known, waiting, n, lang = self.store.said(who), self.store.fresh(who), 0, ""
+        first, have = known[0]["ts"] if known else self.clock(), {m["text"] for m in known}
+        rows = [(ts, mine, own.quoted(raw) or before or "") for ts, raw, before in self.past(platform, sender) or [] if ts < first and (mine := own.own(raw))]
+        rows = [r for r in rows if r[0] < first - 86400 or r[1][0] not in have]            # the same message can carry a slightly earlier time in the archive
+        if rows: self.store.do("delete from said where who=? and round=0", who)
+        for ts, (text, spoken), before in rows:
+            lang = own.language(text, lang)
+            self.store.add(who, text, lang, spoken, before[-300:], ts); n += 1
+        for m in waiting if rows else (): self.store.add(who, m["text"], m["lang"], m["voice"], m["before"], m["ts"])
         self.store.set(who, "past", True)
         log.info("start: %d older messages", n)
         return n
@@ -172,9 +178,15 @@ class Twin:
         if verb in ("learn", "lernen", "lerne"):
             n = len(self.store.fresh(who))
             if self.learning.locked(): return s["busy"]
-            if not self.learner(who).due(who) and not (self.past and not self.store.get(who, "past", False)): return s["few"].format(n=n)
+            if not self.learner(who).due(who) and not self.older(who): return s["few"].format(n=n)
             self.store.set(who, "asked", True); self.watch(who, platform, sender)
             return s["learning"]
+        if verb in ("import", "importieren", "einlesen"):
+            if not self.past or (self.store.get(who, "past", False) and self.store.rounds(who, 1)): return s["read"]
+            if len(a) < 2 or a[1].lower() not in ("yes", "ja"): return s["import"].format(p=platform.capitalize())
+            for key, value in (("past", False), ("import", True), ("asked", True)): self.store.set(who, key, value)
+            self.watch(who, platform, sender)
+            return s["reading"]
         if verb in ("card", "karte"): return self.profile(who, self.store.get(who, "lang", "")).text() or s["nocard"]
         if verb in ("delete", "löschen", "loeschen"):
             if len(a) < 2 or a[1].lower() not in ("yes", "ja"): return s["sure"]
@@ -187,7 +199,8 @@ class Twin:
         p, rounds, used = self.profile(who, st.get(who, "lang", "")), st.rounds(who, 400), st.traits(who, "used")
         out = [s["title"].format(s=s["state"][st.get(who, "state", "full")])]
         tested = [r["likeness"] for r in rounds if r["likeness"] is not None][:7]
-        if not rounds and not p: return "\n".join(out + [s["empty"], "", s["help"]])
+        head = [s["head"]] if self.past and not self.auto and len(rounds) < 6 and not (st.get(who, "past", False) or st.get(who, "import", False)) else []
+        if not rounds and not p: return "\n".join(out + [s["empty"], *head, "", s["help"]])
         show = lambda x: max(0, round(100 * x))
         alike = s["alike"].format(a=show(tested[0]), b=show(sum(tested) / len(tested)), n=len(tested)) if tested else s["untested"]
         out.append(re.sub(r",[^\n]*1\.", ".", alike) if len(tested) == 1 else alike)
@@ -200,4 +213,4 @@ class Twin:
         gone = st.rows("select text from trait where who=? and state='past' order by left_at desc", who)
         out += ["", s["trial"].format(a=len(st.traits(who, "new")), b=len(gone))]
         if gone: out.append(s["last"] + gone[0]["text"])
-        return "\n".join(out + ["", s["help"]])
+        return "\n".join(out + [*head, "", s["help"]])

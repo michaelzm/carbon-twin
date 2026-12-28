@@ -1,14 +1,17 @@
 manifest_version: 2
 api_version: 1
 name: carbon-twin
-version: 0.2.0
+version: 0.3.0
 kind: standalone
-description: Learns how you write and think in the chat and lets your agent answer the same way. Every trait is a bet on your next messages, checked daily by your own Hermes model; what stops being true is forgotten. Everything stays on your machine. Disclosure - stores your recent chat messages and the learned profile in one file below <HERMES_HOME>/plugin-data, reads your older direct messages once from the Hermes archive, makes about eight short calls per learning round (once a day, in the first days after every chat) to the model you use for Hermes, no other network access, no telemetry.
+description: Learns how you write and think in the chat and lets your agent answer the same way. Every trait is a bet on your next messages, checked daily by your own Hermes model; what stops being true is forgotten. Everything stays on your machine. Disclosure - stores your recent chat messages and the learned profile in one file below <HERMES_HOME>/plugin-data, reads your older chats on the same platform once, only after you confirm it with /twin import yes (or set read_archive), makes about eight short calls per learning round (once a day, in the first days after every chat) to the model you use for Hermes, no other network access, no telemetry.
 author: michaelzm
 license: MIT
 tags: [persona, writing-style, digital-twin, self-learning, personalization, humanize, local-llm]
-requires_hermes: ">=1.0.3"
-provides_hooks: [pre_llm_call, transform_llm_output, post_llm_call]
+requires_hermes: ">=1.1.1"
+provides_hooks:
+  - post_llm_call
+  - pre_llm_call
+  - transform_llm_output
 config_schema:
   language:
     type: string
@@ -26,5 +29,5 @@ config_schema:
     description: How long the chat has to be quiet before it learns
   read_archive:
     type: boolean
-    default: true
-    description: At the first start, learn from your older direct messages too
+    default: false
+    description: Learn from your older chats on these platforms without asking. The archive does not say who wrote a message, so only if nobody else writes with your agent there. Without this, /twin import asks first
