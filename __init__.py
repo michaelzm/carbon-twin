@@ -18,6 +18,8 @@ NO_CHAT = {"email", "homeassistant", "ntfy", "a2a", "raft"}        # platforms w
 
 # Its own entry under "auxiliary" in config.yaml: somebody is waiting for the pen, so the model answers at once instead of thinking first. Another model can be set there, too
 plugin.auxiliary_task("carbon_twin", display_name="Carbon Twin", description="Says replies the way you would, and learns from your messages", defaults={"reasoning_effort": "none"})
+# The pen for those who would rather wait a little longer: /twin think on. A call cannot choose how much the model thinks, only its task can
+plugin.auxiliary_task("carbon_twin_think", display_name="Carbon Twin, thinking", description="Says replies the way you would, after thinking a little (/twin think on)", defaults={"reasoning_effort": "low"})
 
 
 def _language(services):
@@ -27,10 +29,10 @@ def _language(services):
 
 
 def _ask(llm):
-    def ask(instructions, text, schema, max_tokens, temperature=None):
+    def ask(instructions, text, schema, max_tokens, temperature=None, think=False):
         """one structured answer from the model Hermes uses. With a temperature somebody is waiting: one try, and not for long; otherwise a second one with a little more freedom"""
         for heat in (.3, .6) if temperature is None else (temperature,):
-            try: r = llm.structured(instructions, [text], schema=schema, max_tokens=max_tokens, temperature=heat, timeout=180 if temperature is None else 25, purpose="carbon-twin", task="carbon_twin")
+            try: r = llm.structured(instructions, [text], schema=schema, max_tokens=max_tokens, temperature=heat, timeout=180 if temperature is None else 25, purpose="carbon-twin", task="carbon_twin_think" if think else "carbon_twin")
             except ValueError: continue                                  # JSON, but not in the form that was asked for
             got = r.data
             if not isinstance(got, dict) and (m := re.search(r"\{.*\}", r.text or "", re.S)):

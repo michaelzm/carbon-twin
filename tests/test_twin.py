@@ -191,7 +191,7 @@ class Model:
     """plays the Hermes model"""
     def __init__(self): self.fail = self.broken = False; self.asked, self.pen = [], []
 
-    def __call__(self, ins, text, schema, n, heat=None):
+    def __call__(self, ins, text, schema, n, heat=None, think=False):
         (self.asked if heat is None else self.pen).append((ins, text))
         if self.fail: raise RuntimeError("model is gone")
         if self.broken: return {"next": 7, "manner": "x", "met": [3, {"prediction": 99, "message": 1}], "answer": None}
@@ -387,7 +387,7 @@ check("the matrix finds the message with the rare word", max(M.match("fällt der
 pairs = [(f"Ich habe die Aufgabe {'gern ' * i}erledigt.", f"hab aufgabe\nerledigt {'jo ' * i}".strip()) for i in range(30)]
 class Writer:
     def __init__(self, drafts, same=None): self.drafts, self.ok, self.calls = drafts, same, []
-    def __call__(self, ins, text, schema, n, heat=None):
+    def __call__(self, ins, text, schema, n, heat=None, think=False):
         self.calls.append((ins, text))
         return {"drafts": self.drafts} if "drafts" in schema["properties"] else {"same": self.ok and "nicht" not in text}
 W = Writer([["zug um 8:12 fällt aus", "nächster 8:42 gleis 3"], ["zug fällt aus"], ["zug um 8:12 fällt aus", "nächster 8:42 gleis 4"], ["der 8:12 fällt nicht aus nächster 8:42 gleis 3"]], True)
@@ -408,7 +408,7 @@ Y = "Der Zug um 8:12 Uhr fällt heute aus, das tut mir wirklich leid für dich. 
 cut = Y.index(" Der nächste")
 check("a longer reply is cut between two sentences, a short one is not", pen.halves(Y) == [Y[:cut], Y[cut + 1:]] and pen.halves("Ja, z. B. morgen. Oder heute.") == ["Ja, z. B. morgen. Oder heute."], pen.halves(Y))
 class Half(Writer):
-    def __call__(self, ins, text, schema, n, heat=None):
+    def __call__(self, ins, text, schema, n, heat=None, think=False):
         if "drafts" not in schema["properties"]: return {"same": True}
         last = text.rsplit("Förmlich: ", 1)[-1]; return {"drafts": [["zug weg"]] if "8:12" in last and "8:42" in last else [["8:12 fällt aus"]] if "8:12" in last else [["kein plan"]]}
 check("a second try in two halves; what fails again gets only the look", pen.Pen(pairs, "de", Half([])).reply(Y, str.lower) == ["8:12 fällt aus", Y[cut + 1:].lower()], pen.Pen(pairs, "de", Half([])).reply(Y, str.lower))
@@ -433,6 +433,15 @@ hear("wann fährt der zug", "c9", "p1"); sent = tw.outgoing("Der Zug fährt um 7
 check("a new person writes with the pen as soon as there are enough pairs", sent in (["der zug fährt um 7 uhr. soll ich dich wecken?"], ["der zug fährt um 7 uhr", "soll ich dich wecken?"]), sent)
 tw.sent["c9"] = "a / b"; check("the next turn knows what the person has really read", "a / b" in (hear("ja bitte", "c9", "p2") or "") and "a / b" not in (hear("und dann", "c9", "p3") or ""))
 tw.ask.broken = True; n = len(tw.store.unpaired(who)); hear("sag noch was", "c9", "p4"); check("a broken model: the reply stays", tw.outgoing("Der Zug fährt um 7 Uhr.", "p4") is None or tw.outgoing("Der Zug fährt um 7 Uhr.", "p4") == tw.outgoing("Der Zug fährt um 7 Uhr.", "p4"))
+tw.ask.broken = False; real, thought, said = tw.ask, [], []
+def noted(*a, **k): thought.append(k.get("think", False)); return real(*a, **k)
+tw.ask = noted
+for i, args in enumerate(("think", "denken an", "reasoning off")):
+    said.append(tw.command(args, "signal", "+1")); thought.clear(); hear(f"und noch was {i}", "c9", f"t{i}"); tw.outgoing("Der Zug fährt um 7 Uhr. Soll ich dich wecken?", f"t{i}"); said.append(set(thought))
+check("/twin think: the pen thinks first until it is switched off again", said[1::2] == [{False}, {True}, {False}] and [("rewording: on" in x) for x in said[::2]] == [False, True, False], said)
+tw.command("think on", "signal", "+1"); thought.clear(); tw.running.clear(); tw.last = 0
+for i in range(8): tw.store.do("insert into pair(who,lang,ts,own) values(?,?,?,?)", who, "de", 100 + i, f"das ist nochmal nachricht {i}")
+tw.practise(who); check("... and learning never does, /twin shows that it is on", thought and not any(thought) and "rewording: on" in tw.command("", "signal", "+1"), thought); tw.command("think off", "signal", "+1"); tw.ask = real
 tw.command("off", "signal", "+1"); hear("hallo du da", "c9", "p5"); check("off: nothing is changed", tw.outgoing("Der Zug fährt um 7 Uhr.", "p5") is None)
 tw.command("delete yes", "signal", "+1"); check("delete takes the pairs with it", not tw.store.rows("select * from pair"))
 print("PROBLEMS:", len(bad))

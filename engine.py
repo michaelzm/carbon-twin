@@ -24,7 +24,8 @@ SAY = {
  "alike": "Likeness: {a} % (0 % = a typical user, 100 % = your own messages; test rounds: {n}).",
  "from": "Counted: {n} messages.", "empty": "Nothing learned yet. I read along; after about 20 messages I start to know you, and every further one sharpens the picture.",
  "react": "Short reactions: ", "look": "Look: ", "words": "Words: ", "without": "You hardly ever say: ", "world": "Your world: ", "ways": "How you think, compared with {m} other people:", "less": "Rarely: ",
- "help": "/twin ask … · ideas · why · off · light · full · forget 2 · learn · import · card · delete", "on": "Done. From the next reply on: {s}.", "gone": "Forgotten, and I will not learn it again: ", "which": "What exactly? For example /twin forget 2 (a way) or /twin forget kinda (a word).",
+ "think": ("Thinking before rewording: off, so replies come as fast as possible. /twin think on switches it on.", "Thinking before rewording: on, a little. Replies take somewhat longer. /twin think off switches it off."),
+ "help": "/twin ask … · ideas · why · off · light · full · think on · forget 2 · learn · import · card · delete", "on": "Done. From the next reply on: {s}.", "gone": "Forgotten, and I will not learn it again: ", "which": "What exactly? For example /twin forget 2 (a way) or /twin forget kinda (a word).",
  "busy": "I am already learning.", "learning": "I will learn as soon as the chat has been quiet for a moment. /twin shows the result.", "few": "Too little new material: {n} of 8 messages.",
  "ask": "What should I answer as you? For example: /twin ask would I buy a used e-bike?", "because": "Built on:", "guess": "I have found nothing of yours about this, so take it as a guess.", "none": "The model gave no usable answer. Please try again.",
  "ideas": "You haven't said any of this yet, but you could have:", "few_ideas": "For ideas of yours I need to know you better: about 30 messages.", "used": "For my last reply I looked at these messages of yours:", "unused": "For my last reply I looked up nothing.",
@@ -40,7 +41,8 @@ SAY = {
  "alike": "Ähnlichkeit: {a} % (0 % = ein typischer Nutzer, 100 % = deine eigenen Nachrichten; Testrunden: {n}).",
  "from": "Gezählt: {n} Nachrichten.", "empty": "Noch nichts gelernt. Ich lese mit; nach etwa 20 Nachrichten fange ich an, dich zu kennen, und jede weitere schärft das Bild.",
  "react": "Kurze Reaktionen: ", "look": "Schriftbild: ", "words": "Wörter: ", "without": "Das sagst du so gut wie nie: ", "world": "Deine Welt: ", "ways": "So denkst du, verglichen mit {m} anderen Menschen:", "less": "Selten: ",
- "help": "/twin frag … · ideen · warum · aus · leicht · voll · vergiss 2 · lernen · einlesen · karte · löschen", "on": "Erledigt. Ab der nächsten Antwort: {s}.", "gone": "Vergessen, und ich lerne es nicht noch mal: ", "which": "Was genau? Zum Beispiel /twin vergiss 2 (eine Art) oder /twin vergiss halt (ein Wort).",
+ "think": ("Nachdenken beim Umformulieren: aus, Antworten kommen so schnell wie möglich. Einschalten mit /twin denken an", "Nachdenken beim Umformulieren: an (low), Antworten dauern etwas länger. Ausschalten mit /twin denken aus"),
+ "help": "/twin frag … · ideen · warum · aus · leicht · voll · denken an · vergiss 2 · lernen · einlesen · karte · löschen", "on": "Erledigt. Ab der nächsten Antwort: {s}.", "gone": "Vergessen, und ich lerne es nicht noch mal: ", "which": "Was genau? Zum Beispiel /twin vergiss 2 (eine Art) oder /twin vergiss halt (ein Wort).",
  "busy": "Ich lerne gerade schon.", "learning": "Ich lerne, sobald der Chat einen Moment ruhig ist. /twin zeigt das Ergebnis.", "few": "Zu wenig neues Material: {n} von 8 Nachrichten.",
  "ask": "Was soll ich an deiner Stelle antworten? Zum Beispiel: /twin frag würde ich ein gebrauchtes E-Bike kaufen?", "because": "Gestützt auf:", "guess": "Dazu habe ich nichts von dir gefunden, nimm es also als Vermutung.", "none": "Vom Modell kam keine brauchbare Antwort. Bitte versuch es noch mal.",
  "ideas": "Das hast du noch nicht gesagt, es könnte aber von dir sein:", "few_ideas": "Für Ideen von dir muss ich dich besser kennen: etwa 30 Nachrichten.", "used": "Für meine letzte Antwort habe ich diese Nachrichten von dir angesehen:", "unused": "Für meine letzte Antwort habe ich nichts nachgeschlagen.",
@@ -153,7 +155,7 @@ class Twin:
         """None until there are enough pairs; made anew when a tenth has been added"""
         n, (at, writer) = self.store.paired(who, lang), self.pens.get((who, lang), (0, None))
         if n < pen.ENOUGH or lang not in pen.HEAD: return None                    # tested in German and English only; the others keep the look
-        if not writer or n < at or n > 1.1 * at: self.pens[who, lang] = (n, writer := pen.Pen(self.store.pairs(who, lang, PAIRS), lang, self.ask))
+        if not writer or n < at or n > 1.1 * at: self.pens[who, lang] = (n, writer := pen.Pen(self.store.pairs(who, lang, PAIRS), lang, lambda *a: self.ask(*a, think=True) if self.store.get(who, "think", False) else self.ask(*a)))
         return writer
 
     def practise(self, who):
@@ -278,6 +280,10 @@ class Twin:
             else: return s["which"]
             self.store.set(who, "edited", self.clock())
             return s["gone"] + what
+        if verb in ("think", "reasoning", "denken", "denk", "nachdenken"):
+            want = WORDS.get(a[1].lower()) if len(a) > 1 else None
+            if want in ("full", "off"): self.store.set(who, "think", want == "full")
+            return s["think"][bool(self.store.get(who, "think", False))]
         if verb in ("ask", "frag", "frage", "would", "würde"): return self.speak(who, (args or "").split(None, 1)[1] if len(a) > 1 else "")
         if verb in ("idea", "ideas", "idee", "ideen"):
             got = self.learner(who, True).imagine(who, self.store.get(who, "lang", "") or self.ui, 3, " ".join(a[1:]))
@@ -333,7 +339,7 @@ class Twin:
         s, st = self.say, self.store
         lang = st.get(who, "lang", "")
         p, mind, rounds, n = self.profile(who, lang), self.mind(who, lang), st.rounds(who, 400), st.count(who)
-        out = [s["title"].format(s=s["state"][st.get(who, "state", "full")])]
+        out = [s["title"].format(s=s["state"][st.get(who, "state", "full")])] + ([s["think"][True]] if st.get(who, "think", False) else [])
         head = [s["head"]] if self.past and not self.auto and len(rounds) < 6 and not (st.get(who, "past", False) or st.get(who, "import", False)) else []
         if not p: return "\n".join(out + [s["empty"]] + ([self.pen_status(who, lang)] if st.paired(who) or st.unpaired(who, 1) else []) + [*head, "", s["help"]])
         out.append(s["from"].format(n=n))
