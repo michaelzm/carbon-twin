@@ -431,6 +431,7 @@ tw.running.clear(); tw.last = 0; tw.practise(who)
 check("pairs are made a few at a time", tw.store.paired(who, "de") >= 16 and len(tw.ask.pen) <= 3 and "Pen: " in tw.command("", "signal", "+1"), (tw.store.paired(who, "de"), len(tw.ask.pen)))
 hear("wann fährt der zug", "c9", "p1"); sent = tw.outgoing("Der Zug fährt um 7 Uhr. Soll ich dich wecken?", "p1")
 check("a new person writes with the pen as soon as there are enough pairs", sent in (["der zug fährt um 7 uhr. soll ich dich wecken?"], ["der zug fährt um 7 uhr", "soll ich dich wecken?"]), sent)
+hear("wann fährt er", "c9", "p1b"); one = tw.outgoing("Der Zug fährt um 7 Uhr. Soll ich dich wecken?", "p1b"); check("one message: the history has it all, no note needed", one and "c9" not in tw.sent, (one, dict(tw.sent)))
 tw.sent["c9"] = "a / b"; check("the next turn knows what the person has really read", "a / b" in (hear("ja bitte", "c9", "p2") or "") and "a / b" not in (hear("und dann", "c9", "p3") or ""))
 tw.ask.broken = True; n = len(tw.store.unpaired(who)); hear("sag noch was", "c9", "p4"); check("a broken model: the reply stays", tw.outgoing("Der Zug fährt um 7 Uhr.", "p4") is None or tw.outgoing("Der Zug fährt um 7 Uhr.", "p4") == tw.outgoing("Der Zug fährt um 7 Uhr.", "p4"))
 tw.ask.broken = False; real, thought, said = tw.ask, [], []

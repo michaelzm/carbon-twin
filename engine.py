@@ -132,8 +132,8 @@ class Twin:
         return self.known[who, lang][1]
 
     # after a reply -------------------------------------------------------------------------------------------------------------------
-    def outgoing(self, text, turn, late=lambda: False):
-        """the finished reply -> the messages to send instead, or None if nothing changes. late() -> True: the reply has already gone out as it was. First choice is the pen; without it, or if none of its drafts is good, the reply only gets the person's look"""
+    def outgoing(self, text, turn, late=lambda: False, apart=False):
+        """the finished reply -> the messages to send instead, or None if nothing changes. late() -> True: the reply has already gone out as it was · apart: they are sent as separate messages, of which the chat history only knows the last. First choice is the pen; without it, or if none of its drafts is good, the reply only gets the person's look"""
         if turn not in self.replies or not isinstance(text, str): return None
         draw, lang, mine, who, chat, typed = self.replies[turn]
         if typed and (writer := self.pen(who, lang)) and own.language(text, lang) == lang:
@@ -141,7 +141,7 @@ class Twin:
             except Exception: new = None; log.warning("the pen failed, the reply only gets the look", exc_info=True)
             self.wrote = (len(new) if new else 0, self.clock())
             if new:
-                if len(new) > 1 and not late():
+                if apart and len(new) > 1 and not late():
                     self.sent[chat] = pen.flat(new)
                     while len(self.sent) > 50: self.sent.popitem(last=False)
                 return new
