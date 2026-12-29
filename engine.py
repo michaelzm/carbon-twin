@@ -1,6 +1,7 @@
 """The engine: reads along, counts every message the moment it arrives, loads what fits before every reply, gives the reply its look, and thinks about
 the person when the chat is quiet. It knows nothing about Hermes; __init__.py connects the two."""
 import contextvars
+import json
 import logging
 import re
 import threading
@@ -81,6 +82,9 @@ class Twin:
             if lang: self.store.set(who, "lang", lang)
         self.watch(who, platform, sender)
         state, last = self.store.get(who, "state", "full"), self.sent.pop(chat, None)
+        if waiting := self.store.get(who, "sent", ""):                         # also after a restart in between
+            self.store.set(who, "sent", ""); c, t = json.loads(waiting)
+            if c == chat: last = last or t
         if last: last = "Your last reply reached them as these short messages, one after the other: " + last          # the chat history only knows the last one
         if state == "off": return last
         p = self.profile(who, lang)
@@ -142,7 +146,7 @@ class Twin:
             self.wrote = (len(new) if new else 0, self.clock())
             if new:
                 if apart and len(new) > 1 and not late():
-                    self.sent[chat] = pen.flat(new)
+                    self.sent[chat] = pen.flat(new); self.store.set(who, "sent", json.dumps([chat, self.sent[chat]], ensure_ascii=False))
                     while len(self.sent) > 50: self.sent.popitem(last=False)
                 return new
         parts = pen.paragraphs(text)

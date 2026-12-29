@@ -432,6 +432,11 @@ check("pairs are made a few at a time", tw.store.paired(who, "de") >= 16 and len
 hear("wann fährt der zug", "c9", "p1"); sent = tw.outgoing("Der Zug fährt um 7 Uhr. Soll ich dich wecken?", "p1")
 check("a new person writes with the pen as soon as there are enough pairs", sent in (["der zug fährt um 7 uhr. soll ich dich wecken?"], ["der zug fährt um 7 uhr", "soll ich dich wecken?"]), sent)
 hear("wann fährt er", "c9", "p1b"); one = tw.outgoing("Der Zug fährt um 7 Uhr. Soll ich dich wecken?", "p1b"); check("one message: the history has it all, no note needed", one and "c9" not in tw.sent, (one, dict(tw.sent)))
+real_pen, tw.pen = tw.pen, lambda *a: type("W", (), {"reply": lambda self, *a: ["eins", "zwei", "drei"]})()
+hear("wann fährt er", "c9", "p1c"); apart = tw.outgoing("Der Zug fährt um 7 Uhr. Soll ich dich wecken?", "p1c", apart=True); tw.sent.clear(); tw.pen = real_pen      # cleared: as after a restart
+check("separate messages: the next turn knows all of them, also after a restart", len(apart) == 3 and "eins / zwei / drei" in (hear("ok", "c9", "p1d") or "") and "eins / zwei" not in (hear("ok gut", "c9", "p1e") or ""), apart)
+hear("und er", "c9", "p1f"); tw.pen = lambda *a: type("W", (), {"reply": lambda self, *a: ["vier", "fünf"]})(); tw.outgoing("Der Zug fährt um 7 Uhr. Soll ich dich wecken?", "p1f", apart=True); tw.sent.clear(); tw.pen = real_pen
+check("... but not in another chat", "vier / fünf" not in (hear("hallo", "c10", "p1g") or "") and "vier / fünf" not in (hear("hallo du", "c9", "p1h") or ""))
 tw.sent["c9"] = "a / b"; check("the next turn knows what the person has really read", "a / b" in (hear("ja bitte", "c9", "p2") or "") and "a / b" not in (hear("und dann", "c9", "p3") or ""))
 tw.ask.broken = True; n = len(tw.store.unpaired(who)); hear("sag noch was", "c9", "p4"); check("a broken model: the reply stays", tw.outgoing("Der Zug fährt um 7 Uhr.", "p4") is None or tw.outgoing("Der Zug fährt um 7 Uhr.", "p4") == tw.outgoing("Der Zug fährt um 7 Uhr.", "p4"))
 tw.ask.broken = False; real, thought, said = tw.ask, [], []

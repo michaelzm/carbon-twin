@@ -97,10 +97,10 @@ def in_time(work, seconds=None):
 def finished(ctx: HookContext, event: ModelOutput):
     try:
         twin, text, turn = twins[ctx.services.profile], event.response_text, event.turn_id
-        apart = bool(ctx.services.settings.get("separate_messages", False))
+        apart = bool(ctx.services.settings.get("separate_messages", True))
         new = in_time(lambda late: twin.outgoing(text, turn, late, apart))
         if not new: return None
-        if not apart: return "\n".join(new)                             # one message, a line for each: the chat history then holds exactly what the person has read
+        if not apart: return "\n".join(new)                             # switched off: one message, a line for each
         for i, message in enumerate(new[:-1]):                          # one after the other, the way they type; the last one is the reply itself
             if not ctx.session.post(message).ok: return "\n".join(new[i:])
         return new[-1]

@@ -128,7 +128,7 @@ Two questions, answered by two different parts. **What** would you say? And **ho
 3. **The model writes three to six drafts** from these examples, in one go.
 4. **The drafts vote.** The one the others agree with most wins, a trick from machine translation. The odd one out is wrong more than twice as often as the winner.
 5. **Two checks.** Code compares numbers, times and links. The model, asked anew, answers one question: does it still say the same? If not, the next draft gets its turn. If none passes, you get the plain answer.
-6. **It is sent the way you type:** a new line where you would send the next message. If you want real separate messages, switch on `separate_messages`; the agent's chat history then only keeps the last one.
+6. **It is sent the way you type:** as several messages, if that is what you do. The chat history only stores the last of them, so with your next message the agent is told the whole reply, also after a restart.
 
 **Only the chat is said again.** A mail draft, a message for somebody else, a list, a table or code stays letter for letter the way the agent wrote it. Your landlord does not get your slang.
 
@@ -253,7 +253,7 @@ plugins:
       settings:
         platforms: []            # empty: every messenger; or a list like [signal, cli]
         language: auto           # auto, en or de: language of /twin
-        separate_messages: false # true: several messages instead of one with line breaks; the chat history then only keeps the last one
+        separate_messages: true  # false: one message with line breaks instead of several
         quiet_minutes: 3         # how long the chat has to be quiet before it uses the model
         read_archive: false      # true: learn from your older chats without asking
 auxiliary:
