@@ -1,8 +1,10 @@
 """Carbon Twin for Hermes Agent: learns how its owner writes and thinks in the chat, and lets the agent answer the same way.
 This file only connects the engine with Hermes through the plugin SDK: three hooks, one command, the model Hermes uses."""
+import contextvars
 import json
 import logging
 import re
+import threading
 
 from hermes_sdk import CommandContext, HookContext, ModelOutput, Plugin, SetupContext, model, turn
 from hermes_sdk.hooks import AddContext, TurnInput, TurnReply
@@ -13,6 +15,7 @@ from .engine import Twin
 log = logging.getLogger("carbon-twin")
 plugin = Plugin()
 twins = {}                          # one per Hermes profile, made in setup
+WAIT = 24                           # seconds for saying a reply again. Hermes gives a plugin 30 and then throws the whole reply away; so rather the reply as it is, in time
 NO_CHAT = {"email", "homeassistant", "ntfy", "a2a", "raft"}        # platforms where nobody chats: letters, events, other agents
 
 
@@ -77,10 +80,24 @@ def before(ctx: HookContext, event: TurnInput):
     except Exception: log.warning("skipped for this message", exc_info=True)
 
 
+def in_time(work, seconds=None):
+    """what work(late) returns, or None if it takes too long (a busy model, a busy disk): it goes on by itself then, and nobody waits for it"""
+    got, late, run = [], threading.Event(), contextvars.copy_context().run
+
+    def job():
+        try: got.append(run(work, late.is_set))
+        except Exception: log.warning("reply left as it is", exc_info=True); got.append(None)
+    t = threading.Thread(target=job, daemon=True, name="carbon-twin-pen")
+    t.start(); t.join(WAIT if seconds is None else seconds)
+    if got: return got[0]
+    late.set(); log.warning("saying it again took too long, reply left as it is")
+
+
 @plugin.on(model.output, hold_stream=True)      # the pen says the reply again, so nobody should see the first version
 def finished(ctx: HookContext, event: ModelOutput):
     try:
-        new = twins[ctx.services.profile].outgoing(event.response_text, event.turn_id)
+        twin, text, turn = twins[ctx.services.profile], event.response_text, event.turn_id
+        new = in_time(lambda late: twin.outgoing(text, turn, late))
         if not new: return None
         if not ctx.services.settings.get("separate_messages", True): return "\n".join(new)
         for i, message in enumerate(new[:-1]):                          # one after the other, the way they type; the last one is the reply itself
