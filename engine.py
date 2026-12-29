@@ -57,6 +57,27 @@ SAY = {
 WORDS = {"an": "full", "on": "full", "voll": "full", "full": "full", "normal": "full", "leicht": "light", "light": "light", "schwächer": "light", "weaker": "light", "aus": "off", "off": "off", "stop": "off"}
 
 
+NOTE = "Your last reply reached them as these short messages, one after the other: "
+
+
+def whole(messages):
+    """The chat history only keeps the last message of a reply that was sent in several. An agent that sees nothing but one line from itself soon writes only one line, whatever it has found.
+    So every reply is put together again from the note that went with the person's next message. -> the corrected history, or None if there is nothing to correct"""
+    out, replies = list(messages), []
+    for i, m in enumerate(messages):
+        if not isinstance(m, dict): continue
+        c = m.get("content")
+        if m.get("role") == "assistant" and isinstance(c, str) and c.strip() and not m.get("tool_calls"): replies.append(i)
+        if m.get("role") != "user": continue
+        if isinstance(c, list): c = "\n".join(str(p.get("text") or "") for p in c if isinstance(p, dict))
+        if not isinstance(c, str) or NOTE not in c: continue
+        note = c.rsplit(NOTE, 1)[1].split("\n", 1)[0].strip()
+        for k in reversed(replies[-5:]):                       # mostly the one right before; not if a message of a machine and its answer came in between
+            last = pen.one(messages[k]["content"])
+            if out[k] is messages[k] and note.endswith(" / " + last): out[k] = {**messages[k], "content": "\n".join([*note[:-len(last) - 3].split(" / "), messages[k]["content"]])}; break
+    return out if any(x is not y for x, y in zip(out, messages)) else None
+
+
 class Twin:
     def __init__(self, folder, ask, ui="en", quiet=180, past=None, auto=False, clock=time.time):
         """ask(instructions, text, schema, max_tokens) -> dict or None: the Hermes model · past(platform, sender) -> older messages (time, text, before),
@@ -85,7 +106,7 @@ class Twin:
         if waiting := self.store.get(who, "sent", ""):                         # also after a restart in between
             self.store.set(who, "sent", ""); c, t = json.loads(waiting)
             if c == chat: last = last or t
-        if last: last = "Your last reply reached them as these short messages, one after the other: " + last          # the chat history only knows the last one
+        if last: last = NOTE + last          # the chat history only knows the last one; whole() puts it together again
         if state == "off": return last
         p = self.profile(who, lang)
         if not p:

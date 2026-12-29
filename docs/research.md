@@ -300,6 +300,26 @@ None of the numbers above found these. Reading the answers to everyday messages 
 
 With a model that thinks first the difference is much smaller. The five people are made up, and a language model did the marking.
 
+## Seventh lesson: the agent copies itself
+
+This one only showed in everyday use, after the release. A reply goes out as several messages, but Hermes stores what a plugin returns, and that is only the last of them. An agent reads the whole chat before every answer. It found nothing but one-liners from itself there and went on like that: it checked everything it was asked to check, and then named a single result.
+
+A made-up chat shows it. Six rounds of searching with five results each that all fit. The model, the question and the results are the same every time, only the agent's earlier replies differ. Does the next reply name all five?
+
+| What the agent sees of its earlier replies | All five named |
+|---|---|
+| The whole replies | 6 of 6 |
+| Only the last message of each | 1 of 6 |
+| Only the last message, and a line that says how the reply really went out | 0 of 6 |
+| Put together again | 5 of 6 |
+| Put together again, but two of them really had been one line | 3 of 6 |
+| **The same, and the agent is told that its replies are reworded and split** | **5 of 6** |
+| The same, and the order to always write in full, with every result | 6 of 6 |
+
+The order in the last row was thrown out all the same. When the person only said that they were tired today, the agent answered with 72 words instead of 20 and listed all its results again. The plain information costs next to nothing there: 25 words.
+
+So the plugin does two things now: it puts the replies together again, and it tells the agent what happens to them. Six runs each, and four for the small talk, are enough for differences of this size, not for small ones.
+
 ## The final exam
 
 30 German and 30 English strangers from the third group, 465 replies, run once with the code that ships. Each twin knew 64 older messages. German / English:

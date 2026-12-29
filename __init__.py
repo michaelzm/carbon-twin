@@ -1,16 +1,16 @@
 """Carbon Twin for Hermes Agent: learns how its owner writes and thinks in the chat, and lets the agent answer the same way.
-This file only connects the engine with Hermes through the plugin SDK: three hooks, one command, the model Hermes uses."""
+This file only connects the engine with Hermes through the plugin SDK: three hooks, one correction of the request, one command, the model Hermes uses."""
 import contextvars
 import json
 import logging
 import re
 import threading
 
-from hermes_sdk import CommandContext, HookContext, ModelOutput, Plugin, SetupContext, model, turn
+from hermes_sdk import CommandContext, HookContext, ModelOutput, Plugin, SetupContext, middleware, model, turn
 from hermes_sdk.hooks import AddContext, TurnInput, TurnReply
 
 from . import archive
-from .engine import Twin
+from .engine import Twin, whole
 
 log = logging.getLogger("carbon-twin")
 plugin = Plugin()
@@ -78,6 +78,16 @@ def before(ctx: HookContext, event: TurnInput):
         text = twin.incoming(event.user_message, p, event.sender_id, event.session_id, event.turn_id, event.conversation_history)
         return AddContext(text) if text else None
     except Exception: log.warning("skipped for this message", exc_info=True)
+
+
+@plugin.middleware(middleware.llm_request)
+def history(ctx: middleware.MiddlewareContext, event: middleware.ModelRequest):
+    """the agent sees its own replies whole, not only the last of the separate messages. It must never fail: Hermes would not send the request then"""
+    try:
+        messages = event.request.get("messages")
+        new = whole(messages) if isinstance(messages, list) else None
+        return middleware.ReplaceRequest(request={**event.request, "messages": new}) if new else None
+    except Exception: log.warning("history left as it is", exc_info=True)
 
 
 def in_time(work, seconds=None):

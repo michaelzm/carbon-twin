@@ -128,7 +128,7 @@ Two questions, answered by two different parts. **What** would you say? And **ho
 3. **The model writes three to six drafts** from these examples, in one go.
 4. **The drafts vote.** The one the others agree with most wins, a trick from machine translation. The odd one out is wrong more than twice as often as the winner.
 5. **Two checks.** Code compares numbers, times and links. The model, asked anew, answers one question: does it still say the same? If not, the next draft gets its turn. If none passes, you get the plain answer.
-6. **It is sent the way you type:** as several messages, if that is what you do. The chat history only stores the last of them, so with your next message the agent is told the whole reply, also after a restart.
+6. **It is sent the way you type:** as several messages, if that is what you do. Hermes only stores the last of them, so before the agent reads its history the twin puts its replies together again, and it tells the agent that they are reworded. Without that the agent sees nothing but one-liners from itself and [starts to answer in one line](docs/research.md#seventh-lesson-the-agent-copies-itself).
 
 **Only the chat is said again.** A mail draft, a message for somebody else, a list, a table or code stays letter for letter the way the agent wrote it. Your landlord does not get your slang.
 
@@ -287,7 +287,7 @@ Look: usually 5 to 8 words per message, about 7 per sentence; starts with a smal
 Words: ngl, lol, actually
 Short reactions: lets gooo 🔥
 
-/twin ask … · ideas · why · off · light · full · forget 2 · learn · import · card · delete
+/twin ask … · ideas · why · off · light · full · think on · forget 2 · learn · import · card · delete
 ```
 
 | Command | What it does |
@@ -297,6 +297,7 @@ Short reactions: lets gooo 🔥
 | `/twin ideas` · `ideas garden` | three things you have never said but could have, about anything or about one subject |
 | `/twin why` | which messages of yours the last reply looked at |
 | `/twin off` · `light` · `full` | off (keeps learning) · only words and manner, normal spelling · everything |
+| `/twin think on` · `think off` | the pen thinks a little before it writes, replies take longer · answers at once (the default) |
 | `/twin forget 2` · `forget kinda` | drops way 2, or that word, and never uses it again |
 | `/twin learn` · `import` · `import whatsapp` | learn at the next quiet moment · from your older chats · from an exported chat |
 | `/twin card` | the card exactly as the model gets it |
